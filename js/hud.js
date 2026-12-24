@@ -50,11 +50,11 @@ GAME.hud = (function () {
     // (and where the story has got to: story.js)
     var named = GAME.missions ? GAME.missions.named : { done: 0, total: 0 }, beaten = named.done, Sy = GAME.story;
     if (beaten || (Sy && Sy.step > 1)) {
-      var bl = 'Missions beaten: ' + beaten + ' of ' + named.total;
-      if (Sy && Sy.enabled) bl += Sy.complete ? '  ·  Story complete' : '  ·  Story: Act ' + ['I', 'II', 'III'][Sy.actOf(Sy.next())] + ', next ' + Sy.name(Sy.next());
-      el['title-best'].textContent = bl + '  ·  Cash: $' + GAME.player.cash;
+      var bl = 'Missões concluídas: ' + beaten + ' de ' + named.total;
+      if (Sy && Sy.enabled) bl += Sy.complete ? '  ·  História completa' : '  ·  História: Ato ' + ['I', 'II', 'III'][Sy.actOf(Sy.next())] + ', próxima ' + Sy.name(Sy.next());
+      el['title-best'].textContent = bl + '  ·  Dinheiro: $' + GAME.player.cash;
     } else if (GAME.player.cash !== 40) {
-      el['title-best'].textContent = 'Cash: $' + GAME.player.cash;
+      el['title-best'].textContent = 'Dinheiro: $' + GAME.player.cash;
     }
 
     // (the prompt is on the title screen: its click is the screen's click,
@@ -139,13 +139,13 @@ GAME.hud = (function () {
         (GAME.prologue && GAME.prologue.activeJob) || (GAME.guide && GAME.guide.activeJob));
       b.style.display = a ? '' : 'none';
       if (!a) return;
-      var what = a.def.job ? 'CLOCK OFF' : 'ABANDON MISSION';
-      b.textContent = abandonSure ? '✖ ' + what + ' — SURE?' : '✖ ' + what;
+      var what = a.def.job ? 'SAIR DO TURNO' : 'ABANDONAR MISSÃO';
+      b.textContent = abandonSure ? '✖ ' + what + ' — CERTEZA?' : '✖ ' + what;
       b.classList.toggle('danger', abandonSure);
     }
     api.paintAbandon = function (reset) { if (reset) abandonSure = false; paintAbandon(); };
     // Lola's first-time tips (lola.js), off for anybody who knows the town
-    function paintTips() { $('pause-tips').textContent = (GAME.lola && !GAME.lola.tips) ? '💬 LOLA\'S TIPS: OFF' : '💬 LOLA\'S TIPS: ON'; }
+    function paintTips() { $('pause-tips').textContent = (GAME.lola && !GAME.lola.tips) ? '💬 DICAS DA LOLA: DESLIGADAS' : '💬 DICAS DA LOLA: LIGADAS'; }
     pauseBtn('pause-tips', function () { if (GAME.lola) GAME.lola.setTips(!GAME.lola.tips); paintTips(); });
     paintTips();
     pauseBtn('pause-abandon', function () {
@@ -158,7 +158,7 @@ GAME.hud = (function () {
     // Mute is one switch however you reach it — the button here or M — and it
     // is remembered like the others. M used to flip the sound behind this
     // label's back (it still said SOUND) and nothing kept it past a reload.
-    function paintMute() { $('pause-mute').textContent = GAME.audio.muted ? '🔇 MUTED' : '🔊 SOUND'; }
+    function paintMute() { $('pause-mute').textContent = GAME.audio.muted ? '🔇 MUDO' : '🔊 SOM'; }
     api.toggleMute = function () {
       var m = GAME.audio.toggleMute();
       if (GAME.prefs) { GAME.prefs.muted = m; GAME.save(); }
@@ -169,8 +169,8 @@ GAME.hud = (function () {
     // music and effects are separate taps: kill the radio and keep the crashes,
     // or the other way round. The choice is remembered.
     function paintAudioBtns() {
-      $('pause-music').textContent = GAME.audio.musicOn ? '🎵 MUSIC: ON' : '🎵 MUSIC: OFF';
-      $('pause-sfx').textContent = GAME.audio.sfxOn ? '💥 SFX: ON' : '💥 SFX: OFF';
+      $('pause-music').textContent = GAME.audio.musicOn ? '🎵 MÚSICA: LIGADA' : '🎵 MÚSICA: DESLIGADA';
+      $('pause-sfx').textContent = GAME.audio.sfxOn ? '💥 EFEITOS: LIGADOS' : '💥 EFEITOS: DESLIGADOS';
     }
     pauseBtn('pause-music', function () {
       GAME.audio.setMusicOn(!GAME.audio.musicOn);
@@ -194,7 +194,7 @@ GAME.hud = (function () {
     // API. Desktop Chrome has navigator.vibrate and no motor to run it, and a
     // switch for something that cannot occur is worse than no switch.
     function paintHapticBtn() {
-      $('pause-haptic').textContent = GAME.haptics.on ? '📳 RUMBLE: ON' : '📳 RUMBLE: OFF';
+      $('pause-haptic').textContent = GAME.haptics.on ? '📳 VIBRAÇÃO: LIGADA' : '📳 VIBRAÇÃO: DESLIGADA';
     }
     if (GAME.isTouch && GAME.haptics.available) {
       pauseBtn('pause-haptic', function () {
@@ -215,13 +215,13 @@ GAME.hud = (function () {
     // reads fine as one. It is on every platform: unlike rumble there is
     // nothing device-specific about wanting a quieter street.
     function paintChaosBtn() {
-      $('pause-chaos').textContent = '🌆 CITY: ' + GAME.chaos.name;
+      $('pause-chaos').textContent = '🌆 CIDADE: ' + ({ OFF: 'DESLIGADO', CALM: 'CALMA', NORMAL: 'NORMAL', LIVELY: 'VIVA', MAYHEM: 'CAOS' }[GAME.chaos.name] || GAME.chaos.name);
     }
     pauseBtn('pause-chaos', function () {
       GAME.chaos.cycle();
       if (GAME.prefs) { GAME.prefs.chaos = GAME.chaos.level; GAME.save(); }
       paintChaosBtn();
-      GAME.hud.message('City set to ' + GAME.chaos.name + '.', 2);
+      GAME.hud.message('Cidade definida: ' + ({ OFF: 'DESLIGADO', CALM: 'CALMA', NORMAL: 'NORMAL', LIVELY: 'VIVA', MAYHEM: 'CAOS' }[GAME.chaos.name] || GAME.chaos.name) + '.', 2);
     });
     if (GAME.prefs && GAME.prefs.chaos !== undefined) GAME.chaos.set(GAME.prefs.chaos);
     paintChaosBtn();
@@ -230,7 +230,7 @@ GAME.hud = (function () {
     // is read, so the stored choice can only be applied from here — the same
     // reason the rumble switch above reads its pref at this point.
     function paintLeftyBtn() {
-      $('pause-lefty').textContent = GAME.touch.lefty ? '🎮 CONTROLS: LEFT' : '🎮 CONTROLS: RIGHT';
+      $('pause-lefty').textContent = GAME.touch.lefty ? '🎮 CONTROLES: ESQUERDA' : '🎮 CONTROLES: DIREITA';
     }
     if (GAME.isTouch) {
       pauseBtn('pause-lefty', function () {
@@ -251,7 +251,7 @@ GAME.hud = (function () {
       var b = $('pause-hintbar');
       if (!b) return;
       b.style.display = GAME.isTouch ? 'none' : '';
-      b.textContent = GAME.prefs && GAME.prefs.hideCtl ? '💡 HINT BAR: OFF' : '💡 HINT BAR: ON';
+      b.textContent = GAME.prefs && GAME.prefs.hideCtl ? '💡 BARRA DE DICAS: DESLIGADA' : '💡 BARRA DE DICAS: LIGADA';
     }
     pauseBtn('pause-hintbar', function () { api.toggleControlsBar(); });
     // Full screen from the pause screen, which is the only way a controller
@@ -265,7 +265,7 @@ GAME.hud = (function () {
       var ua = navigator.userActivation;
       if (!GAME.fullscreenEl() && GAME.canFullscreen && GAME.controls && GAME.controls.usingPad() && ua && !ua.isActive) {
         GAME.fullscreenOnNextGesture();
-        GAME.hud.message('This browser goes full screen only for a click, a key or a tap — the next one you make takes it there.', 5);
+        GAME.hud.message('Este navegador só entra em tela cheia com clique, tecla ou toque — o próximo leva você até lá.', 5);
         return;
       }
       GAME.toggleFullscreen();
@@ -273,7 +273,7 @@ GAME.hud = (function () {
     api.paintHintBar = paintHintBar;
     paintHintBar();
     // camera shake, for anyone it makes ill (remembered like the rest)
-    function paintShakeBtn() { $('pause-shake').textContent = GAME.prefs && GAME.prefs.noShake ? '🎥 SHAKE: OFF' : '🎥 SHAKE: ON'; }
+    function paintShakeBtn() { $('pause-shake').textContent = GAME.prefs && GAME.prefs.noShake ? '🎥 TREMOR DA CÂMERA: DESLIGADO' : '🎥 TREMOR DA CÂMERA: LIGADO'; }
     pauseBtn('pause-shake', function () {
       GAME.prefs = GAME.prefs || {};
       GAME.prefs.noShake = !GAME.prefs.noShake;
@@ -282,7 +282,7 @@ GAME.hud = (function () {
     });
     paintShakeBtn();
     // graphics: resolution, draw distance and crowd, in three steps (main.js)
-    function paintGfxBtn() { $('pause-gfx').textContent = '🖥 GFX: ' + GAME.quality.toUpperCase(); }
+    function paintGfxBtn() { $('pause-gfx').textContent = '🖥 GRÁFICOS: ' + ({ high: 'ALTO', medium: 'MÉDIO', low: 'BAIXO' }[GAME.quality] || GAME.quality.toUpperCase()); }
     pauseBtn('pause-gfx', function () {
       var order = ['high', 'medium', 'low'];
       GAME.setQuality(order[(order.indexOf(GAME.quality) + 1) % order.length]);
@@ -291,7 +291,7 @@ GAME.hud = (function () {
     if (GAME.prefs && GAME.prefs.quality) GAME.setQuality(GAME.prefs.quality, true);
     paintGfxBtn();
     pauseBtn('pause-day', function () { api.refreshTimeBtn(GAME.cycleTimeMode()); });
-    function paintWeatherBtn() { $('pause-weather').textContent = '🌧 WEATHER: ' + GAME.weather.mode.toUpperCase(); }
+    function paintWeatherBtn() { $('pause-weather').textContent = '🌧 CLIMA: ' + ({ AUTO: 'AUTO', CLEAR: 'LIMPO', OVERCAST: 'NUBLADO', RAIN: 'CHUVA', FOG: 'NEVOEIRO' }[GAME.weather.mode.toUpperCase()] || GAME.weather.mode.toUpperCase()); }
     pauseBtn('pause-weather', function () { GAME.weather.cycle(); paintWeatherBtn(); });
     if (GAME.prefs && GAME.prefs.weather) GAME.weather.setMode(GAME.prefs.weather, true);
     paintWeatherBtn();
@@ -311,9 +311,9 @@ GAME.hud = (function () {
       // an import is an overwrite: make sure the player knows the life they
       // are living right now is about to be replaced, and offer the way out
       dialog({
-        title: 'IMPORT SAVE',
-        body: 'Importing REPLACES your current progress — cash, property, garage, your look, everything.\nWant to keep this life? Cancel and use EXPORT SAVE first.',
-        ok: 'IMPORT & OVERWRITE', danger: true,
+        title: 'IMPORTAR SAVE',
+        body: 'Importar SUBSTITUI seu progresso atual — dinheiro, imóveis, garagem, sua aparência, tudo.\nQuer guardar este jogo? Cancele e use EXPORTAR SAVE antes.',
+        ok: 'IMPORTAR E SUBSTITUIR', danger: true,
         onOk: function () {
           // a phone picks the file on a page with no city behind it (main.js
           // importScreen): the picker sends the tab to the background, where
@@ -327,14 +327,14 @@ GAME.hud = (function () {
       // a reset is the import warning with no way back — so it points at the
       // way out first, then asks once more before burning it all down
       dialog({
-        title: 'RESET PROGRESS',
-        body: 'This erases EVERYTHING — cash, missions, stunt jumps, property, garage, your look, your photos. There is no undo.\nWant a backup? Cancel and use EXPORT SAVE first.',
-        ok: 'ERASE EVERYTHING', danger: true,
+        title: 'ZERAR PROGRESSO',
+        body: 'Isso apaga TUDO — dinheiro, missões, saltos de acrobacia, imóveis, garagem, sua aparência, suas fotos. Sem desfazer.\nQuer uma cópia? Cancele e use EXPORTAR SAVE antes.',
+        ok: 'APAGAR TUDO', danger: true,
         onOk: function () {
           dialog({
-            title: 'LAST CHANCE',
-            body: 'Wipe the save and the photo album, and start Costa Rosa from nothing?',
-            ok: 'WIPE THE SAVE', danger: true,
+            title: 'ÚLTIMA CHANCE',
+            body: 'Apagar o save e o álbum de fotos e começar Costa Rosa do zero?',
+            ok: 'APAGAR O SAVE', danger: true,
             onOk: function () {
               GAME.track('progress-reset');
               // (the game's keys only: the origin is shared with other pages)
@@ -355,9 +355,9 @@ GAME.hud = (function () {
       rd.onload = function () {
         var r = GAME.importSave(String(rd.result));
         if (r.ok) { GAME.track('save-imported'); location.reload(); }
-        else dialog({ title: 'IMPORT FAILED', body: r.why, ok: 'OK', cancel: false });
+        else dialog({ title: 'FALHA AO IMPORTAR', body: r.why, ok: 'OK', cancel: false });
       };
-      rd.onerror = function () { dialog({ title: 'IMPORT FAILED', body: 'Could not read that file.', ok: 'OK', cancel: false }); };
+      rd.onerror = function () { dialog({ title: 'FALHA AO IMPORTAR', body: 'Não consegui ler esse arquivo.', ok: 'OK', cancel: false }); };
       rd.readAsText(f);
     });
     pauseBtn('pause-exit', function () { location.reload(); });
@@ -437,18 +437,18 @@ GAME.hud = (function () {
   // ---------- toggleable legend ----------
   var HOSPITAL_HEX = '#f2f4f8', DEST_HEX = '#c6ff3d', DEPOT_HEX = '#ffe9b0';
   var LEGEND = [
-    ['#ffc21a', '★ Story', 'story'],
-    ['#ff8a3d', 'Race', 'race'], ['#38e8ff', 'Courier', 'courier'], ['#ff4fa3', 'Rampage', 'rampage'], ['#ff3b3b', 'Takedown', 'takedown'],
+    ['#ffc21a', '★ História', 'story'],
+    ['#ff8a3d', 'Corrida', 'race'], ['#38e8ff', 'Entrega', 'courier'], ['#ff4fa3', 'Devastação', 'rampage'], ['#ff3b3b', 'Derrubar', 'takedown'],
     // no two families a near-match: armour was the courier's cyan, and the
     // hospital, the destination and the depot were three more pinks beside
     // the rampage's
-    ['#c86bff', 'S — Respray', 'respray'], [HOSPITAL_HEX, 'H — Hospital', 'hospital'], ['#5aa0ff', 'P — Police', 'police'],
-    ['#eef0ff', 'Weapon', 'weapon'], ['#ff4d6a', 'Health', 'health'], ['#4a6cff', 'Armour', 'armor'],
-    ['#8de0ff', '✈ Airport · Ⓗ Helipad · ⚓ Boats', 'airport'],
+    ['#c86bff', 'S — Repintar', 'respray'], [HOSPITAL_HEX, 'H — Hospital', 'hospital'], ['#5aa0ff', 'P — Polícia', 'police'],
+    ['#eef0ff', 'Arma', 'weapon'], ['#ff4d6a', 'Saúde', 'health'], ['#4a6cff', 'Colete', 'armor'],
+    ['#8de0ff', '✈ Aeroporto · Ⓗ Heliponto · ⚓ Barcos', 'airport'],
     // (the ice cream depot is a place of business like the rest: one family,
     // and one less row in the legend)
-    ['#8de8b0', '$ Shops & property · ☀ Depot', 'shops'], ['#5dff9e', '⌂ Your safehouse', 'home'],
-    [DEST_HEX, 'Destination', 'dest'], ['#ffe14f', 'Objective', 'objective']
+    ['#8de8b0', '$ Lojas e imóveis · ☀ Depósito', 'shops'], ['#5dff9e', '⌂ Sua casa segura', 'home'],
+    [DEST_HEX, 'Destino', 'dest'], ['#ffe14f', 'Objetivo', 'objective']
   ];
   // Tap-to-SOLO, like muting a mixing desk: tap a legend and everything ELSE
   // is struck — only that category (plus navigation) stays on the map. Tap it
@@ -802,9 +802,9 @@ GAME.hud = (function () {
     g.fillStyle = '#9df3ff';
     g.fillText('N', rcx, rcy - RR + 2);
     g.fillStyle = 'rgba(207,230,255,.75)';
-    g.fillText('E', rcx + RR - 2, rcy);
+    g.fillText('L', rcx + RR - 2, rcy);
     g.fillText('S', rcx, rcy + RR - 1);
-    g.fillText('W', rcx - RR + 2, rcy);
+    g.fillText('O', rcx - RR + 2, rcy);
   }
 
   function onMapClick(e) {
@@ -836,7 +836,7 @@ GAME.hud = (function () {
     if (!h) return;
     if (h.getAttribute('data-keys') === null) h.setAttribute('data-keys', h.innerHTML);
     h.innerHTML = GAME.controls && GAME.controls.usingPad()
-      ? '<b>Left stick</b> move the cursor &nbsp;·&nbsp; <b>A</b> set a destination there &nbsp;·&nbsp; <b>X</b> clear &nbsp;·&nbsp; <b>LB / RB</b> zoom &nbsp;·&nbsp; <b>D-pad ← →</b> show one kind &nbsp;·&nbsp; <b>BACK</b> or <b>B</b> close'
+      ? '<b>Analógico esquerdo</b> mover o cursor &nbsp;·&nbsp; <b>A</b> marcar destino &nbsp;·&nbsp; <b>X</b> limpar &nbsp;·&nbsp; <b>LB / RB</b> zoom &nbsp;·&nbsp; <b>Direcional ← →</b> mostrar um tipo &nbsp;·&nbsp; <b>BACK</b> ou <b>B</b> fechar'
       : h.getAttribute('data-keys');
   }
   function pickMapAt(wx, wz) {
@@ -863,28 +863,28 @@ GAME.hud = (function () {
     // (the first press wakes the music where the browser held it back:
     // main.js; a pad's A can't, and starts the game)
     var wake = !onPad() && GAME.titleWaiting && GAME.titleWaiting();
-    el['press-enter'].textContent = wake ? (GAME.isTouch ? 'TAP FOR SOUND' : 'PRESS ANY KEY') :
-      GAME.isTouch ? 'TAP TO START' : onPad() ? 'PRESS A' : 'PRESS ENTER';
+    el['press-enter'].textContent = wake ? (GAME.isTouch ? 'TOQUE PARA O SOM' : 'APERTE QUALQUER TECLA') :
+      GAME.isTouch ? 'TOQUE PARA COMEÇAR' : onPad() ? 'APERTE A' : 'APERTE ENTER';
   }
   // the same help for a controller, while one is what you are playing with
-  var PAD_HELP = '<b>Left stick</b> move / steer &nbsp;·&nbsp; <b>Right stick</b> camera &nbsp;·&nbsp; <b>LT</b> aim lock-on &nbsp;·&nbsp; <b>RT</b> fire ' +
-    '(in a vehicle <b>RT / LT</b> are throttle and brake)<br>' +
-    '<b>LB / RB</b> cycle target · drive-by · plane roll &nbsp;·&nbsp; <b>A</b> jump · climb / handbrake &nbsp;·&nbsp; <b>Y</b> enter / exit car &nbsp;·&nbsp; <b>B</b> sprint<br>' +
-    '<b>D-pad ↓</b> weapons &nbsp;·&nbsp; <b>D-pad ← / →</b> radio &nbsp;·&nbsp; <b>R3</b> horn / siren &nbsp;·&nbsp; <b>X</b> job &nbsp;·&nbsp; <b>D-pad ↑</b> retry &nbsp;·&nbsp; ' +
-    '<b>L3</b> photo &nbsp;·&nbsp; <b>BACK</b> map &nbsp;·&nbsp; <b>START</b> pause — Lola, abandon, sound, full screen, the cheats and the rest are there';
+  var PAD_HELP = '<b>Analógico esquerdo</b> mover / dirigir &nbsp;·&nbsp; <b>Analógico direito</b> câmera &nbsp;·&nbsp; <b>LT</b> mirar travando &nbsp;·&nbsp; <b>RT</b> atirar ' +
+    '(no veículo <b>RT / LT</b> são acelerar e freio)<br>' +
+    '<b>LB / RB</b> trocar alvo · atirar do carro · rolamento no avião &nbsp;·&nbsp; <b>A</b> pular · escalar / freio de mão &nbsp;·&nbsp; <b>Y</b> entrar / sair do carro &nbsp;·&nbsp; <b>B</b> correr<br>' +
+    '<b>Direcional ↓</b> armas &nbsp;·&nbsp; <b>Direcional ← / →</b> rádio &nbsp;·&nbsp; <b>R3</b> buzina / sirene &nbsp;·&nbsp; <b>X</b> trabalho &nbsp;·&nbsp; <b>Direcional ↑</b> tentar de novo &nbsp;·&nbsp; ' +
+    '<b>L3</b> foto &nbsp;·&nbsp; <b>BACK</b> mapa &nbsp;·&nbsp; <b>START</b> pausa — Lola, abandonar, som, tela cheia, truques e o resto estão lá';
   var PAD_BAR = {
-    car: '<b>RT / LT</b> drive · <b>stick</b> steer · <b>A</b> handbrake · <b>LB / RB</b> drive-by · <b>Y</b> exit · <b>R3</b> horn · <b>D-pad ← →</b> radio · <b>BACK</b> map',
-    foot: '<b>stick</b> move · <b>B</b> sprint · <b>A</b> jump · <b>LT</b> aim · <b>RT</b> fire · <b>D-pad ↓</b> weapons · <b>Y</b> enter car · <b>BACK</b> map',
-    heli: '<b>RT</b> up · <b>LT</b> down · <b>stick</b> forward / yaw · <b>Y</b> exit / bail out · <b>BACK</b> map',
-    plane: '<b>RT / LT</b> throttle · <b>stick</b> pitch / turn · <b>A</b> climb · <b>B</b> dive · <b>LB / RB</b> barrel roll · <b>Y</b> bail out',
-    chute: '<b>stick</b> steer your descent · glide down to land',
-    swim: '<b>stick</b> swim · <b>B</b> faster stroke · climb out at a beach, pier or low edge · <b>Y</b> board a boat · <b>BACK</b> map',
-    boat: '<b>RT / LT</b> throttle · <b>stick</b> steer · <b>A</b> slide · <b>Y</b> step off · <b>R3</b> horn · <b>D-pad ← →</b> radio · <b>BACK</b> map'
+    car: '<b>RT / LT</b> dirigir · <b>analógico</b> virar · <b>A</b> freio de mão · <b>LB / RB</b> atirar do carro · <b>Y</b> sair · <b>R3</b> buzina · <b>Direcional ← →</b> rádio · <b>BACK</b> mapa',
+    foot: '<b>analógico</b> mover · <b>B</b> correr · <b>A</b> pular · <b>LT</b> mirar · <b>RT</b> atirar · <b>Direcional ↓</b> armas · <b>Y</b> entrar no carro · <b>BACK</b> mapa',
+    heli: '<b>RT</b> subir · <b>LT</b> descer · <b>analógico</b> avançar / girar · <b>Y</b> sair / pular · <b>BACK</b> mapa',
+    plane: '<b>RT / LT</b> aceleração · <b>analógico</b> subir / virar · <b>A</b> subir · <b>B</b> mergulhar · <b>LB / RB</b> rolamento · <b>Y</b> pular',
+    chute: '<b>analógico</b> guiar a descida · deslize até pousar',
+    swim: '<b>analógico</b> nadar · <b>B</b> braçada rápida · saia numa praia, píer ou borda baixa · <b>Y</b> embarcar num barco · <b>BACK</b> mapa',
+    boat: '<b>RT / LT</b> aceleração · <b>analógico</b> virar · <b>A</b> deslizar · <b>Y</b> sair · <b>R3</b> buzina · <b>Direcional ← →</b> rádio · <b>BACK</b> mapa'
   };
   // ...and for thumbs: a phone's title screen used to list WASD and the mouse
-  var TOUCH_HELP = '<b>Left thumb</b> move / steer &nbsp;·&nbsp; <b>Drag the right side</b> look around<br>' +
-    '<b>RUN · JUMP · AIM · FIRE</b> on foot &nbsp;·&nbsp; <b>ENTER</b> get in &nbsp;·&nbsp; <b>GAS / BRAKE</b> drive<br>' +
-    '<b>Tap the radar</b> map &nbsp;·&nbsp; <b>❚❚</b> pause — Lola, the cheats, settings and the rest';
+  var TOUCH_HELP = '<b>Polegar esquerdo</b> mover / dirigir &nbsp;·&nbsp; <b>Arraste o lado direito</b> olhar ao redor<br>' +
+    '<b>CORRER · PULAR · MIRAR · ATIRAR</b> a pé &nbsp;·&nbsp; <b>ENTRAR</b> entrar no carro &nbsp;·&nbsp; <b>ACELERA / FREIO</b> dirigir<br>' +
+    '<b>Toque no radar</b> mapa &nbsp;·&nbsp; <b>❚❚</b> pausa — Lola, truques, configurações e o resto';
   function paintKeyHelp() {
     if (GAME.isTouch) {
       var tc = document.getElementById('controls-card');
@@ -898,9 +898,9 @@ GAME.hud = (function () {
       if (el['pause-controls']) el['pause-controls'].innerHTML = PAD_HELP;
       return;
     }
-    var h = '<b>' + K('KeyW') + K('KeyA') + K('KeyS') + K('KeyD') + '</b> move / drive &nbsp;·&nbsp; <b>Mouse</b> camera &nbsp;·&nbsp; <b>RMB / ' + K('Tab') + '</b> aim lock-on &nbsp;·&nbsp; <b>LMB</b> fire<br>' +
-      '<b>' + K('KeyQ') + ' / ' + K('KeyE') + '</b> cycle target · drive-by · plane roll &nbsp;·&nbsp; <b>' + K('Space') + '</b> jump · climb / handbrake &nbsp;·&nbsp; <b>' + K('KeyF') + '</b> enter / exit car &nbsp;·&nbsp; <b>' + K('ShiftLeft') + '</b> sprint<br>' +
-      '<b>1–9</b> weapons &nbsp;·&nbsp; <b>' + K('Comma') + ' / ' + K('Period') + '</b> radio &nbsp;·&nbsp; <b>' + K('KeyG') + '</b> horn / siren &nbsp;·&nbsp; <b>' + K('KeyJ') + '</b> job &nbsp;·&nbsp; <b>' + K('KeyX') + '</b> abandon mission &nbsp;·&nbsp; <b>' + K('KeyC') + '</b> photo · <b>' + K('KeyV') + '</b> see it &nbsp;·&nbsp; <b>' + K('KeyL') + '</b> Lola &nbsp;·&nbsp; <b>' + K('KeyP') + '</b> map &nbsp;·&nbsp; <b>' + K('Backquote') + '</b> cheats &nbsp;·&nbsp; <b>' + K('KeyM') + '</b> mute &nbsp;·&nbsp; <b>' + K('KeyH') + '</b> hide help &nbsp;·&nbsp; <b>Esc</b> pause';
+    var h = '<b>' + K('KeyW') + K('KeyA') + K('KeyS') + K('KeyD') + '</b> mover / dirigir &nbsp;·&nbsp; <b>Mouse</b> câmera &nbsp;·&nbsp; <b>RMB / ' + K('Tab') + '</b> mirar travando &nbsp;·&nbsp; <b>LMB</b> atirar<br>' +
+      '<b>' + K('KeyQ') + ' / ' + K('KeyE') + '</b> trocar alvo · atirar do carro · rolamento no avião &nbsp;·&nbsp; <b>' + K('Space') + '</b> pular · escalar / freio de mão &nbsp;·&nbsp; <b>' + K('KeyF') + '</b> entrar / sair do carro &nbsp;·&nbsp; <b>' + K('ShiftLeft') + '</b> correr<br>' +
+      '<b>1–9</b> armas &nbsp;·&nbsp; <b>' + K('Comma') + ' / ' + K('Period') + '</b> rádio &nbsp;·&nbsp; <b>' + K('KeyG') + '</b> buzina / sirene &nbsp;·&nbsp; <b>' + K('KeyJ') + '</b> trabalho &nbsp;·&nbsp; <b>' + K('KeyX') + '</b> abandonar missão &nbsp;·&nbsp; <b>' + K('KeyC') + '</b> foto · <b>' + K('KeyV') + '</b> ver &nbsp;·&nbsp; <b>' + K('KeyL') + '</b> Lola &nbsp;·&nbsp; <b>' + K('KeyP') + '</b> mapa &nbsp;·&nbsp; <b>' + K('Backquote') + '</b> truques &nbsp;·&nbsp; <b>' + K('KeyM') + '</b> mudo &nbsp;·&nbsp; <b>' + K('KeyH') + '</b> ocultar ajuda &nbsp;·&nbsp; <b>Esc</b> pausa';
     var card = document.getElementById('controls-card');
     if (card) card.innerHTML = h;
     if (el['pause-controls']) el['pause-controls'].innerHTML = h;
@@ -918,13 +918,13 @@ GAME.hud = (function () {
     ctlMode = mode;
     var wasd = K('KeyW') + K('KeyA') + K('KeyS') + K('KeyD');
     var txt = {
-      car: '<b>' + wasd + '</b> drive · <b>' + K('Space') + '</b> handbrake · <b>' + K('KeyQ') + '/' + K('KeyE') + '</b> drive-by · <b>' + K('KeyF') + '</b> exit · <b>' + K('KeyG') + '</b> horn · <b>' + K('Comma') + '/' + K('Period') + '</b> radio · <b>' + K('KeyP') + '</b> map · <b>' + K('Backquote') + '</b> cheats · <b>' + K('KeyH') + '</b> hide',
-      foot: '<b>' + wasd + '</b> move · <b>' + K('ShiftLeft') + '</b> sprint · <b>' + K('Space') + '</b> jump · <b>RMB</b> aim · <b>LMB</b> fire · <b>1-9</b> · <b>' + K('KeyZ') + '</b> (hold) weapons · <b>' + K('KeyF') + '</b> enter car · <b>' + K('KeyP') + '</b> map · <b>' + K('Backquote') + '</b> cheats · <b>' + K('KeyH') + '</b> hide',
-      heli: '<b>' + K('Space') + '</b> up · <b>' + K('ShiftLeft') + '</b> down · <b>' + K('KeyW') + '/' + K('KeyS') + '</b> forward · <b>' + K('KeyA') + '/' + K('KeyD') + '</b> yaw · <b>' + K('KeyF') + '</b> exit / bail out · <b>' + K('KeyP') + '</b> map',
-      plane: '<b>' + K('KeyW') + '/' + K('KeyS') + '</b> throttle · <b>' + K('Space') + '</b> climb · <b>' + K('ShiftLeft') + '</b> dive · <b>' + K('KeyA') + '/' + K('KeyD') + '</b> turn · <b>' + K('KeyQ') + '/' + K('KeyE') + '</b> barrel roll · <b>' + K('KeyF') + '</b> bail out',
-      chute: '<b>' + wasd + '</b> steer your descent · glide down to land',
-      swim: '<b>' + wasd + '</b> swim · <b>' + K('ShiftLeft') + '</b> faster stroke · climb out at a beach, pier or low edge · <b>' + K('KeyF') + '</b> board a boat · <b>' + K('KeyP') + '</b> map',
-      boat: '<b>' + K('KeyW') + '/' + K('KeyS') + '</b> throttle · <b>' + K('KeyA') + '/' + K('KeyD') + '</b> steer · <b>' + K('Space') + '</b> slide · <b>' + K('KeyF') + '</b> step off · <b>' + K('KeyG') + '</b> horn · <b>' + K('Comma') + '/' + K('Period') + '</b> radio · <b>' + K('KeyP') + '</b> map'
+      car: '<b>' + wasd + '</b> dirigir · <b>' + K('Space') + '</b> freio de mão · <b>' + K('KeyQ') + '/' + K('KeyE') + '</b> atirar do carro · <b>' + K('KeyF') + '</b> sair · <b>' + K('KeyG') + '</b> buzina · <b>' + K('Comma') + '/' + K('Period') + '</b> rádio · <b>' + K('KeyP') + '</b> mapa · <b>' + K('Backquote') + '</b> truques · <b>' + K('KeyH') + '</b> ocultar',
+      foot: '<b>' + wasd + '</b> mover · <b>' + K('ShiftLeft') + '</b> correr · <b>' + K('Space') + '</b> pular · <b>RMB</b> mirar · <b>LMB</b> atirar · <b>1-9</b> · <b>' + K('KeyZ') + '</b> (segure) armas · <b>' + K('KeyF') + '</b> entrar no carro · <b>' + K('KeyP') + '</b> mapa · <b>' + K('Backquote') + '</b> truques · <b>' + K('KeyH') + '</b> ocultar',
+      heli: '<b>' + K('Space') + '</b> subir · <b>' + K('ShiftLeft') + '</b> descer · <b>' + K('KeyW') + '/' + K('KeyS') + '</b> avançar · <b>' + K('KeyA') + '/' + K('KeyD') + '</b> girar · <b>' + K('KeyF') + '</b> sair / pular · <b>' + K('KeyP') + '</b> mapa',
+      plane: '<b>' + K('KeyW') + '/' + K('KeyS') + '</b> aceleração · <b>' + K('Space') + '</b> subir · <b>' + K('ShiftLeft') + '</b> mergulhar · <b>' + K('KeyA') + '/' + K('KeyD') + '</b> virar · <b>' + K('KeyQ') + '/' + K('KeyE') + '</b> rolamento · <b>' + K('KeyF') + '</b> pular',
+      chute: '<b>' + wasd + '</b> guiar a descida · deslize até pousar',
+      swim: '<b>' + wasd + '</b> nadar · <b>' + K('ShiftLeft') + '</b> braçada rápida · saia numa praia, píer ou borda baixa · <b>' + K('KeyF') + '</b> embarcar num barco · <b>' + K('KeyP') + '</b> mapa',
+      boat: '<b>' + K('KeyW') + '/' + K('KeyS') + '</b> aceleração · <b>' + K('KeyA') + '/' + K('KeyD') + '</b> virar · <b>' + K('Space') + '</b> deslizar · <b>' + K('KeyF') + '</b> sair · <b>' + K('KeyG') + '</b> buzina · <b>' + K('Comma') + '/' + K('Period') + '</b> rádio · <b>' + K('KeyP') + '</b> mapa'
     };
     el['controls-bar'].innerHTML = onPad() ? PAD_BAR[mode] : txt[mode];
     el['controls-bar'].style.display = 'block';
@@ -1284,7 +1284,7 @@ GAME.hud = (function () {
       if (apct !== lastAirPct || acol !== lastAirCol) {
         lastAirPct = apct; lastAirCol = acol;
         if (av) {
-          vl.textContent = 'AIRFRAME ' + apct + '%';
+          vl.textContent = 'AERONAVE ' + apct + '%';
           vl.style.color = acol;
           vl.style.display = 'block';
         } else vl.style.display = 'none';
@@ -1421,35 +1421,35 @@ GAME.hud = (function () {
     var box = $('pause-stats');
     if (!box) return;
     var rows = [], isOpen = !GAME.isla || GAME.isla.isOpen();
-    rows.push(['CASH', '$' + Math.floor(GAME.player.cash).toLocaleString(), 'gold']);
+    rows.push(['DINHEIRO', '$' + Math.floor(GAME.player.cash).toLocaleString(), 'gold']);
     var done = 0, total = 0, Sy = GAME.story;
-    if (Sy && Sy.enabled) rows.push(['STORY', Sy.step + ' / ' + Sy.total + (Sy.complete ? ' ✓' : '')]);
+    if (Sy && Sy.enabled) rows.push(['HISTÓRIA', Sy.step + ' / ' + Sy.total + (Sy.complete ? ' ✓' : '')]);
     if (GAME.missions) {
       var nm = GAME.missions.named;
       done = nm.done; total = nm.total;
-      rows.push(['MISSIONS', done + ' / ' + total + (done >= total ? ' ✓' : '')]);
+      rows.push(['MISSÕES', done + ' / ' + total + (done >= total ? ' ✓' : '')]);
     }
-    if (GAME.strangers && GAME.strangers.total) rows.push(['STRANGERS', GAME.strangers.done + ' / ' + GAME.strangers.total]);
+    if (GAME.strangers && GAME.strangers.total) rows.push(['ESTRANHOS', GAME.strangers.done + ' / ' + GAME.strangers.total]);
     if (GAME.stunts) {
       var ST = GAME.stunts;
-      rows.push(['STUNT JUMPS', ST.found + ' / ' + ST.total + (ST.complete ? ' ✓' : '')]);
-      if (isOpen && ST.islaTotal) rows.push(['ISLA JUMPS', ST.islaFound + ' / ' + ST.islaTotal + (ST.islaComplete ? ' ✓' : '')]);
+      rows.push(['SALTOS DE ACROBACIA', ST.found + ' / ' + ST.total + (ST.complete ? ' ✓' : '')]);
+      if (isOpen && ST.islaTotal) rows.push(['SALTOS DA ILHA', ST.islaFound + ' / ' + ST.islaTotal + (ST.islaComplete ? ' ✓' : '')]);
     }
-    if (GAME.tapes && GAME.tapes.total) rows.push(['LOST TAPES', GAME.tapes.found + ' / ' + GAME.tapes.total]);
+    if (GAME.tapes && GAME.tapes.total) rows.push(['FITAS PERDIDAS', GAME.tapes.found + ' / ' + GAME.tapes.total]);
     var homes = (GAME.prefs && GAME.prefs.safehouses) || [];
-    rows.push(['PLACES OWNED', String(homes.length)]);
+    rows.push(['LUGARES COMPRADOS', String(homes.length)]);
     box.innerHTML = rows.map(function (r) {
       return '<span class="k">' + r[0] + '</span><span class="v' + (r[2] ? ' ' + r[2] : '') + '">' + r[1] + '</span>';
     }).join('');
     // what the mission count is FOR while the bridges are still shut
     var pm = $('pause-missions');
     if (pm) pm.textContent = !GAME.missions ? '' : Sy && Sy.enabled
-      ? (Sy.complete ? (done >= total ? 'Every mission done.' : 'The story is done — the side work is still out there.')
-        : 'Next in the story: ' + Sy.name(Sy.next()) + (isOpen ? '' : '  ·  The bridges open with the story.'))
-      : isOpen ? (done >= total ? 'Every mission done.' : '')
-        : Math.min(done, 4) + ' of 4 missions to open the bridges to Isla Verde.';
+      ? (Sy.complete ? (done >= total ? 'Todas as missões concluídas.' : 'A história acabou — os trabalhos avulsos continuam aí.')
+        : 'Próxima da história: ' + Sy.name(Sy.next()) + (isOpen ? '' : '  ·  As pontes abrem com a história.'))
+      : isOpen ? (done >= total ? 'Todas as missões concluídas.' : '')
+        : Math.min(done, 4) + ' de 4 missões para abrir as pontes para Isla Verde.';
     var sj = $('pause-stunts');
-    if (sj) sj.textContent = GAME.stunts && GAME.stunts.complete ? 'Every stunt jump found.' : '';
+    if (sj) sj.textContent = GAME.stunts && GAME.stunts.complete ? 'Todos os saltos de acrobacia encontrados.' : '';
   }
 
   // ---------- what is hurting you ----------
@@ -1490,14 +1490,14 @@ GAME.hud = (function () {
   // the only guidance there was.
   var tipT = 0, TIPS = [
     { at: 7, text: function () {
-      if (GAME.story && GAME.story.enabled) return 'The gold ring is the story — what the Señora wants next. Stop in it to start it. ' +
-        (GAME.isTouch ? 'Tap the radar for the map.' : 'P opens the map.');
-      return 'The coloured rings are missions — races, deliveries, rampages and takedowns. Stop in one to start it. ' +
-        (GAME.isTouch ? 'Tap the radar for the map.' : 'P opens the map.');
+      if (GAME.story && GAME.story.enabled) return 'O anel dourado é a história — o que a Señora quer agora. Pare nele para começar. ' +
+        (GAME.isTouch ? 'Toque no radar para o mapa.' : 'P abre o mapa.');
+      return 'Os anéis coloridos são missões — corridas, entregas, devastações e derrubadas. Pare num deles para começar. ' +
+        (GAME.isTouch ? 'Toque no radar para o mapa.' : 'P abre o mapa.');
     } },
     { at: 17, text: function () {
-      if (GAME.story && GAME.story.enabled) return GAME.isla && !GAME.isla.isOpen() ? 'The other colours are side work, and more of it opens as the story goes. The bridges east open with the story.' : '';
-      return GAME.isla && !GAME.isla.isOpen() ? 'Pass any 4 of them and the bridges east to Isla Verde open.' : '';
+      if (GAME.story && GAME.story.enabled) return GAME.isla && !GAME.isla.isOpen() ? 'As outras cores são trabalhos avulsos, e mais coisas abrem conforme a história avança. As pontes a leste abrem com a história.' : '';
+      return GAME.isla && !GAME.isla.isOpen() ? 'Complete 4 delas e as pontes a leste para Isla Verde abrem.' : '';
     } }
   ];
   function stepTips(dt) {
@@ -1604,7 +1604,7 @@ GAME.hud = (function () {
     $('game-modal-title').textContent = opts.title || '';
     $('game-modal-body').textContent = opts.body || '';
     var ok = $('game-modal-ok'), cancel = $('game-modal-cancel');
-    ok.textContent = opts.ok || 'CONFIRM';
+    ok.textContent = opts.ok || 'CONFIRMAR';
     ok.className = 'mbtn' + (opts.danger ? ' danger' : '');
     cancel.style.display = opts.cancel === false ? 'none' : '';
     $('game-modal').style.display = 'flex';
@@ -1720,7 +1720,7 @@ GAME.hud = (function () {
       // a ride (the lift, the wheel) keeps the camera: a button of its own on
       // the bars, since the thumbs are put away and a tap anywhere else skips
       var photo = !!(on && opts && opts.photo);
-      if (sk) sk.textContent = (photo && !GAME.isTouch ? 'C · PHOTO     ' : '') + (GAME.isTouch ? 'TAP TO SKIP' : 'SPACE OR CLICK TO SKIP');
+      if (sk) sk.textContent = (photo && !GAME.isTouch ? 'C · FOTO     ' : '') + (GAME.isTouch ? 'TOQUE PARA PULAR' : 'ESPAÇO OU CLIQUE PARA PULAR');
       if (ph) {
         ph.style.display = photo ? 'block' : 'none';
         ph.onpointerdown = photo ? function (e) { e.preventDefault(); e.stopPropagation(); if (GAME.photo) GAME.photo.snap(); } : null;
@@ -1791,14 +1791,14 @@ GAME.hud = (function () {
       var pf = $('pause-fs');
       if (pf) {
         pf.style.display = GAME.isStandalone && GAME.isStandalone() ? 'none' : '';
-        pf.textContent = GAME.fullscreenEl && GAME.fullscreenEl() ? '⛶ FULL SCREEN: ON' : '⛶ FULL SCREEN: OFF';
+        pf.textContent = GAME.fullscreenEl && GAME.fullscreenEl() ? '⛶ TELA CHEIA: LIGADA' : '⛶ TELA CHEIA: DESLIGADA';
       }
     },
     // AUTO runs the day/night cycle; DAY / NIGHT pin it
     refreshTimeBtn: function (mode) {
       var e = $('pause-day');
       if (!e) return;
-      e.textContent = mode === 'day' ? '☀ TIME: DAY' : mode === 'night' ? '🌙 TIME: NIGHT' : '🕓 TIME: AUTO';
+      e.textContent = mode === 'day' ? '☀ HORA: DIA' : mode === 'night' ? '🌙 HORA: NOITE' : '🕓 HORA: AUTO';
     },
     // names the POI you're near ('' hides it)
     setPoiHint: function (text) {
@@ -1815,7 +1815,7 @@ GAME.hud = (function () {
       scr.style.display = 'flex';
       scr.querySelector('.big-sub').textContent = sub || '';
       var hint = scr.querySelector('.big-hint');
-      if (hint) hint.textContent = GAME.isTouch ? 'TAP TO CONTINUE' : 'PRESS ' + K('KeyR') + ' TO CONTINUE';
+      if (hint) hint.textContent = GAME.isTouch ? 'TOQUE PARA CONTINUAR' : 'APERTE ' + K('KeyR') + ' PARA CONTINUAR';
     },
     hideBig: function () {
       el['wasted-screen'].style.display = 'none';
@@ -1866,7 +1866,7 @@ GAME.hud = (function () {
       var ph = $('pause-hint');
       if (p && ph) {
         if (ph.__mouse === undefined) ph.__mouse = ph.innerHTML;
-        if (GAME.isTouch) ph.textContent = 'Tap RESUME, or anywhere off the menu, to carry on';
+        if (GAME.isTouch) ph.textContent = 'Toque em CONTINUAR, ou fora do menu, para voltar';
         else ph.innerHTML = ph.__mouse;
       }
       paintPauseStats();
@@ -2019,7 +2019,7 @@ GAME.nav = (function () {
     setDest: function (x, z) {
       dest = { x: x, z: z };
       computePath();
-      GAME.hud.message('Destination set — follow the route.', 2);
+      GAME.hud.message('Destino marcado — siga a rota.', 2);
     },
     clear: function () { dest = null; path = []; },
     update: function (dt) {
@@ -2038,7 +2038,7 @@ GAME.nav = (function () {
       var dRoad = dest.rx !== undefined ? U.dist2(px, pz, dest.rx, dest.rz) : 1e18;
       if (dNow < R2 || (dRoad < R2 && dNow < 55 * 55)) {
         dest = null; path = [];
-        GAME.hud.message('You have arrived.', 2.5);
+        GAME.hud.message('Você chegou.', 2.5);
         GAME.audio.pickup();
         GAME.haptics.checkpoint();
       }

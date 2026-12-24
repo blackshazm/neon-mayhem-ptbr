@@ -6,6 +6,11 @@
 // (CHROMIUM_PATH env var, or Playwright's own browser install), the repo
 // served on an ephemeral port — no other setup, no network.
 //
+// Marco 2 (PT-BR): checks that hunt for interface wording now expect the
+// translated labels (MUDO, APERTE ENTER, CORRER, BICO/FIM, TELA CHEIA,
+// VIBRAÇÃO...). Only the expected strings changed — the behaviour each
+// check holds to is unchanged.
+//
 // Where smoke.js asks "does the game still run", this asks "do these
 // particular bugs stay dead". Every check here fails on the code as it was
 // before its fix, which is the only thing that makes a regression check
@@ -1566,7 +1571,7 @@ function withTimeout(p, ms) {
     return r;
   });
   check('audit: M mutes, says so on the pause screen, and is remembered',
-    mute.muted === true && mute.label.indexOf('MUTED') >= 0 && mute.pref === true, JSON.stringify(mute));
+    mute.muted === true && mute.label.indexOf('MUDO') >= 0 && mute.pref === true, JSON.stringify(mute));
   check('audit: and M again undoes all three', mute.back === true && mute.backPref === false, JSON.stringify(mute));
 
   // The closed bridge explains itself once per approach, up on the deck — not
@@ -2466,7 +2471,7 @@ function withTimeout(p, ms) {
     GAME.canFullscreen = false;
     window.__msgs = [];
     GAME.toggleFullscreen();
-    r.iphone = window.__msgs.some(function (t) { return t.indexOf('Add to Home Screen') >= 0; });
+    r.iphone = window.__msgs.some(function (t) { return t.indexOf('Adicionar à Tela Inicial') >= 0; });
     GAME.canFullscreen = can0;
     GAME.test.fastForward(1);
     return r;
@@ -2479,7 +2484,7 @@ function withTimeout(p, ms) {
     ux.fonts.every(function (f) { return /Arial|Segoe|Helvetica/.test(f); }), JSON.stringify(ux.fonts));
   check('ux: the controls hint is at least 13 px', ux.hintPx >= 13, ux.hintPx + ' px');
   check('ux: the title says LOADING until it can answer, then asks for a press',
-    /id="press-enter" class="loading"/.test(html) && ux.title.cls.indexOf('loading') < 0 && /PRESS ENTER|TAP TO START|PRESS ANY KEY|TAP FOR SOUND/.test(ux.title.text),
+    /id="press-enter" class="loading"/.test(html) && ux.title.cls.indexOf('loading') < 0 && /APERTE ENTER|TOQUE PARA COMEÇAR|APERTE QUALQUER TECLA|TOQUE PARA O SOM/.test(ux.title.text),
     JSON.stringify(ux.title));
   check('ux: a click just beside a pause button does not resume', ux.stillPaused);
   check('ux: a click or a tap on the empty pause screen resumes, a scrolling drag does not',
@@ -3019,7 +3024,7 @@ function withTimeout(p, ms) {
       Cs.bind('KeyQ', 'KeyK');
       r.swap = { f: Cs.label('KeyF'), q: Cs.label('KeyQ') };
       GAME.test.fastForward(0.3);
-      r.barSaysIt = (document.getElementById('controls-bar').innerHTML.indexOf('<b>Q</b> enter car') >= 0);
+      r.barSaysIt = (document.getElementById('controls-bar').innerHTML.indexOf('<b>Q</b> entrar no carro') >= 0);
       Cs.reset();
       r.resetF = Cs.label('KeyF');
       // the mouse: twice the speed turns twice as far, and invert flips up
@@ -3762,9 +3767,9 @@ function withTimeout(p, ms) {
     var btn = document.getElementById('pause-abandon');
     r.btnHidden = btn.style.display === 'none';   // (paused below, so it has been painted)
     GAME.togglePause();
-    r.btnShown = btn.style.display !== 'none' && /CLOCK OFF/.test(btn.textContent);
+    r.btnShown = btn.style.display !== 'none' && /SAIR DO TURNO/.test(btn.textContent);
     btn.dispatchEvent(new MouseEvent('click', { bubbles: true }));
-    r.btnAsks = GAME.paused && !!M.active && /SURE/.test(btn.textContent);
+    r.btnAsks = GAME.paused && !!M.active && /CERTEZA/.test(btn.textContent);
     btn.dispatchEvent(new MouseEvent('click', { bubbles: true }));
     GAME.test.fastForward(0.2);
     r.btnDone = !GAME.paused && !M.active;
@@ -4316,9 +4321,9 @@ function withTimeout(p, ms) {
       // the pause screen switch says which it is, and flips it
       GAME.togglePause();
       var b = document.getElementById('pause-tips');
-      r.btnOn = /ON/.test(b.textContent);
+      r.btnOn = /: LIGADAS/.test(b.textContent);
       b.dispatchEvent(new MouseEvent('click', { bubbles: true }));
-      r.btnOff = /OFF/.test(b.textContent) && !L.tips;
+      r.btnOff = /DESLIGADAS/.test(b.textContent) && !L.tips;
       b.dispatchEvent(new MouseEvent('click', { bubbles: true }));
       r.btnBack = L.tips;
       GAME.togglePause();
@@ -7630,9 +7635,9 @@ function withTimeout(p, ms) {
         // it lives in SETTINGS: open that card, as a pad would
         document.getElementById('ptab-settings').dispatchEvent(new MouseEvent('click', { bubbles: true }));
         var fsb = document.getElementById('pause-fs');
-        r.fsListed = !!fsb && fsb.offsetParent !== null && /FULL SCREEN/.test(fsb.textContent);
+        r.fsListed = !!fsb && fsb.offsetParent !== null && /TELA CHEIA/.test(fsb.textContent);
         if (fsb) fsb.dispatchEvent(new MouseEvent('click', { bubbles: true }));
-        r.fsWaited = fsCalls === 0 && fsMsgs.some(function (t) { return /next one you make/.test(t); });
+        r.fsWaited = fsCalls === 0 && fsMsgs.some(function (t) { return /próximo leva você/.test(t); });
         tap(9);     // (resuming tries again too, as it always has)
         var fsBefore = fsCalls;
         window.dispatchEvent(new KeyboardEvent('keydown', { code: 'KeyZ' }));
@@ -9868,7 +9873,7 @@ function withTimeout(p, ms) {
   check('isla boats: and the speedboat is there, takes you aboard, and goes',
     iv.spawned === 'boat' && iv.aboard && iv.away > 20 && iv.stillWet, JSON.stringify({ spawned: iv.spawned, aboard: iv.aboard, away: iv.away, wet: iv.stillWet }));
   check('map legend: the depot rides with Shops & property, not a row of its own',
-    iv.legendKeys.indexOf('icecream') < 0 && iv.legendKeys.indexOf('shops') >= 0 && /Depot/.test(iv.shopsRow), JSON.stringify({ keys: iv.legendKeys, shops: iv.shopsRow }));
+    iv.legendKeys.indexOf('icecream') < 0 && iv.legendKeys.indexOf('shops') >= 0 && /Depósito/.test(iv.shopsRow), JSON.stringify({ keys: iv.legendKeys, shops: iv.shopsRow }));
   check('map legend: solo Shops and the depot stays; solo Health and it goes',
     iv.inkAll > 20 && iv.inkShops > 20 && iv.inkHealth === 0, JSON.stringify({ all: iv.inkAll, shops: iv.inkShops, health: iv.inkHealth }));
 
@@ -11754,7 +11759,7 @@ function withTimeout(p, ms) {
       }));
     }
     var run = null, all = document.querySelectorAll('.tbtn');
-    for (var i = 0; i < all.length; i++) if (all[i].textContent === 'RUN') run = all[i];
+    for (var i = 0; i < all.length; i++) if (all[i].textContent === 'CORRER') run = all[i];
     if (!run) return { found: false };
 
     P.health = 100;
@@ -11826,7 +11831,7 @@ function withTimeout(p, ms) {
     }
     function jobBtn() {
       var all = document.querySelectorAll('.tbtn');
-      for (var i = 0; i < all.length; i++) if (/^(JOB|END)$/.test(all[i].textContent)) return all[i];
+      for (var i = 0; i < all.length; i++) if (/^(BICO|FIM)$/.test(all[i].textContent)) return all[i];
       return null;
     }
     GAME.police.clearWanted();
@@ -11836,17 +11841,17 @@ function withTimeout(p, ms) {
     var amb = GAME.vehicles.spawnCar('ambulance', 120, -100, 0, {});
     GAME.test.enterNearestCar(amb); GAME.test.fastForward(1.2);
     var b = jobBtn();
-    r.offered = !!b && b.style.display !== 'none' && b.textContent === 'JOB';
+    r.offered = !!b && b.style.display !== 'none' && b.textContent === 'BICO';
     if (b) press(b);
     GAME.test.fastForward(0.5);
     r.onShift = !!(M.active && M.active.def.id === 'ambulance');
     b = jobBtn();
-    r.endShown = !!b && b.style.display !== 'none' && b.textContent === 'END';
+    r.endShown = !!b && b.style.display !== 'none' && b.textContent === 'FIM';
     if (b) press(b);
     GAME.test.fastForward(0.5);
     r.ended = !M.active && P.inCar;
     b = jobBtn();
-    r.backToJob = !!b && b.textContent === 'JOB';
+    r.backToJob = !!b && b.textContent === 'BICO';
     GAME.exitCar(); GAME.test.fastForward(0.3);
     GAME.vehicles.removeCar(amb);
     return r;
@@ -11931,9 +11936,9 @@ function withTimeout(p, ms) {
              onSent: sent.slice(), back: GAME.haptics.on, text2: b.textContent };
   });
   check('touch: the rumble switch is offered on a touch device',
-    hapBtn.shown && /RUMBLE/.test(hapBtn.text0), 'shown=' + hapBtn.shown + ' text=' + hapBtn.text0);
+    hapBtn.shown && /VIBRAÇÃO/.test(hapBtn.text0), 'shown=' + hapBtn.shown + ' text=' + hapBtn.text0);
   check('touch: pressing it turns rumble off, relabels, and remembers',
-    hapBtn.before === true && hapBtn.mid.on === false && /OFF/.test(hapBtn.mid.text) && hapBtn.mid.pref === true,
+    hapBtn.before === true && hapBtn.mid.on === false && /DESLIGADA/.test(hapBtn.mid.text) && hapBtn.mid.pref === true,
     'on=' + hapBtn.mid.on + ' text=' + hapBtn.mid.text + ' pref=' + hapBtn.mid.pref);
   // Switching it on and feeling nothing tells you nothing — the setting reads
   // as a promise rather than as something that happened.
@@ -11946,7 +11951,7 @@ function withTimeout(p, ms) {
     hapBtn.offSent.filter(function (v) { return Array.isArray(v) ? v.length : v > 0; }).length === 0,
     'sent=' + JSON.stringify(hapBtn.offSent));
   check('touch: and pressing it again turns it back on',
-    hapBtn.back === true && /ON/.test(hapBtn.text2), 'on=' + hapBtn.back + ' text=' + hapBtn.text2);
+    hapBtn.back === true && /: LIGADA/.test(hapBtn.text2), 'on=' + hapBtn.back + ' text=' + hapBtn.text2);
   // Handedness: the buttons, the stick's half and the camera's half all have
   // to move together. Leaving any one behind puts both thumbs on the same side.
   var hand = await tpage.evaluate(function () {
@@ -12005,7 +12010,7 @@ function withTimeout(p, ms) {
     hand.leftyCamLeft !== 0 && hand.leftyCamRight === 0,
     'left=' + hand.leftyCamLeft + ' right=' + hand.leftyCamRight);
   check('touch: the choice is remembered and the label says which hand it is on',
-    hand.pref === true && /LEFT/.test(hand.leftyLabel) && /RIGHT/.test(hand.backLabel),
+    hand.pref === true && /ESQUERDA/.test(hand.leftyLabel) && /DIREITA/.test(hand.backLabel),
     'pref=' + hand.pref + ' lefty="' + hand.leftyLabel + '" back="' + hand.backLabel + '"');
   check('touch: switching back restores the original layout',
     hand.backOn === false && hand.back.zoneLeft === '0px' && hand.back.btnRight === hand.right.btnRight,
@@ -12039,7 +12044,7 @@ function withTimeout(p, ms) {
       setTimeout(function () {
         GAME.hud.message = m0;
         delete document.documentElement.requestFullscreen;   // the real one again
-        r.said = m.some(function (t) { return /would not go full screen/.test(t); });
+        r.said = m.some(function (t) { return /entrou em tela cheia/.test(t); });
         res(r);
       }, 250);
     });
@@ -13262,7 +13267,7 @@ function withTimeout(p, ms) {
   await page.keyboard.press('Backquote');
   var typed = await page.evaluate(function () {
     var C = GAME.cheats, r = { open: C.isOpen && GAME.paused };
-    r.hint = /cheats/.test(document.getElementById('controls-bar').textContent);
+    r.hint = /truques/.test(document.getElementById('controls-bar').textContent);
     return r;
   });
   await page.keyboard.type('NUTTER');
@@ -13511,7 +13516,7 @@ function withTimeout(p, ms) {
       var c0 = drive('sedan');
       c0.hp = c0.spec.hp * 0.2;
       GAME.test.teleport(s.x, s.z); GAME.test.fastForward(0.5);
-      r.wreck = P.inCar && X.wanted('sedan') && /one piece/.test(X.hint);
+      r.wreck = P.inCar && X.wanted('sedan') && /querem inteiro/.test(X.hint);
       // a good one ships
       GAME.exitCar(); GAME.test.fastForward(1.5);
       GAME.test.teleport(s.x + 30, s.z); GAME.test.fastForward(0.3);
@@ -13526,7 +13531,7 @@ function withTimeout(p, ms) {
       drive('sedan');
       var cash2 = P.cash;
       GAME.test.teleport(s.x, s.z); GAME.test.fastForward(0.5);
-      r.once = P.inCar && P.cash === cash2 && /already/.test(X.hint);
+      r.once = P.inCar && P.cash === cash2 && /já enviou/.test(X.hint);
       // the rest of list one, and its bonus
       ['taxi', 'van', 'sports', 'motorcycle', 'police'].forEach(function (t) { GAME.prefs.exported[t] = true; });
       delete GAME.prefs.exported.police;
@@ -14987,7 +14992,7 @@ function withTimeout(p, ms) {
     }
     return r;
   });
-  check('photos: an empty album says so in big type, and how to take one', ui43.album.shown && ui43.album.big >= 26 && ui43.album.sub >= 16 && /No photos yet/.test(ui43.album.says) && /Press C/.test(ui43.album.says), JSON.stringify(ui43.album));
+  check('photos: an empty album says so in big type, and how to take one', ui43.album.shown && ui43.album.big >= 26 && ui43.album.sub >= 16 && /Nenhuma foto ainda/.test(ui43.album.says) && /Aperte C/.test(ui43.album.says), JSON.stringify(ui43.album));
 
   // ---------- 44: every jump on both islands, and a tank ----------
   // The tank only ever turned up at six stars or by cheat. Finishing every

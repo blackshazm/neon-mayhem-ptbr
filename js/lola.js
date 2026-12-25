@@ -26,32 +26,32 @@ GAME.lola = (function () {
     // (who is left, and their hours: strangers.js)
     strangers: function () {
       var S = GAME.strangers, left = S && S.hours ? S.hours() : [];
-      var intro = 'People round town with a favour to ask — a ? over their head. Each keeps their own hours, so if a spot\'s empty, come back later. Help one out and that\'s that: they won\'t need you again.';
-      if (!left.length) return intro + (S && S.done ? ' And there\'s nobody left who needs you — every one of them sorted.' : '');
-      return intro + ' Still to help: ' + left.map(function (h) { return h.who.toLowerCase().replace(/\b[a-z]/g, function (c) { return c.toUpperCase(); }) + ', ' + h.text + (h.out ? ' (out now)' : ''); }).join('; ') + '.';
+      var intro = 'Gente pela cidade com um favor pra pedir — um ? sobre a cabeça. Cada um tem seu horário, então se o ponto estiver vazio, volte depois. Ajude um e pronto: eles não vão precisar de você de novo.';
+      if (!left.length) return intro + (S && S.done ? ' E não sobrou ninguém precisando de você — todos resolvidos.' : '');
+      return intro + ' Ainda pra ajudar: ' + left.map(function (h) { return h.who.toLowerCase().replace(/\b[a-z]/g, function (c) { return c.toUpperCase(); }) + ', ' + h.text + (h.out ? ' (na rua agora)' : ''); }).join('; ') + '.';
     },
-    tape: 'That\'s a lost tape. A pirate DJ broadcast off the end of the pier till they shut him down, and his mixtapes went everywhere — thirty of them, both islands. Each one pays; the radar glints when you\'re close. Find them all and he\'s back on the air.',
-    stunt: 'Unique stunt jump! Every ramp in town pays the first time you clear it — the faster the better. Find them all and it\'s worth your while.',
-    islaJump: 'Isla Verde keeps its own ten jumps, on a tally of their own — and a prize of its own when you\'ve cleared them all.',
-    star: 'You\'ve caught the law\'s eye. Get out of sight and lie low and it fades. Fresh paint at a respray loses a star or two, and the desk sergeant at the station can lose the paperwork — for a price.',
-    stars3: 'Three stars: they know your face now, so paint won\'t fool them. Break their line of sight and lie low, or go and see the sergeant. A night at home helps too.',
-    wasted: 'You\'ll live. The hospital keeps your cash but your guns are gone. Own a place and you wake up there instead, with everything.',
-    busted: 'Busted. They take a fine and your hardware. Next time lose the stars before they box you in — a car stopped next to a cruiser is a car they can cuff you out of.',
-    boat: 'A boat! No cruiser can follow you out on the water — but the harbour patrol has launches of its own. The bay has work too: look for the rings by the piers.',
-    heli: function () { return touch() ? 'Now you\'re flying. UP and DN take her up and down. The ceiling\'s around two hundred metres — and the law follows up here with a helicopter of its own.'
-      : 'Now you\'re flying. ' + K('Space') + ' takes her up, ' + K('ShiftLeft') + ' down. The ceiling\'s around two hundred metres — and the law follows up here with a helicopter of its own.'; },
-    plane: function () { return 'Runway\'s that way. Build some speed, pull up, and if it all goes wrong, ' + (touch() ? 'EXIT' : K('KeyF')) + ' gets you out with a parachute.'; },
-    swim: 'Swimming? You can\'t hold a gun in the water. Climb out up the sand, onto a pier, or anywhere low enough to grab.',
-    respray: 'Fresh paint, fresh start — up to two stars go with the old colour. From three up they know your face, and paint won\'t help.',
-    job: function () { return 'That ride has work in it. ' + (touch() ? 'Press JOB' : 'Press ' + K('KeyJ')) + ' to start a shift — every run pays, and each level asks a bit more of you.'; },
-    shop: 'Shops are walk-ins: stand on the glowing mat at the door. Guns, clothes, cars, a place to live — if you\'ve got the money.',
-    home: 'Your own place. Sleep it off to skip eight hours and shed some heat, and if you go down nearby you wake up here instead of the hospital.',
-    casino: 'The Lucky Gull. The wheel\'s honest, mostly, the horses run on the screens down the right, and the bar patches you up. Spend what you can afford to lose.',
-    derby: 'Gull Downs! Pick a horse and a stake. The odds are on the board: a 4/1 shot pays four times your stake plus your money back, and the long shots pay big because they mostly lose. Then watch it run.',
-    wardrobe: 'Everything you own hangs in here, and changing is free. Buy something at THREADS and it turns up in every place you own.',
-    robbery: 'Holding up a shop? Keep the gun on him and don\'t blink — the till empties for as long as you do. The alarm went the second his hands did, so have a way out.',
-    business: 'A business of your own. The till fills through the day — three days of it, no more — and sits there till you come and empty it at the counter. Leave it too long and somebody with a mask will empty it for you.',
-    photo: function () { return 'Nice shot. Your photos are kept in the album — ' + (touch() ? 'PAUSE' : 'Esc') + ', then PHOTOS — and you can download the ones you like.'; }
+    tape: 'Essa é uma fita perdida. Um DJ pirata transmitia do fim do píer até fecharem ele, e as mixtapes dele se espalharam — trinta, nas duas ilhas. Cada uma paga; o radar brilha quando você chega perto. Ache todas e ele volta ao ar.',
+    stunt: 'Salto de acrobacia único! Cada rampa da cidade paga na primeira vez que você passa — quanto mais rápido, melhor. Ache todas e vale o esforço.',
+    islaJump: 'A Isla Verde tem seus próprios dez saltos, com uma contagem separada — e um prêmio próprio quando você passar por todos.',
+    star: 'Você chamou a atenção da lei. Saia de vista e fique de baixa que a procuração baixa. Repintar o carro tira uma ou duas estrelas, e o sargento de plantão na delegacia faz o papel sumir — por um preço.',
+    stars3: 'Três estrelas: agora eles conhecem seu rosto, pintura não engana. Quebre a linha de visão e fique de baixa, ou vá ver o sargento. Uma noite em casa também ajuda.',
+    wasted: 'Você vai ficar bem. O hospital fica com seu dinheiro, mas suas armas sumiram. Se tiver um lugar seu, acorda lá, com tudo.',
+    busted: 'Preso. Cobram uma multa e levam suas armas. Da próxima, perca as estrelas antes que te cerquem — parado ao lado de uma viatura, eles abrem o carro e te algemam.',
+    boat: 'Um barco! Nenhuma viatura segue você na água — mas a patrulha do porto tem lanchas próprias. A baía também tem trabalho: procure os anéis perto dos píeres.',
+    heli: function () { return touch() ? 'Agora você está voando. UP e DN sobem e descem. O teto é uns duzentos metros — e a lei te segue lá em cima com um helicóptero próprio.'
+      : 'Agora você está voando. ' + K('Space') + ' sobe, ' + K('ShiftLeft') + ' desce. O teto é uns duzentos metros — e a lei te segue lá em cima com um helicóptero próprio.'; },
+    plane: function () { return 'A pista fica naquela direção. Ganhe velocidade, puxe pra cima, e se tudo der errado, ' + (touch() ? 'EXIT' : K('KeyF')) + ' te tira de lá com um paraquedas.'; },
+    swim: 'Nadando? Não dá pra segurar arma na água. Saia na areia, num píer, ou em qualquer lugar baixo pra agarrar.',
+    respray: 'Pintura nova, recomeço — até duas estrelas vão embora com a tinta velha. De três pra cima eles conhecem seu rosto, e pintura não ajuda.',
+    job: function () { return 'Esse veículo tem trabalho. ' + (touch() ? 'Aperte JOB' : 'Aperte ' + K('KeyJ')) + ' pra começar um turno — cada corrida paga, e cada nível pede um pouco mais de você.'; },
+    shop: 'As lojas são de entrada direta: fique no tapete brilhante na porta. Armas, roupas, carros, um lugar pra morar — se tiver dinheiro.',
+    home: 'Seu lugar. Durma pra pular oito horas e baixar o procurado, e se cair por perto você acorda aqui, não no hospital.',
+    casino: 'O Lucky Gull. A roleta é honesta, mais ou menos, os cavalos correm nas telas à direita, e o bar te remenda. Gaste só o que pode perder.',
+    derby: 'Gull Downs! Escolha um cavalo e uma aposta. As cotações estão no quadro: 4/1 paga quatro vezes a aposta mais o seu dinheiro de volta, e os azarões pagam alto porque quase sempre perdem. Depois é só ver a corrida.',
+    wardrobe: 'Tudo que você tem fica pendurado aqui, e trocar é de graça. Compre algo na THREADS e aparece em todos os seus lugares.',
+    robbery: 'Assaltando uma loja? Mantenha a arma nele e não pisque — o caixa esvazia enquanto você segurar. O alarme tocou no segundo em que ele levantou as mãos, então tenha uma saída.',
+    business: 'Um negócio seu. O caixa enche ao longo do dia — três dias, não mais — e fica lá até você ir esvaziar no balcão. Demore demais e alguém de máscara esvazia pra você.',
+    photo: function () { return 'Boa foto. Suas fotos ficam no álbum — ' + (touch() ? 'PAUSA' : 'Esc') + ', depois FOTOS — e você pode baixar as que gostar.'; }
   };
 
   function prefs() { GAME.prefs = GAME.prefs || {}; return GAME.prefs; }
@@ -109,9 +109,9 @@ GAME.lola = (function () {
   // which way, as the map has it: north is up the map (-z), east is right (+x)
   function way(x, z) {
     var f = F(), a = Math.atan2(x - f.x, -(z - f.z)) * 180 / Math.PI;
-    return ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west'][Math.round(((a + 360) % 360) / 45) % 8];
+    return ['norte', 'nordeste', 'leste', 'sudeste', 'sul', 'sudoeste', 'oeste', 'noroeste'][Math.round(((a + 360) % 360) / 45) % 8];
   }
-  function there(x, z) { return far(x, z) + ' ' + way(x, z) + ' of you'; }
+  function there(x, z) { return far(x, z) + ' ' + way(x, z) + ' de você'; }
   function islaOpen() { return !GAME.isla || GAME.isla.isOpen(); }
   function onIsla(x, z) { return !!(GAME.isla && GAME.isla.contains && GAME.isla.contains(x, z)); }
   function reachable(x, z) { return islaOpen() || !onIsla(x, z); }
@@ -127,10 +127,10 @@ GAME.lola = (function () {
   }
   function locs(kind) { return GAME.shops && GAME.shops.locations ? GAME.shops.locations().filter(function (l) { return l.kind === kind && l.at && !(GAME.shops.hidden && GAME.shops.hidden(l)); }) : []; }
   function mark(x, z, what) {
-    return { label: '📍 MARK IT ON MY MAP', fn: function () {
+    return { label: '📍 MARCAR NO MEU MAPA', fn: function () {
       if (GAME.nav) GAME.nav.setDest(x, z);
       close();
-      if (GAME.hud && GAME.hud.pager) GAME.hud.pager('LOLA', 'Marked: ' + what + '. Follow the line on your radar.');
+      if (GAME.hud && GAME.hud.pager) GAME.hud.pager('LOLA', 'Marcado: ' + what + '. Siga a linha no seu radar.');
     } };
   }
 
@@ -139,11 +139,11 @@ GAME.lola = (function () {
     var M = GAME.missions, a = M && M.active;
     if (!a && GAME.guide && GAME.guide.step) return { say: GAME.guide.now() };
     if (a) {
-      return { say: 'You\'re on ' + a.def.name + ' right now: ' + (M.objectiveText() || 'see it through') +
-        '. Finish it — or ' + (touch() || onPad() ? 'ABANDON on the pause screen' : K('KeyX') + ' twice') + ' if you want out.' };
+      return { say: 'Você está em ' + a.def.name + ' agora: ' + (M.objectiveText() || 'leve até o fim') +
+        '. Termine — ou ' + (touch() || onPad() ? 'ABANDONE na tela de pausa' : K('KeyX') + ' duas vezes') + ' se quiser sair.' };
     }
     var bests = GAME.bests || {}, S = GAME.story;
-    var KIND = { race: 'a race', courier: 'a delivery', takedown: 'a takedown', rampage: 'a rampage', story: 'the Señora\'s business' };
+    var KIND = { race: 'uma corrida', courier: 'uma entrega', takedown: 'uma derrubada', rampage: 'uma devastação', story: 'o negócio da Señora' };
     // the story first: whatever the Señora wants next (story.js)
     if (S && S.enabled && !S.complete) {
       // (no 'arrival' here: on the way in from the airport you have not met her)
@@ -153,74 +153,74 @@ GAME.lola = (function () {
       // the last of it: her, outside the lock-up, one till five (strangers.js)
       if (nx === 'afterhours' && GAME.strangers && GAME.strangers.lolaSpot) {
         var ls = GAME.strangers.lolaSpot();
-        return { say: 'Me. Outside the lock-up, one till five — I\'m off the switchboard. Bring a car. A nice one.',
+        return { say: 'Eu. Do lado de fora do depósito, das uma às cinco — estou de folga da central. Traga um carro. Um carro bom.',
           acts: ls ? [mark(ls.x, ls.z, 'LOLA')] : [] };
       }
-      if (nx === 'heist') return { say: 'The Señora\'s big score: the Savings & Loan, and Rico\'s money in it. Pick THE BIG SCORE on my menu when you\'re ready.' };
+      if (nx === 'heist') return { say: 'O grande golpe da Señora: a Savings & Loan, e o dinheiro do Rico lá dentro. Escolha O GRANDE GOLPE no meu menu quando estiver pronto.' };
       var sd = M && M.DEFS.filter(function (x) { return x.id === nx; })[0];
       if (sd && sd.start && reachable(sd.start.x, sd.start.z)) {
-        return { say: sd.name + ' — ' + (KIND[sd.type] || 'a job') + ', the gold ring ' + there(sd.start.x, sd.start.z) + '. That\'s what the Señora wants next.' +
-          (islaOpen() ? '' : ' The bridges east open with the story — keep going.'), acts: [mark(sd.start.x, sd.start.z, sd.name)] };
+        return { say: sd.name + ' — ' + (KIND[sd.type] || 'um trabalho') + ', o anel dourado ' + there(sd.start.x, sd.start.z) + '. É isso que a Señora quer agora.' +
+          (islaOpen() ? '' : ' As pontes para o leste abrem com a história — continue.'), acts: [mark(sd.start.x, sd.start.z, sd.name)] };
       }
     }
     var left = M ? M.DEFS.filter(function (d) { return d.start && bests[d.id] === undefined && (!d.isla || islaOpen()) && (!S || S.available(d)) && !(S && S.enabled && S.isStory(d.id)); }) : [];
     var n = nearest(left, function (d) { return d.start; });
     if (n) {
-      var d = n.it, kind = KIND[d.type] || 'a job';
-      if (S && S.enabled) return { say: d.name + ' — ' + kind + ', ' + there(n.x, n.z) + '. Side work you haven\'t done, and it pays.', acts: [mark(n.x, n.z, d.name)] };
+      var d = n.it, kind = KIND[d.type] || 'um trabalho';
+      if (S && S.enabled) return { say: d.name + ' — ' + kind + ', ' + there(n.x, n.z) + '. Trabalho avulso que você ainda não fez, e paga.', acts: [mark(n.x, n.z, d.name)] };
       var won = M.DEFS.filter(function (dd) { return bests[dd.id] !== undefined; }).length, more = Math.max(1, 4 - won);
-      var shut = !islaOpen() ? ' Win ' + (more === 1 ? 'one more' : more + ' more') + ' of my jobs and they open the bridges to Isla Verde.' : '';
-      return { say: d.name + ' — ' + kind + ', ' + there(n.x, n.z) + '. That\'s the closest thing on my list you haven\'t done.' + shut,
+      var shut = !islaOpen() ? ' Vença ' + (more === 1 ? 'mais um' : 'mais ' + more) + ' dos meus trabalhos e abrem as pontes para a Isla Verde.' : '';
+      return { say: d.name + ' — ' + kind + ', ' + there(n.x, n.z) + '. É o mais perto da minha lista que você ainda não fez.' + shut,
         acts: [mark(n.x, n.z, d.name)] };
     }
     var ST = GAME.stunts, T = GAME.tapes;
-    if (ST && ST.found < ST.total) return { say: 'Every job on my list is done — nice. There are still stunt jumps you haven\'t cleared (' + ST.found + ' of ' + ST.total + '), and the radar glints near a lost tape.' };
-    return { say: 'Honestly? You\'ve done it all. Go spend some of that money — the casino on the pier would love to see you.' };
+    if (ST && ST.found < ST.total) return { say: 'Todos os trabalhos da minha lista estão feitos — bonito. Ainda tem saltos de acrobacia que você não passou (' + ST.found + ' de ' + ST.total + '), e o radar brilha perto de uma fita perdida.' };
+    return { say: 'Sinceramente? Você fez tudo. Vá gastar uma parte desse dinheiro — o cassino no píer adoraria te ver por lá.' };
   }
   function theLaw() {
     var w = GAME.police.wanted, acts = [];
-    if (w <= 0) return { say: 'You\'re clean. Keep it that way — and remember a cruiser stopped next to you can cuff you out of a car.' };
+    if (w <= 0) return { say: 'Você está limpo. Mantenha assim — e lembre: uma viatura parada ao seu lado pode te algemar dentro do carro.' };
     // (the respray and the desk sergeant are shut on the first day: story.js)
     if (GAME.firstDay()) {
-      return { say: (w <= 2 ? (w === 1 ? 'One star.' : 'Two stars.') + ' Break their line of sight and lie low and it fades.'
-        : w + ' stars — they know your face. Get out of sight and lie low, and keep moving till it fades.') + ' Then BEACH RUN — the job won\'t wait all day.' };
+      return { say: (w <= 2 ? (w === 1 ? 'Uma estrela.' : 'Duas estrelas.') + ' Saia de vista e fique de baixa que a procuração baixa.'
+        : w + ' estrelas — eles conhecem seu rosto. Saia de vista e fique de baixa, e continue se mexendo até baixar.') + ' Depois VOLTA DA PRAIA — o trabalho não espera o dia inteiro.' };
     }
     var rs = nearest(GAME.city.pois.resprays || [], function (r) { return r.door; });
     var desk = nearest(locs('bribe'), function (l) { return l.at; });
     var home = nearest(locs('safehouse').filter(function (l) { return GAME.shops.owns(l.sh.id); }), function (l) { return l.at; });
     var say;
     if (w <= 2) {
-      say = (w === 1 ? 'One star.' : 'Two stars.') + ' Break their line of sight and lie low and it fades. Or fresh paint: ' +
-        (rs ? 'the nearest respray is ' + there(rs.x, rs.z) + '.' : 'any respray will do.');
-      if (rs) acts.push(mark(rs.x, rs.z, 'the respray'));
+      say = (w === 1 ? 'Uma estrela.' : 'Duas estrelas.') + ' Saia de vista e fique de baixa que a procuração baixa. Ou pintura nova: ' +
+        (rs ? 'o repintar mais perto fica ' + there(rs.x, rs.z) + '.' : 'qualquer repintar serve.');
+      if (rs) acts.push(mark(rs.x, rs.z, 'o repintar'));
     } else {
-      say = w + ' stars — they know your face, so paint won\'t fool them. Get out of sight and lie low, or have a word with the desk sergeant' +
-        (desk ? ' at the station ' + there(desk.x, desk.z) : '') + ' — he loses paperwork, for a price.' +
-        (home ? ' Or go home and sleep it off: yours is ' + there(home.x, home.z) + '.' : '');
-      if (desk) acts.push(mark(desk.x, desk.z, 'the desk sergeant'));
+      say = w + ' estrelas — eles conhecem seu rosto, pintura não engana. Saia de vista e fique de baixa, ou fale com o sargento de plantão' +
+        (desk ? ' na delegacia ' + there(desk.x, desk.z) : '') + ' — ele faz o papel sumir, por um preço.' +
+        (home ? ' Ou vá pra casa e durma: a sua fica ' + there(home.x, home.z) + '.' : '');
+      if (desk) acts.push(mark(desk.x, desk.z, 'o sargento de plantão'));
     }
-    if (home && w <= 2) say += ' Your own place is ' + there(home.x, home.z) + ' — nobody sees in.';
-    if (home) acts.push({ label: '🏠 MARK MY PLACE', fn: mark(home.x, home.z, home.it.sh.name).fn });
+    if (home && w <= 2) say += ' Seu lugar fica ' + there(home.x, home.z) + ' — ninguém vê o que acontece lá dentro.';
+    if (home) acts.push({ label: '🏠 MARCAR MEU LUGAR', fn: mark(home.x, home.z, home.it.sh.name).fn });
     return { say: say, acts: acts };
   }
   function money() {
     var bests = GAME.bests || {}, M = GAME.missions, ST = GAME.stunts, T = GAME.tapes;
     var left = M ? M.DEFS.filter(function (d) { return d.start && bests[d.id] === undefined && (!d.isla || islaOpen()) && (!GAME.story || GAME.story.available(d)); }).length : 0;
     var lines = [];
-    lines.push('Jobs pay every run: get in a taxi, an ambulance or a police cruiser and press ' + (touch() ? 'JOB' : K('KeyJ')) + '.' + (islaOpen() ? ' The ice cream truck on Isla Verde has rounds too — the horn plays the chimes.' : ''));
-    if (left) lines.push(left + (left === 1 ? ' job is' : ' jobs are') + ' waiting on your map, and the first win on each pays best.');
-    if (ST && ST.found < ST.total) lines.push((ST.total - ST.found) + ' stunt jumps still pay their first-time money.');
-    if (T && T.found < T.total) lines.push((T.total - T.found) + ' lost tapes are out there, each worth something.');
+    lines.push('Trabalhos pagam a cada corrida: entre num táxi, numa ambulância ou numa viatura e aperte ' + (touch() ? 'JOB' : K('KeyJ')) + '.' + (islaOpen() ? ' O caminhão de sorvete da Isla Verde também tem turnos — a buzina toca os sininhos.' : ''));
+    if (left) lines.push(left + (left === 1 ? ' trabalho está' : ' trabalhos estão') + ' esperando no seu mapa, e a primeira vitória em cada um paga melhor.');
+    if (ST && ST.found < ST.total) lines.push((ST.total - ST.found) + ' saltos de acrobacia ainda pagam o dinheiro da primeira vez.');
+    if (T && T.found < T.total) lines.push((T.total - T.found) + ' fitas perdidas estão por aí, cada uma vale alguma coisa.');
     var B = GAME.business;
-    if (B && B.count < B.total) lines.push('Or let money come to you: buy a business — the barber, THREADS, a hardware store, the bar in the Lucky Gull, VERDE CABS over the channel — and its till fills every day.');
-    else if (B && B.count) lines.push('Your businesses are taking money for you — go and empty the tills.');
-    lines.push('And there\'s the Lucky Gull, if you feel lucky.');
+    if (B && B.count < B.total) lines.push('Ou deixe o dinheiro vir até você: compre um negócio — a barbearia, a THREADS, uma loja de ferramentas, o bar do Lucky Gull, a VERDE CABS do outro lado do canal — e o caixa enche todo dia.');
+    else if (B && B.count) lines.push('Seus negócios estão arrecadando pra você — vá esvaziar os caixas.');
+    lines.push('E tem o Lucky Gull, se você estiver com sorte.');
     return { say: lines.join(' ') };
   }
   var PLACES = [
-    ['hardware', '🔫 GUNS & ARMOUR', 'the gun shop'], ['dress', '👕 CLOTHES', 'THREADS'], ['barber', '💈 A HAIRCUT', 'the barber'],
-    ['showroom', '🏎 A NEW RIDE', 'the showroom'], ['home', '🏠 MY PLACE', 'your place'], ['casino', '🎰 THE CASINO', 'the Lucky Gull'],
-    ['hospital', '➕ A HOSPITAL', 'the hospital'], ['bribe', '🚔 THE DESK SERGEANT', 'the station desk']
+    ['hardware', '🔫 ARMAS E COLETE', 'a loja de armas'], ['dress', '👕 ROUPAS', 'THREADS'], ['barber', '💈 UM CORTE DE CABELO', 'a barbearia'],
+    ['showroom', '🏎 UM CARRO NOVO', 'a showroom'], ['home', '🏠 MEU LUGAR', 'seu lugar'], ['casino', '🎰 O CASSINO', 'o Lucky Gull'],
+    ['hospital', '➕ UM HOSPITAL', 'o hospital'], ['bribe', '🚔 O SARGENTO DE PLANTÃO', 'a delegacia']
   ];
   function placeOf(kind) {
     if (kind === 'hospital') return nearest(GAME.city.pois.hospitals || [], function (h) { return h; });
@@ -231,21 +231,21 @@ GAME.lola = (function () {
     return nearest(locs(kind), function (l) { return l.at; });
   }
   function takeMe() {
-    return { say: 'Where to? I\'ll put it on your map.', list: PLACES.map(function (p) {
+    return { say: 'Pra onde? Eu marco no seu mapa.', list: PLACES.map(function (p) {
       return { label: p[1], fn: function () {
         var n = placeOf(p[0]);
-        if (!n) { answer({ say: 'Nothing like that I can get you to right now.' }); return; }
-        var name = p[0] === 'home' && n.it.sh ? (GAME.shops.owns(n.it.sh.id) ? n.it.sh.name : n.it.sh.name + ' (for sale)') : n.it.name || p[2];
-        answer({ say: (name || p[2]) + ' is ' + there(n.x, n.z) + '.', acts: [mark(n.x, n.z, name || p[2])] });
+        if (!n) { answer({ say: 'Nada desse tipo que eu possa te levar agora.' }); return; }
+        var name = p[0] === 'home' && n.it.sh ? (GAME.shops.owns(n.it.sh.id) ? n.it.sh.name : n.it.sh.name + ' (à venda)') : n.it.name || p[2];
+        answer({ say: (name || p[2]) + ' fica ' + there(n.x, n.z) + '.', acts: [mark(n.x, n.z, name || p[2])] });
       } };
     }) };
   }
-  var TOPICS = [['tape', 'Lost tapes'], ['stunt', 'Stunt jumps'], ['star', 'The law'], ['job', 'Jobs in a vehicle'],
-    ['shop', 'Shops'], ['home', 'A place of your own'], ['wardrobe', 'Your wardrobe'], ['casino', 'The casino'], ['derby', 'The horses'],
-    ['boat', 'Boats'], ['heli', 'Helicopters'], ['plane', 'Planes'], ['swim', 'Swimming'], ['respray', 'Resprays'], ['photo', 'Your camera'],
-    ['strangers', 'Strangers']];
+  var TOPICS = [['tape', 'Fitas perdidas'], ['stunt', 'Saltos de acrobacia'], ['star', 'A lei'], ['job', 'Trabalhos de veículo'],
+    ['shop', 'Lojas'], ['home', 'Um lugar seu'], ['wardrobe', 'Seu guarda-roupa'], ['casino', 'O cassino'], ['derby', 'Os cavalos'],
+    ['boat', 'Barcos'], ['heli', 'Helicópteros'], ['plane', 'Aviões'], ['swim', 'Natação'], ['respray', 'Repinturas'], ['photo', 'Sua câmera'],
+    ['strangers', 'Estranhos']];
   function explain() {
-    return { say: 'Ask away. What do you want to know about?', list: TOPICS.map(function (t) {
+    return { say: 'Pergunte à vontade. Sobre o que você quer saber?', list: TOPICS.map(function (t) {
       return { label: t[1].toUpperCase(), fn: function () { answer({ say: lineOf(t[0]) }); } };
     }) };
   }
@@ -258,50 +258,50 @@ GAME.lola = (function () {
   // read any time after. Each part says where the story has got to.
   function beat(id) { return GAME.story ? GAME.story.passed(id) : !!(GAME.bests && GAME.bests[id] !== undefined); }
   var WORLD = [
-    ['🙋 WHO ARE YOU, LOLA?', function () {
-      return 'Lola Reyes. I run the Señora\'s phones — a switchboard in the lock-up on the harbour road, three phones and a map full of pins. Every pager in her crew rings through me. ' +
-        'Where something is, who somebody is, how something works — you ask me. If you\'re polite.';
+    ['🙋 QUEM É VOCÊ, LOLA?', function () {
+      return 'Lola Reyes. Eu cuido dos telefones da Señora — uma central no depósito, na estrada do porto, três telefones e um mapa cheio de alfinetes. Todo pager da equipe dela passa por mim. ' +
+        'Onde fica algo, quem é alguém, como funciona uma coisa — você pergunta pra mim. Se for educado.';
     }],
-    ['👑 WHO IS THE SEÑORA?', function () {
+    ['👑 QUEM É A SEÑORA?', function () {
       var partner = GAME.story && GAME.story.enabled && GAME.story.passed('hit2');
-      return 'Celeste Navarro. She got off a plane in \'79 with one suitcase, and now the Ocean Strip is hers — the bars, the clubs, the boardwalk, and the fast cars that run up and down it. ' +
-        'She holds court upstairs at the Neon Tide. Her people wear pink and white. She doesn\'t page anybody; that\'s what I\'m for.' +
-        (partner ? ' And she calls you her partner now. I\'ve never heard her call anybody that.' : ' If she ever calls you herself, run.');
+      return 'Celeste Navarro. Desceu de um avião em \'79 com uma mala, e hoje a Ocean Strip é dela — os bares, as boates, o calçadão e os carros rápidos que correm pra cima e pra baixo nela. ' +
+        'Ela recebe no andar de cima do Neon Tide. A equipe dela veste rosa e branco. Ela não chama ninguém no pager; é pra isso que eu estou aqui.' +
+        (partner ? ' E agora chama você de parceiro. Nunca ouvi ela chamar ninguém assim.' : ' Se algum dia ela ligar pra você, corra.');
     }],
     ['🌴 COSTA ROSA, 1986', function () {
-      return 'Costa Rosa, 1986. Neon, palm trees, and money nobody asks too many questions about. Two islands: Isla Rosa, where you\'re stood — the beach, the city, the harbour — ' +
-        'and Isla Verde, across the channel. The days are hot, the nights are hotter, the radio never stops, and everybody here is working an angle. Including me.';
+      return 'Costa Rosa, 1986. Neon, palmeiras e dinheiro que ninguém questiona muito. Duas ilhas: Isla Rosa, onde você está — a praia, a cidade, o porto — ' +
+        'e Isla Verde, do outro lado do canal. Os dias são quentes, as noites mais ainda, o rádio nunca para e todo mundo aqui tá armando um esquema. Inclusive eu.';
     }],
-    ['🏙 THE NEIGHBOURHOODS', function () {
-      return 'Four of them on Isla Rosa. The OCEAN STRIP, on the beach: the boardwalk, the piers, the Lucky Gull casino, the ferris wheel, the Neon Tide club, and the Savings & Loan. ' +
-        'CENTRO ALTO, downtown: the towers, Rosa Pictures, and the helipad tower. PUERTO VIEJO, the harbour: the docks, the cranes, the warehouses, the export crane, and the airport out past them. ' +
-        'And LAS COLINAS, up the hill: the hospital, the barber, the stadium, the nice houses — and Villa Salazar, right at the top.';
+    ['🏙 OS BAIRROS', function () {
+      return 'Quatro na Isla Rosa. A OCEAN STRIP, na praia: o calçadão, os píeres, o cassino Lucky Gull, a roda-gigante, a boate Neon Tide e a Savings & Loan. ' +
+        'CENTRO ALTO, no centro: as torres, a Rosa Pictures e a torre do heliponto. PUERTO VIEJO, o porto: os cais, os guindastes, os armazéns, o guindaste de carga e o aeroporto logo depois. ' +
+        'E LAS COLINAS, na colina: o hospital, a barbearia, o estádio, as casas bonitas — e a Villa Salazar, bem no topo.';
     }],
     ['🌉 ISLA VERDE', function () {
-      var dorado = beat('hit2') ? 'ours now' : 'Rico\'s back yard';
-      if (!islaOpen()) return 'Over the water. The two bridges are shut, and the air over the channel with them — closed for inspection, two years running. Rico has friends at City Hall. ' +
-        (GAME.story && GAME.story.enabled ? 'The Señora\'s working on that; stick with her and they open. ' : 'Finish four of my jobs, or find every stunt jump on this island, and they open. ') +
-        'Over there it\'s hills and hairpins: PUERTO DORADO, the island\'s port and ' + dorado + '; ' +
-        'ALTA VERDE, high on the hill; and MIRADOR, with the lighthouse, the observatory and the marina.';
-      return 'The bridges are open. PUERTO DORADO is the island\'s port — ' + dorado + '. ALTA VERDE is up on the hill, all switchbacks; MIRADOR has the lighthouse, the observatory and the marina. ' +
-        'Ten more stunt jumps over there, and a few people who could use a hand.';
+      var dorado = beat('hit2') ? 'nossa agora' : 'o quintal do Rico';
+      if (!islaOpen()) return 'Do outro lado da água. As duas pontes estão fechadas, e o espaço aéreo sobre o canal junto — fechado pra inspeção há dois anos. O Rico tem amigos na prefeitura. ' +
+        (GAME.story && GAME.story.enabled ? 'A Señora tá trabalhando nisso; fique com ela e elas abrem. ' : 'Ganhe quatro dos meus trabalhos, ou ache todos os saltos de acrobacia desta ilha, e elas abrem. ') +
+        'Lá é morro e curva fechada: PUERTO DORADO, o porto da ilha e ' + dorado + '; ' +
+        'ALTA VERDE, bem alto na colina; e MIRADOR, com o farol, o observatório e a marina.';
+      return 'As pontes abriram. PUERTO DORADO é o porto da ilha — ' + dorado + '. ALTA VERDE fica lá em cima, toda zigue-zague; MIRADOR tem o farol, o observatório e a marina. ' +
+        'Mais dez saltos de acrobacia por lá, e algumas pessoas que poderiam usar uma mão.';
     }],
-    ['🎨 THE GANGS', function () {
-      if (beat('hit2')) return 'There were two sides in this town. Rico Salazar\'s crew — plum and black, black sedans — and the Señora\'s, in pink and white. Rico went down on his own marina, and his crew went with him. ' +
-        'Both islands are hers now — and yours. Her people are on your side: leave them be and they\'ll leave you be.';
-      var harbour = beat('hit1') ? 'He had the harbour, Puerto Viejo, until his bookkeeper lost his books — that\'s ours now' : 'He holds the harbour, Puerto Viejo';
+    ['🎨 AS GANGUES', function () {
+      if (beat('hit2')) return 'Tinha dois lados nesta cidade. A equipe do Rico Salazar — roxo e preto, sedãs pretos — e a da Señora, em rosa e branco. O Rico caiu na marina dele, e a equipe foi junto. ' +
+        'As duas ilhas são dela agora — e suas. A gente dela tá do seu lado: deixe eles em paz e eles deixam você.';
+      var harbour = beat('hit1') ? 'Ele tinha o porto, Puerto Viejo, até o contador perder os livros — agora é nosso' : 'Ele domina o porto, Puerto Viejo';
       var crossed = GAME.story && GAME.story.enabled ? beat('tide') : beat('rampage1');
-      return 'Two sides in this town. Rico SALAZAR\'s crew: plum and black, black sedans, a lot of guns. ' + harbour + ', and Puerto Dorado on the island — and he wants the strip. ' +
-        'The Señora\'s people wear pink and white and drive pink sports cars; they\'re on your side. Cross Rico ' + (crossed ? '— and you have — ' : 'enough ') + 'and his boys shoot on sight in his streets. Learn the colours.';
+      return 'Dois lados nesta cidade. A equipe do Rico SALAZAR: roxo e preto, sedãs pretos, muita arma. ' + harbour + ', e Puerto Dorado na ilha — e ele quer a orla. ' +
+        'A gente da Señora veste rosa e branco e dirige esportivos rosas; tá do seu lado. Cruze o Rico ' + (crossed ? '— e você cruzou — ' : 'o suficiente ') + 'e os homens dele atiram à vista nas ruas dele. Decore as cores.';
     }],
-    ['🚓 THE LAW', function () {
-      return 'The Costa Rosa PD. Do something stupid where people can see it and you get stars — and the more stars, the more they send: cruisers, then roadblocks and spikes, then a helicopter, and at the very top the army. ' +
-        'Lose them: get out of sight and let it cool off, drive through a paint shop, or slip the desk sergeant at a station something. Get busted, or wasted, and you wake up without your guns. Not the bat, though.';
+    ['🚓 A LEI', function () {
+      return 'A polícia de Costa Rosa. Faça uma bobagem na frente de todo mundo e ganha estrelas — e quanto mais estrelas, mais eles mandam: viaturas, depois barreiras e espinhos, depois helicóptero, e no topo o Exército. ' +
+        'Pra despistar: saia de vista e deixe esfriar, passe por um repintar, ou dê algo ao sargento de plantão numa delegacia. Se for preso ou morto, acorda sem as armas. Menos o bastão.';
     }]
   ];
   function costaRosa() {
-    return { say: 'Pull up a chair. What do you want to know?', list: WORLD.map(function (w) {
-      return { label: w[0], fn: function () { answer({ say: w[1](), list: [{ label: '↩ MORE ABOUT COSTA ROSA', fn: function () { answer(costaRosa()); } }] }); } };
+    return { say: 'Puxe uma cadeira. O que você quer saber?', list: WORLD.map(function (w) {
+      return { label: w[0], fn: function () { answer({ say: w[1](), list: [{ label: '↩ MAIS SOBRE COSTA ROSA', fn: function () { answer(costaRosa()); } }] }); } };
     }) };
   }
   // the first run: hers, face to face, where you stand — then `then` (her
@@ -309,14 +309,14 @@ GAME.lola = (function () {
   function introScene(then) {
     if (!GAME.scenes) return false;
     var lines = [
-      ['lola', 'Welcome to Costa Rosa. I\'m Lola — I run the Señora\'s phones. She runs the Ocean Strip: the bars, the clubs, and the fast cars that run up and down it.', 'happy'],
-      ['you', 'Just got off the plane. Where am I, exactly?', 'worried'],
-      ['lola', 'Costa Rosa, 1986. Neon, palm trees, and money nobody asks questions about. Two islands — this one, Isla Rosa, and Isla Verde over the water.', 'warm'],
-      ['lola', 'The bridges to Isla Verde are shut, and that\'s Rico Salazar\'s doing. The island\'s his. So is the harbour — for now.', 'stern'],
-      ['you', 'Who\'s Rico Salazar?', 'surprised'],
-      ['lola', 'The other side of this town. His crew wears plum and black and drives black sedans. The Señora\'s people wear pink. Learn the colours.', 'stern'],
-      ['lola', 'And the police: stars on you, and they come. Lose them, drive through a paint shop, or pay off the desk sergeant at a station.', 'stern'],
-      ['lola', 'Any of that again, any time — ask me. It\'s under COSTA ROSA.', 'happy']
+      ['lola', 'Bem-vindo a Costa Rosa. Sou a Lola — cuido dos telefones da Señora. Ela comanda a Ocean Strip: os bares, as boates e os carros rápidos que correm pra cima e pra baixo nela.', 'happy'],
+      ['you', 'Acabei de descer do avião. Onde é que eu estou, exatamente?', 'worried'],
+      ['lola', 'Costa Rosa, 1986. Neon, palmeiras e dinheiro que ninguém questiona. Duas ilhas — esta, Isla Rosa, e Isla Verde do outro lado da água.', 'warm'],
+      ['lola', 'As pontes pra Isla Verde estão fechadas, e a culpa é do Rico Salazar. A ilha é dele. O porto também — por enquanto.', 'stern'],
+      ['you', 'Quem é o Rico Salazar?', 'surprised'],
+      ['lola', 'O outro lado desta cidade. A equipe dele veste roxo e preto e dirige sedãs pretos. A gente da Señora veste rosa. Decore as cores.', 'stern'],
+      ['lola', 'E a polícia: ganhou estrelas, eles vêm. Despiste, passe por um repintar, ou pague o sargento de plantão numa delegacia.', 'stern'],
+      ['lola', 'Qualquer uma disso de novo, quando quiser — pergunte pra mim. Está em COSTA ROSA.', 'happy']
     ];
     return GAME.scenes.play({ id: 'lola-intro', shots: [{ set: 'here', cast: ['lola', 'you'], lines: lines }] }, function () { if (then) then(); });
   }
@@ -326,14 +326,14 @@ GAME.lola = (function () {
     var g = GAME.shops && GAME.shops.garage ? GAME.shops.garage().length : 0;
     var pct = Math.round(100 * (done + (ST ? ST.found + (ST.islaFound || 0) : 0) + (T ? T.found : 0)) /
       Math.max(1, nm.total + (ST ? ST.total + (ST.islaTotal || 0) : 0) + (T ? T.total : 0)));
-    var story = Sy && Sy.enabled ? (Sy.complete ? 'The story\'s done — you\'re the Señora\'s partner. ' : 'The story: ' + Sy.step + ' of ' + Sy.total + ', and next is ' + Sy.name(Sy.next()) + '. ') : '';
-    return { say: story + 'Jobs on the map: ' + done + ' of ' + nm.total + '. Stunt jumps: ' + (ST ? ST.found + ' of ' + ST.total : '—') +
-      (ST && ST.islaTotal && islaOpen() ? ', and ' + ST.islaFound + ' of ' + ST.islaTotal + ' on the island' : '') + '. Lost tapes: ' + (T ? T.found + ' of ' + T.total : '—') +
-      (GAME.strangers ? '. Strangers helped: ' + GAME.strangers.done + ' of ' + GAME.strangers.total : '') +
-      (GAME.heist && (GAME.heist.offered() || GAME.heist.step > 0) ? '. The big score: ' + Math.min(GAME.heist.step, 4) + ' of 4 parts' : '') +
-      (GAME.business && GAME.business.count ? '. Businesses: ' + GAME.business.count + ' of ' + GAME.business.total : '') +
-      '. You\'re holding $' + P.cash.toLocaleString() + ', you own ' + homes + ' of ' + locs('safehouse').length + ' places' + (g ? ' and ' + g + ' in the garage' : '') +
-      '. Call it ' + pct + '% of Costa Rosa. ' + (pct < 25 ? 'Plenty left.' : pct < 75 ? 'Getting somewhere.' : 'Nearly there. I\'m impressed — don\'t tell anyone.') };
+    var story = Sy && Sy.enabled ? (Sy.complete ? 'A história acabou — você é parceiro da Señora. ' : 'A história: ' + Sy.step + ' de ' + Sy.total + ', e o próximo é ' + Sy.name(Sy.next()) + '. ') : '';
+    return { say: story + 'Trabalhos no mapa: ' + done + ' de ' + nm.total + '. Saltos de acrobacia: ' + (ST ? ST.found + ' de ' + ST.total : '—') +
+      (ST && ST.islaTotal && islaOpen() ? ', e ' + ST.islaFound + ' de ' + ST.islaTotal + ' na ilha' : '') + '. Fitas perdidas: ' + (T ? T.found + ' de ' + T.total : '—') +
+      (GAME.strangers ? '. Estranhos ajudados: ' + GAME.strangers.done + ' de ' + GAME.strangers.total : '') +
+      (GAME.heist && (GAME.heist.offered() || GAME.heist.step > 0) ? '. O grande golpe: ' + Math.min(GAME.heist.step, 4) + ' de 4 etapas' : '') +
+      (GAME.business && GAME.business.count ? '. Negócios: ' + GAME.business.count + ' de ' + GAME.business.total : '') +
+      '. Você tem $' + P.cash.toLocaleString() + ', e tem ' + homes + ' de ' + locs('safehouse').length + ' lugares' + (g ? ' e ' + g + ' na garagem' : '') +
+      '. É ' + pct + '% de Costa Rosa. ' + (pct < 25 ? 'Ainda tem muita coisa.' : pct < 75 ? 'Já tá indo bem.' : 'Quase lá. Tô impressionada — não conta pra ninguém.') };
   }
   // the Savings & Loan: where it stands, and the next part to go and do
   function bigScore() {
@@ -344,22 +344,22 @@ GAME.lola = (function () {
   // runs — nothing in the town changes, it pays nothing, the best is kept
   function replays() {
     var M = GAME.missions, list = M.replays(), bests = GAME.bests || {};
-    return { say: 'Which one? It\'s a replay: nothing in town changes, nobody pays you, and your best time is kept.', list: list.map(function (d) {
+    return { say: 'Qual delas? É uma repetição: nada muda na cidade, ninguém paga, e seu melhor tempo fica salvo.', list: list.map(function (d) {
       var b = bests[d.id];
-      return { label: '↺ ' + d.name + (b !== undefined && d.type !== 'rampage' ? '  ·  best ' + b.toFixed(1) + 's' : ''), fn: function () {
+      return { label: '↺ ' + d.name + (b !== undefined && d.type !== 'rampage' ? '  ·  melhor ' + b.toFixed(1) + 's' : ''), fn: function () {
         close();
-        if (!M.replay(d.id)) GAME.hud.message('Not now — finish what you\'re doing first.', 2.5);
+        if (!M.replay(d.id)) GAME.hud.message('Agora não — termine o que está fazendo primeiro.', 2.5);
       } };
     }) };
   }
   function controlsHelp() {
-    if (onPad()) return { say: 'Left stick moves, right stick looks. RT fires and LT aims on foot; in anything with an engine they are the throttle and the brake. ' +
-      'A jumps, B sprints, Y gets in and out, X starts a job. LB and RB pick a target or fire out of the window, R3 the horn, L3 a photo, the D-pad weapons and the radio. ' +
-      'BACK is the map. START pauses — and that is where you find me.' };
-    if (touch()) return { say: 'Left thumb: wherever it lands is your stick. Right side: FIRE, JUMP and RUN on foot, the pedals in a car. EXIT gets you in and out, JOB starts a shift, 📢 is the horn, 📷 takes a photo. PAUSE has the map, your settings — and me.' };
-    return { say: K('KeyW') + K('KeyA') + K('KeyS') + K('KeyD') + ' to move, the mouse to look, left click to fire and right click (or ' + K('Tab') + ') to lock on. ' +
-      K('KeyF') + ' gets in and out, ' + K('Space') + ' jumps or climbs, ' + K('ShiftLeft') + ' sprints. ' + K('KeyJ') + ' starts a job, ' + K('KeyG') + ' the horn, ' +
-      K('KeyC') + ' a photo (' + K('KeyV') + ' to see it), ' + K('KeyP') + ' the map, and ' + K('KeyL') + ' gets me. CONTROLS on the pause screen rebinds the lot.' };
+    if (onPad()) return { say: 'O analógico esquerdo move, o direito olha. RT atira e LT mira a pé; em qualquer veículo são o acelerador e o freio. ' +
+      'A pula, B corre, Y entra e sai, X começa um trabalho. LB e RB escolhem alvo ou atiram pela janela, R3 buzina, L3 tira foto, o D-pad escolhe armas e rádio. ' +
+      'BACK abre o mapa. START pausa — e é lá que você me encontra.' };
+    if (touch()) return { say: 'Polegar esquerdo: onde encostar vira o analógico. Lado direito: FIRE, JUMP e RUN a pé, os pedais no carro. EXIT entra e sai, JOB começa um turno, 📢 é a buzina, 📷 tira foto. PAUSA tem o mapa, suas configurações — e eu.' };
+    return { say: K('KeyW') + K('KeyA') + K('KeyS') + K('KeyD') + ' pra andar, o mouse pra olhar, clique esquerdo pra atirar e clique direito (ou ' + K('Tab') + ') pra travar no alvo. ' +
+      K('KeyF') + ' entra e sai, ' + K('Space') + ' pula ou escala, ' + K('ShiftLeft') + ' corre. ' + K('KeyJ') + ' começa um trabalho, ' + K('KeyG') + ' buzina, ' +
+      K('KeyC') + ' tira foto (' + K('KeyV') + ' pra ver), ' + K('KeyP') + ' abre o mapa, e ' + K('KeyL') + ' me chama. CONTROLES na tela de pausa permite trocar tudo.' };
   }
 
   // How she says hello. She never called you kid — Teo does, and the
@@ -372,16 +372,16 @@ GAME.lola = (function () {
     var lk = prefs().lolaLook;
     if (lk && !GAME.firstDay()) {
       prefs().lolaLook = null;
-      return 'New ' + (lk === 'hair' ? 'haircut' : lk === 'pants' ? 'trousers' : 'shirt') + '. Don\'t look at me like that — I notice everything. It\'s the job.';
+      return (lk === 'hair' ? 'Cabelo novo.' : lk === 'pants' ? 'Calça nova.' : 'Camisa nova.') + ' Não me olhe assim — eu percebo tudo. É o trabalho.';
     }
     var on = S && S.enabled;
     // after the sunset (strangers.js: AFTER HOURS) and before it
-    if (on && S.complete) return late ? 'You again. Good — I couldn\'t sleep either.' : 'Hey, you. Same time tomorrow?';
-    if (on && S.next() === 'afterhours') return late ? 'You again. Good — I couldn\'t sleep.' : 'Hey, you. The town\'s quiet without you in it.';
+    if (on && S.complete) return late ? 'Você de novo. Bom — eu também não consegui dormir.' : 'Ei, você. Amanhã no mesmo horário?';
+    if (on && S.next() === 'afterhours') return late ? 'Você de novo. Bom — eu não consegui dormir.' : 'Ei, você. A cidade fica quieta sem você.';
     var act = on ? S.actOf(S.next()) : 1;
-    if (act <= 0) return late ? 'Up late, ' + me + '?' : 'Hey, ' + me + '.';
-    if (act === 1) return late ? 'Can\'t sleep either?' : 'There you are.';
-    return late ? 'Up late? Me too. I was hoping it was you.' : 'Hey, you. I was hoping it was you.';
+    if (act <= 0) return late ? 'Acordado tarde, ' + me + '?' : 'Ei, ' + me + '.';
+    if (act === 1) return late ? 'Não consegui dormir também?' : 'Chegou.';
+    return late ? 'Acordado tarde? Eu também. Tava esperando que fosse você.' : 'Ei, você. Tava esperando que fosse você.';
   }
   // the barber or THREADS (shops.js): what she will notice next time
   function noticed(what) { if (known()) { prefs().lolaLook = what; if (GAME.save) GAME.save(); } }
@@ -395,9 +395,9 @@ GAME.lola = (function () {
   // before the town is laid out, would hand the town a different hand of dice)
   var LOAD = Date.now().toString(36);
   var WORRY = {
-    wasted: ['Hospital. Again. I had to hear it on the police band.', 'They said you walked out of there on your own. Don\'t make me hear that again.',
-      'You scared me. Don\'t do that.', 'I called every hospital on the island before they told me which. Be careful. For me.'],
-    busted: ['A cell. I had to hear it from a desk sergeant.', 'They let you go. I\'d have come and got you myself.', 'Next time you\'re in a cell, call me first. Not the Señora. Me.']
+    wasted: ['Hospital. De novo. Tive que ouvir no rádio da polícia.', 'Disseram que você saiu andando por conta própria. Não quero ouvir isso de novo.',
+      'Você me assustou. Não faz isso.', 'Liguei pra todo hospital da ilha antes de me dizerem qual era. Tome cuidado. Por mim.'],
+    busted: ['Uma cela. Tive que saber por um sargento de plantão.', 'Eles te soltaram. Eu teria ido te buscar eu mesma.', 'Da próxima que você estiver numa cela, me liga primeiro. Não a Señora. Eu.']
   };
   function worry(kind) {
     var S = GAME.story, pr = prefs(), list = WORRY[kind];
@@ -416,23 +416,23 @@ GAME.lola = (function () {
   function topLevel() {
     var w = GAME.police && GAME.police.wanted > 0, law;
     var list = [
-      { label: '🧭 WHAT SHOULD I DO NEXT?', fn: function () { answer(nextThing()); } },
+      { label: '🧭 O QUE FAÇO AGORA?', fn: function () { answer(nextThing()); } },
       // her guided first day (guide.js), for anyone who turned it down or
       // walked off part way, until it has been seen through once
-      GAME.guide && GAME.guide.canStart() ? { label: '🎓 SHOW ME THE ROPES', fn: function () { close(); GAME.guide.begin(); } } : null,
+      GAME.guide && GAME.guide.canStart() ? { label: '🎓 ME ENSINA O BÁSICO', fn: function () { close(); GAME.guide.begin(); } } : null,
       // her big score, once the bridges are open (heist.js)
-      GAME.heist && GAME.heist.offered() && !GAME.heist.busy ? { label: '💰 THE BIG SCORE', fn: function () { answer(bigScore()); } } : null,
+      GAME.heist && GAME.heist.offered() && !GAME.heist.busy ? { label: '💰 O GRANDE GOLPE', fn: function () { answer(bigScore()); } } : null,
       // a story job you have passed, again, for the time (missions.js replay)
       GAME.story && GAME.story.enabled && GAME.missions && GAME.missions.replays().length && !(GAME.missions.active) ?
-        { label: '🎬 REPLAY A STORY JOB', fn: function () { answer(replays()); } } : null,
-      law = { label: w ? '🚨 I\'VE GOT THE LAW ON ME' : '🚨 HOW DO I LOSE THE LAW?', fn: function () { answer(theLaw()); } },
-      { label: '💰 WHERE\'S THE MONEY?', fn: function () { answer(money()); } },
-      { label: '📍 TAKE ME SOMEWHERE', fn: function () { answer(takeMe()); } },
-      { label: '📖 TELL ME ABOUT…', fn: function () { answer(explain()); } },
-      { label: '🌴 TELL ME ABOUT COSTA ROSA', fn: function () { answer(costaRosa()); } },
-      { label: '📊 HOW AM I DOING?', fn: function () { answer(howAmI()); } },
-      { label: '🎮 REMIND ME OF THE CONTROLS', fn: function () { answer(controlsHelp()); } },
-      { label: '👋 NOTHING, THANKS', fn: close }
+        { label: '🎬 REPETIR UMA MISSÃO DA HISTÓRIA', fn: function () { answer(replays()); } } : null,
+      law = { label: w ? '🚨 A LEI TÁ ME PERSEGUINDO' : '🚨 COMO DESPISTAR A LEI?', fn: function () { answer(theLaw()); } },
+      { label: '💰 ONDE TEM DINHEIRO?', fn: function () { answer(money()); } },
+      { label: '📍 ME LEVA A ALGUM LUGAR', fn: function () { answer(takeMe()); } },
+      { label: '📖 ME CONTA SOBRE…', fn: function () { answer(explain()); } },
+      { label: '🌴 ME CONTA SOBRE COSTA ROSA', fn: function () { answer(costaRosa()); } },
+      { label: '📊 COMO EU TÔ INDO?', fn: function () { answer(howAmI()); } },
+      { label: '🎮 ME LEMBRA DOS CONTROLES', fn: function () { answer(controlsHelp()); } },
+      { label: '👋 NADA, OBRIGADO', fn: close }
     ];
     list = list.filter(Boolean);
     // On the first day there is one thing to do (story.js): the money, the
@@ -441,7 +441,7 @@ GAME.lola = (function () {
     // with the law on you, that comes first
     if (w) { list.splice(list.indexOf(law), 1); list.unshift(law); }
     var h = hello(GAME.timeOfDay !== undefined && GAME.timeOfDay < 0.35);
-    return { say: h + (w ? ' Sounds busy where you are.' : '') + ' What can I do for you?', list: list, top: true };
+    return { say: h + (w ? ' Parece movimentado aí onde você está.' : '') + ' O que posso fazer por você?', list: list, top: true };
   }
 
   // -- the screen --
@@ -459,8 +459,8 @@ GAME.lola = (function () {
     opts = (v.list || []).slice();
     (v.acts || []).forEach(function (a) { opts.push(a); });
     if (!v.top) {
-      opts.push({ label: '↩ SOMETHING ELSE', fn: function () { show(topLevel()); }, back: true });
-      opts.push({ label: '✓ THANKS, LOLA', fn: close });
+      opts.push({ label: '↩ OUTRA COISA', fn: function () { show(topLevel()); }, back: true });
+      opts.push({ label: '✓ OBRIGADO, LOLA', fn: close });
     }
     sel = Math.min(sel, opts.length - 1);
     var box = $('lola-opts');
@@ -474,7 +474,7 @@ GAME.lola = (function () {
     });
     var cur = box.children[sel];
     if (cur && cur.scrollIntoView) cur.scrollIntoView({ block: 'nearest' });
-    $('lola-hint').textContent = touch() ? 'Tap one' : '↑↓ and Enter, or click  ·  Esc ' + (v.escSays || 'to go back');
+    $('lola-hint').textContent = touch() ? 'Toque numa opção' : '↑↓ e Enter, ou clique  ·  Esc ' + (v.escSays || 'para voltar');
   }
   function show(v) {
     view = v; sel = 0; render();

@@ -13,56 +13,56 @@ GAME.dj = (function () {
       jingle: [64, 67, 71, 76], wave: 'sawtooth',
       voice: { base: 180, wave: 'square', cps: 40, spread: 9, formant: 1300, q: 1.6 },
       lines: [
-        'This is WAVE 84, the sound of tomorrow, today. Tomorrow is mostly hairspray.',
-        'If your car doesn\'t have a cassette deck, I don\'t know what to tell you. Get a new car. Steal one, I don\'t care.',
-        'Somebody called in to say synthesizers aren\'t real instruments. Somebody is wrong.',
-        'Johnny Wave here, coming to you live from a booth with no windows and a lot of opinions.',
-        'Traffic on the strip is backed up past the Neon Tide. Again. Maybe walk. Ha. Nobody walks.',
-        'Fun fact: this next one was recorded entirely on a home computer. The future is weird, Costa Rosa.'
+        'Aqui é a WAVE 84, o som do amanhã, hoje. O amanhã é basicamente laquê.',
+        'Se seu carro não tem toca-fitas, não sei o que dizer. Compre outro. Roube um, tanto faz.',
+        'Alguém ligou dizendo que sintetizador não é instrumento de verdade. Alguém está errado.',
+        'Johnny Wave ao vivo, direto de uma cabine sem janelas e cheia de opiniões.',
+        'O trânsito na orla travou passando do Neon Tide. De novo. Talvez vá a pé. Ha. Ninguém vai a pé.',
+        'Curiosidade: esta foi gravada toda num computador de casa. O futuro é estranho, Costa Rosa.'
       ] },
     'RIVIERA FM': { freq: '96.1 FM', genre: 'DISCO, BOOGIE & POP', dj: 'COCO RIVIERA', color: '#ffe14f',
       jingle: [72, 76, 79, 84, 79], wave: 'triangle',
       voice: { base: 300, wave: 'triangle', cps: 38, spread: 8, formant: 1600, q: 1.7 },
       lines: [
-        'Riviera FM, darlings! Put the top down, the volume up, and the cares in the glovebox.',
-        'Disco isn\'t dead. Disco moved to Costa Rosa and bought a boat.',
-        'Coco here with a message for the gentleman in the white suit: we see you, and we like it.',
-        'Hot one today. Hot one tomorrow. It\'s always a hot one. That\'s why you live here.',
-        'Dancing is just walking with a beat. So dance to the corner store, darling.',
-        'If you can hear this you\'re not dancing hard enough.'
+        'Riviera FM, meus amores! Abra o teto, suba o volume e guarde as preocupações no porta-luvas.',
+        'A disco não morreu. A disco se mudou para Costa Rosa e comprou um barco.',
+        'Coco aqui, com um recado para o cavalheiro do terno branco: a gente te vê, e gosta.',
+        'Calor hoje. Calor amanhã. Sempre faz calor. É por isso que você mora aqui.',
+        'Dançar é só caminhar com ritmo. Então dance até a esquina, querido.',
+        'Se você está ouvindo isso, ainda não está dançando o suficiente.'
       ] },
     'NIGHTFALL': { freq: '101.9 FM', genre: 'SLOW JAMS & LATE NIGHTS', dj: 'VELVET DEE', color: '#c86bff',
       jingle: [57, 64, 67, 72], wave: 'sine',
       voice: { base: 140, wave: 'sine', cps: 26, spread: 5, formant: 900, q: 1.4 },
       lines: [
-        'Nightfall. One-oh-one point nine. Lower the lights, lower your voice, lower your expectations.',
-        'This one goes out to everybody driving alone tonight. You\'re not alone. I\'m here. In your dashboard.',
-        'Velvet Dee, keeping you company until the sun comes up and ruins everything.',
-        'They say love is a battlefield. In this town it\'s more of a car chase.',
-        'Slow down, baby. The song is slow. The night is slow. The police are not.',
-        'If somebody broke your heart, call the station. If somebody broke your windshield, call somebody else.'
+        'Nightfall. Cento e um vírgula nove. Baixe as luzes, baixe a voz, baixe as expectativas.',
+        'Esta vai para todo mundo dirigindo sozinho hoje. Você não está sozinho. Estou aqui. No seu painel.',
+        'Velvet Dee, fazendo companhia até o sol nascer e estragar tudo.',
+        'Dizem que amor é campo de batalha. Nesta cidade é mais uma perseguição de carro.',
+        'Devagar, querido. A música é lenta. A noite é lenta. A polícia não.',
+        'Se alguém partiu seu coração, ligue para a rádio. Se quebrou seu para-brisa, ligue para outra pessoa.'
       ] },
     'TAPE DECK FM': { freq: '88.8 PIRATE', genre: 'ITALO FROM THE PIER', dj: 'CAPTAIN CASSETTE', color: '#7dff6a',
       jingle: [69, 72, 76, 81, 76, 81], wave: 'square',
       voice: { base: 210, wave: 'sawtooth', cps: 44, spread: 11, formant: 1450, q: 1.5 },
       lines: [
-        'Captain Cassette, back on the air off the end of the pier! They shut me down, you found my tapes. Respect.',
-        'This broadcast is not licensed. This broadcast is not legal. This broadcast is GOOD.',
-        'Every tape you picked up off the pavement is a song I made in a garage. Thank you, kid.',
-        'If the coastguard asks, you never heard this station.',
-        'Italo disco: it\'s like regular disco, but it drives faster and doesn\'t wear a seatbelt.'
+        'Capitão Cassete, de volta ao ar do fim do píer! Me derrubaram, você achou minhas fitas. Respeito.',
+        'Esta transmissão não é licenciada. Não é legal. É BOA.',
+        'Cada fita que você pegou na rua é uma música que eu fiz numa garagem. Obrigado, garoto.',
+        'Se a guarda costeira perguntar, você nunca ouviu essa rádio.',
+        'Italo disco: é como a disco comum, só que dirige mais rápido e não usa cinto.'
       ] }
   };
   // the ads, on any station
   var ADS = [
-    'Gull Downs: where every horse is a winner until the race starts. Gull Downs, at the Lucky Gull.',
-    'Is your hair big enough? Is anybody\'s? Mousse Américaine. For hair that enters a room before you do.',
-    'Vulture GT. Zero to sixty in "don\'t ask". Gran Rosa Motors, on the boulevard.',
-    'Sunny Scoops ice cream: made on Isla Verde, frozen solid, totally legal. Sunny Scoops!',
-    'Are you a victim of a crime? Lawyer Stan Pike gets results. Results not guaranteed. Stan is not a lawyer.',
-    'Costa Rosa Savings & Loan. Your money is safe with us. We\'re very, very sure. Please stop asking.',
-    'The new Pocket Phone — only nine pounds! Make calls from anywhere you can carry nine pounds.',
-    'THREADS on Centro Alto: pastel is not a colour, it\'s a lifestyle. Linen jackets half off.'
+    'Gull Downs: onde todo cavalo é campeão até a corrida começar. Gull Downs, no Lucky Gull.',
+    'Seu cabelo é grande o bastante? De alguém é? Mousse Américaine. Para cabelo que entra no salão antes de você.',
+    'Vulture GT. De zero a cem em "não pergunte". Gran Rosa Motors, na avenida.',
+    'Sorvete Sunny Scoops: feito em Isla Verde, bem congelado, totalmente legal. Sunny Scoops!',
+    'Foi vítima de um crime? O advogado Stan Pike consegue resultados. Resultados não garantidos. Stan não é advogado.',
+    'Costa Rosa Savings & Loan. Seu dinheiro está seguro conosco. Temos muita, muita certeza. Pare de perguntar.',
+    'O novo Pocket Phone — só nove libras! Ligue de qualquer lugar onde você consiga carregar nove libras.',
+    'THREADS no Centro Alto: pastel não é cor, é estilo de vida. Paletós de linho com metade do preço.'
   ];
   var talkT = 40, seg = null, caption = null, deal = {};
 
@@ -80,7 +80,7 @@ GAME.dj = (function () {
         sub.className = 'rsub';
         // (and who is on: a DJ's name in a caption meant nothing to anybody
         // who had not been told it was the radio talking)
-        sub.textContent = id.freq + '  ·  ' + id.genre + '  ·  with DJ ' + titleCase(id.dj);
+        sub.textContent = id.freq + '  ·  ' + id.genre + '  ·  com DJ ' + titleCase(id.dj);
         sub.style.color = id.color;
         box.appendChild(sub);
       }
@@ -115,7 +115,7 @@ GAME.dj = (function () {
       c.innerHTML = '';
       var w = document.createElement('b');
       // which station, and whether it is its DJ talking or an advert
-      w.textContent = '📻 ' + R.name + (ad ? ' · ADVERT: ' : ' · DJ ' + titleCase(who) + ': ');
+      w.textContent = '📻 ' + R.name + (ad ? ' · ANÚNCIO: ' : ' · DJ ' + titleCase(who) + ': ');
       w.style.color = id.color;
       c.appendChild(w);
       c.appendChild(document.createTextNode(text));

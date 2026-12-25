@@ -37,7 +37,7 @@ GAME.prologue = (function () {
   function S() { return GAME.story; }
   function pending() { return !!(S() && S().enabled && S().next() === 'arrival'); }
   function say(text, dur) { if (GAME.hud && GAME.hud.pager) GAME.hud.pager('TEO', text, dur || 6, true); }
-  function obj(t) { GAME.hud.missionStart('THE LAST SEAT', t); }
+  function obj(t) { GAME.hud.missionStart('A ÚLTIMA CADEIRA', t); }
   function look(id) {
     var f = GAME.cast && GAME.cast.fig(id);
     return f ? { shirt: f.shirt, pants: f.pants, skin: f.skin, hair: f.hair, hairCol: f.hairCol } : null;
@@ -60,12 +60,12 @@ GAME.prologue = (function () {
   // wants you to see the town: Rico's harbour, the money downtown, and the
   // Señora's strip from its north end, the bridges out over the water.
   var STOPS = [
-    { x: -300, z: 150, name: 'the harbour',
-      line: 'Puerto Viejo — the harbour. Rico Salazar\'s. See the plum shirts on the corner? Don\'t stop here. Up into downtown next.' },
-    { x: -40, z: -50, name: 'downtown',
-      line: 'Centro Alto. The towers, the film lot, the money. None of it ours. Yet. Now the strip — the north end of it.' },
-    { x: 300, z: -250, name: 'the north end of the strip',
-      line: 'The Ocean Strip. That\'s ours — the Señora\'s, and her people wear pink. Out over the water, Isla Verde: the bridges are shut, Rico\'s friends at City Hall. Now down the strip to the Neon Tide.' }
+    { x: -300, z: 150, name: 'o porto',
+      line: 'Puerto Viejo — o porto. É do Rico Salazar. Tá vendo as camisas ameixa ali na esquina? Não pare aqui. Agora, subindo pro centro.' },
+    { x: -40, z: -50, name: 'o centro',
+      line: 'Centro Alto. As torres, o estúdio de cinema, a grana. Nada disso é nosso. Ainda. Agora, a orla — a ponta norte dela.' },
+    { x: 300, z: -250, name: 'a ponta norte da orla',
+      line: 'A Ocean Strip. Essa é nossa — da Señora, e o pessoal dela veste rosa. Lá na água, Isla Verde: as pontes fechadas, os amigos do Rico na Prefeitura. Agora desce a orla até o Neon Tide.' }
   ];
   function stop(i) {
     var s = STOPS[i];
@@ -238,19 +238,19 @@ GAME.prologue = (function () {
             look: { x: c.x + fx * 30, y: c.y - 14, z: c.z + fz * 30 }, fov: 52 };
         },
         lines: [
-          ['teo', 'Hey there! First time in Costa Rosa?', 'happy'],
-          ['you', 'That obvious?', 'smug'],
-          ['teo', 'You\'ve been looking at that ocean like it owes you money. I\'m Teo — Teo Marín. Born and raised down there.', 'happy'],
+          ['teo', 'Ei! Primeira vez em Costa Rosa?', 'happy'],
+          ['you', 'Tão óbvio assim?', 'smug'],
+          ['teo', 'Você ficou olhando pra esse mar como se ele te devesse dinheiro. Eu sou o Teo — Teo Marín. Nasci e cresci lá embaixo.', 'happy'],
           ['you', me(true) + '.', 'warm'],
-          ['teo', 'Good to know you, ' + me() + '. I\'m flying back from my mother\'s birthday. What brings you down here?', 'warm'],
-          ['you', 'Needed somewhere nobody knows me.', 'sad'],
-          ['teo', 'Well — somebody does now. Running from something?', 'warm'],
-          ['you', 'From everything. Put everything I had left on this ticket. Forty dollars says I\'m staying.', 'stern'],
-          ['teo', 'Then you picked the right town. Everybody in Costa Rosa is running from something. What do you do?', 'happy'],
-          ['you', 'Whatever pays. I can drive.', 'neutral'],
-          ['teo', 'Everybody can drive.', 'smug'],
-          ['you', 'Not like me.', 'smug'],
-          ['teo', 'My boss is always looking for people who don\'t ask questions. I\'ll put in a word.', 'happy']] },
+          ['teo', 'Prazer, ' + me() + '. Vim do aniversário da minha mãe. O que te traz por aqui?', 'warm'],
+          ['you', 'Precisava de um lugar onde ninguém me conhece.', 'sad'],
+          ['teo', 'Bom — agora alguém conhece. Tá fugindo de alguma coisa?', 'warm'],
+          ['you', 'De tudo. Coloquei o que me restava nessa passagem. $40 e eu fico.', 'stern'],
+          ['teo', 'Então escolheu a cidade certa. Todo mundo em Costa Rosa foge de alguma coisa. O que você faz?', 'happy'],
+          ['you', 'Qualquer coisa que pague. Sei dirigir.', 'neutral'],
+          ['teo', 'Todo mundo sabe dirigir.', 'smug'],
+          ['you', 'Não como eu.', 'smug'],
+          ['teo', 'Meu chefe sempre procura gente que não faz perguntas. Vou dar uma palavra.', 'happy']] },
       // the turn in and the touchdown, with nothing said over it: the line
       // comes once the wheels are down, and the shot stays until it has
       // slowed (a press cannot hurry it; scenes.js)
@@ -275,17 +275,17 @@ GAME.prologue = (function () {
           var l = landingAt(t), d = Math.hypot(l.x - CAM.x, l.y - CAM.y, l.z - CAM.z);
           return { pos: { x: CAM.x, y: CAM.y, z: CAM.z }, look: { x: l.x, y: l.y + 1.2, z: l.z }, fov: lens(d) };
         },
-        lines: [['teo', 'Welcome to Costa Rosa, rookie.', 'happy']] },
+        lines: [['teo', 'Bem-vindo a Costa Rosa, novato.', 'happy']] },
       // (beside his car, on the driver's side, the car between them and the
       // terminal; the Teo stood by its other door keeps out of the shot)
       { set: function () { return { x: ap.x - 4.6, z: ap.z + 0.5, nx: -0.94, nz: 0.34 }; }, cast: ['teo', 'you'],
         act: function () { dropPlane(); if (teo && !teo.gone) teo.mesh.visible = false; },
         lines: [
-          ['teo', 'Your bag. Old habits — I worked that baggage belt six years.', 'happy'],
-          ['you', 'Thanks.', 'warm'],
-          ['teo', 'That\'s my car. You drive. If I\'m putting my name next to yours, I want to see it.', 'smug'],
-          ['you', 'Where to?', 'neutral'],
-          ['teo', 'The long way. I\'ll tell you where.', 'happy']] }
+          ['teo', 'Sua mala. Vício velho — trabalhei seis anos na esteira de bagagem.', 'happy'],
+          ['you', 'Valeu.', 'warm'],
+          ['teo', 'Aquele é o meu carro. Você dirige. Se eu vou pôr meu nome junto com o seu, quero ver com os meus olhos.', 'smug'],
+          ['you', 'Pra onde?', 'neutral'],
+          ['teo', 'O caminho longo. Eu vou dizendo.', 'happy']] }
     ] };
   }
 
@@ -314,13 +314,13 @@ GAME.prologue = (function () {
     // (again, after it went wrong: straight to the car, no second flight)
     if (again) {
       GAME.police.clearWanted();
-      obj('Get in Teo\'s car — ' + getInKey());
-      say('Let\'s try that again, rookie. You drive, I vouch. That\'s the deal.', 6);
+      obj('Entre no carro do Teo — ' + getInKey());
+      say('Vamos tentar de novo, novato. Você dirige, eu garanto. É o acordo.', 6);
       return;
     }
-    if (GAME.track) GAME.track('prologue-begun', 'Story started: THE LAST SEAT');
+    if (GAME.track) GAME.track('prologue-begun', 'História iniciada: A ÚLTIMA CADEIRA');
     makePlane();
-    var go = function () { dropPlane(); if (teo && !teo.gone) teo.mesh.visible = true; obj('Get in Teo\'s car — ' + getInKey()); };
+    var go = function () { dropPlane(); if (teo && !teo.gone) teo.mesh.visible = true; obj('Entre no carro do Teo — ' + getInKey()); };
     // (up out of the black the game started in: cue())
     var played = GAME.scenes && GAME.scenes.play(flight(), go);
     if (cued) { cued = false; GAME.hud.fadeSet(0, played ? FADE_IN : 0.5); }
@@ -379,11 +379,11 @@ GAME.prologue = (function () {
       return;
     }
     // he is somebody the story needs: dead, and it is over
-    if (teo && teo.dead && (phase === 'getin' || phase === 'go')) { fail('Teo\'s dead — nobody vouches for you now.'); return; }
+    if (teo && teo.dead && (phase === 'getin' || phase === 'go')) { fail('o Teo morreu — agora ninguém garante por você.'); return; }
     if (p.state !== 'alive') {
       // down on the way, or picked up: over, and back to the airport once
       // you are on your feet again
-      if (phase === 'getin' || phase === 'go') fail(p.state === 'busted' ? 'busted, with Teo watching.' : 'wasted. That\'s no way to start.');
+      if (phase === 'getin' || phase === 'go') fail(p.state === 'busted' ? 'preso, com o Teo vendo.' : 'morto. Não é jeito de começar.');
       return;
     }
     if (phase === 'meet') return;
@@ -392,13 +392,13 @@ GAME.prologue = (function () {
 
     if (phase === 'getin') {
       // his car wrecked, or him left behind: over
-      if (wrecked()) { fail('you wrecked Teo\'s car before you\'d left the airport.'); return; }
+      if (wrecked()) { fail('você destruiu o carro do Teo antes de sair do aeroporto.'); return; }
       var leftHim = (p.inCar && p.car !== car) || (teo && !teo.gone && U.dist2(f.x, f.z, teo.pos.x, teo.pos.z) > 90 * 90);
-      if (leftHim) { fail('you left Teo standing at the airport.'); return; }
+      if (leftHim) { fail('você deixou o Teo parado no aeroporto.'); return; }
       if (inHisCar()) {
         if (teo && !teo.gone) {
           if (Math.abs(car.speed) > 3) {
-            if (!said.wait) { said.wait = true; say('Hey — wait for me!', 3); }
+            if (!said.wait) { said.wait = true; say('Ei — me espere!', 3); }
           } else {
             var pd = passengerDoor(car);
             if (walkTo(teo, pd.x, pd.z, 3.4, dt)) { GAME.peds.removePed(teo); teo = null; }
@@ -408,24 +408,24 @@ GAME.prologue = (function () {
         aboard = true; phase = 'go'; routeT = 0; leg = 0;
         drive = { t: 0, hp0: car.hp, stars: 0 };
         startLeg();
-        obj('The long way — ' + STOPS[0].name + ' (1 of ' + STOPS.length + ')');
-        say('Not straight there — the club\'s round the corner, and I want to see what you can do. The long way. Out the gate, the harbour first. Don\'t scratch it.', 8);
+        obj('O caminho longo — ' + STOPS[0].name + ' (1 de ' + STOPS.length + ')');
+        say('Nada de ir direto — a boate é ali na esquina, e eu quero ver o que você sabe fazer. O caminho longo. Sai pelo portão, primeiro o porto. E não arranha o carro.', 8);
         return;
       }
       waited += dt;
       // (the keys are in it: he waits, and says so)
-      if (waited > 20 && !said.keys) { said.keys = true; say('Keys are in it, ' + me() + '. Any time you\'re ready.', 5); }
+      if (waited > 20 && !said.keys) { said.keys = true; say('As chaves estão no contato, ' + me() + '. Quando quiser.', 5); }
       return;
     }
 
     if (phase === 'go') {
       // his car wrecked, or him left sitting in it: over
-      if (wrecked()) { fail('you wrecked Teo\'s car.'); return; }
+      if (wrecked()) { fail('você destruiu o carro do Teo.'); return; }
       if (!inHisCar()) {
-        if (p.inCar) { fail('you left Teo sitting in his car.'); return; }
+        if (p.inCar) { fail('você deixou o Teo sentado no carro.'); return; }
         outT += dt;
-        if (!said.out) { said.out = true; say('Where are you going? Get back in the car.', 4); }
-        if (outT > 20 || U.dist2(f.x, f.z, car.pos.x, car.pos.z) > 30 * 30) { fail('you left Teo sitting in his car.'); return; }
+        if (!said.out) { said.out = true; say('Pra onde você vai? Volta pro carro.', 4); }
+        if (outT > 20 || U.dist2(f.x, f.z, car.pos.x, car.pos.z) > 30 * 30) { fail('você deixou o Teo sentado no carro.'); return; }
       } else {
         outT = 0; said.out = false;
         watch(dt); talk(f, dd);
@@ -443,19 +443,19 @@ GAME.prologue = (function () {
         legT -= dt;
       }
       GAME.hud.missionTimer(legT, true);
-      if (legT < 12 && !legWarned) { legWarned = true; say('Clock\'s ticking, rookie. I said I wanted to see you drive.', 5); }
-      if (legT <= 0) { fail('too slow. Teo wanted a driver, not a sightseer.'); return; }
+      if (legT < 12 && !legWarned) { legWarned = true; say('O relógio tá correndo, novato. Eu disse que quero ver você dirigir.', 5); }
+      if (legT <= 0) { fail('muito lento. O Teo queria um motorista, não um turista.'); return; }
       // the long way, a stop at a time
       if (aboard && leg < STOPS.length) {
         var sp = stop(leg);
         if (U.dist2(f.x, f.z, sp.x, sp.z) < STOP_R * STOP_R) {
           say(STOPS[leg].line, 9);
           leg++; routeT = 0; startLeg();
-          obj(leg < STOPS.length ? 'The long way — ' + STOPS[leg].name + ' (' + (leg + 1) + ' of ' + STOPS.length + ')' : 'Drive Teo to the Neon Tide');
+          obj(leg < STOPS.length ? 'O caminho longo — ' + STOPS[leg].name + ' (' + (leg + 1) + ' de ' + STOPS.length + ')' : 'Dirija o Teo até o Neon Tide');
           if (GAME.audio.pickup) GAME.audio.pickup();
         } else if (dd < 15 && !said.early) {
           said.early = true;
-          say('Not yet — I said the long way. ' + STOPS[leg].name.charAt(0).toUpperCase() + STOPS[leg].name.slice(1) + ' first.', 5);
+          say('Ainda não — eu disse o caminho longo. Primeiro, ' + STOPS[leg].name + '.', 5);
         }
         return;
       }
@@ -463,7 +463,7 @@ GAME.prologue = (function () {
       if (dd < 15 && inHisCar() && Math.abs(car.speed) < 4) {
         if (GAME.police.wanted > 0) {
           nagT -= dt;
-          if (nagT <= 0) { nagT = 6; GAME.hud.message('Lose the cops first — Teo isn\'t walking you in to the Señora with the law on your tail.', 4); }
+          if (nagT <= 0) { nagT = 6; GAME.hud.message('Despiste a polícia primeiro — o Teo não vai te levar à Señora com a polícia no seu encalço.', 4); }
           return;
         }
         meet();
@@ -475,9 +475,9 @@ GAME.prologue = (function () {
   function talk(f, dd) {
     if (!said.cops) {
       var cop = GAME.world.cars.filter(function (c) { return c.isPolice && !c.dead && U.dist2(c.pos.x, c.pos.z, f.x, f.z) < 70 * 70; })[0];
-      if (cop) { said.cops = true; say('Cops. Stars on you and they come. Don\'t give them a reason tonight.', 6); return; }
+      if (cop) { said.cops = true; say('Polícia. Estrelas em você e eles aparecem. Não dá motivo pra eles hoje.', 6); return; }
     }
-    if (leg >= STOPS.length && dd < 90 && !said.club) { said.club = true; say('The Neon Tide. Pull up out front.', 4); }
+    if (leg >= STOPS.length && dd < 90 && !said.club) { said.club = true; say('O Neon Tide. Para na frente.', 4); }
   }
   // and how you drive it: the clock, the dents, the law
   function watch(dt) {
@@ -488,12 +488,12 @@ GAME.prologue = (function () {
   // what he tells her about it, from what he saw
   var PAR = 120;   // seconds for the long way, driven like you mean it
   function verdict() {
-    if (!drive || !car) return 'Drives like the devil — I watched.';
+    if (!drive || !car) return 'Dirige como o diabo — eu vi.';
     var dent = Math.max(0, 1 - car.hp / Math.max(1, drive.hp0));
-    if (drive.stars > 0) return 'Drives like the devil — the cops thought so too.';
-    if (dent > 0.35) return 'Drives like the devil. My car does not agree.';
-    if (drive.t > PAR * 1.6) return 'Drives like my mother — but gets there, and not a scratch on the car.';
-    return 'Drives like the devil — I watched.';
+    if (drive.stars > 0) return 'Dirige como o diabo — a polícia também achou.';
+    if (dent > 0.35) return 'Dirige como o diabo. Meu carro não concorda.';
+    if (drive.t > PAR * 1.6) return 'Dirige como a minha mãe — mas chega lá, e sem um arranhão no carro.';
+    return 'Dirige como o diabo — eu vi.';
   }
   // a leg's clock, from where you are to where it goes
   function startLeg() {
@@ -510,24 +510,24 @@ GAME.prologue = (function () {
     if (teo && !teo.gone && !teo.dead) { GAME.peds.removePed(teo); teo = null; }
     GAME.hud.missionEnd();
     if (P().state === 'alive') GAME.audio.sting('wasted');
-    GAME.hud.message('THE LAST SEAT FAILED — ' + reason.charAt(0).toUpperCase() + reason.slice(1), 4);
-    if (GAME.track) GAME.track('prologue-failed', 'Story failed: THE LAST SEAT');
+    GAME.hud.message('MISSÃO FALHOU — A ÚLTIMA CADEIRA — ' + reason.charAt(0).toUpperCase() + reason.slice(1), 4);
+    if (GAME.track) GAME.track('prologue-failed', 'Missão falhou: A ÚLTIMA CADEIRA');
   }
   // ---------- the club, and the Señora ----------
   function meetScene() {
-    var first = [['teo', 'Celeste — this is ' + me(true) + ', the kid from the plane. Needs work. ' + verdict()]];
+    var first = [['teo', 'Celeste — este é ' + me(true) + ', o garoto do avião. Precisa de trabalho. ' + verdict()]];
     // (the three of them, out front of the club: one shot, nobody trading places)
     return { id: 'the-senora', shots: [
       { set: 'tide', cast: ['celeste', 'teo', 'you'], lines: first.concat([
-        ['celeste', 'Teo brings me strays from that airport.', 'smug'],
-        ['teo', 'Some of us turned out all right.', 'happy'],
-        ['celeste', 'Celeste Navarro. On the strip they call me the Señora. Where are you from, ' + me() + '?', 'warm'],
-        ['you', 'Nowhere, now.', 'sad'],
-        ['celeste', 'I got off a plane in this town in \'79 with one suitcase. A kid on the baggage ramp carried it out to the taxis and wouldn\'t take a tip.', 'warm'],
-        ['celeste', 'So I hired him instead.', 'happy', { teo: 'happy' }],
-        ['celeste', 'We start small. Here — a pager. When it goes off, it\'s Lola. She runs my phones.', 'neutral'],
-        ['celeste', 'Don\'t make Teo look stupid.', 'stern'],
-        ['teo', 'Keep the car tonight. Don\'t scratch it.', 'happy']]) }
+        ['celeste', 'O Teo me traz os sem-dono daquele aeroporto.', 'smug'],
+        ['teo', 'Alguns de nós viraram gente direita.', 'happy'],
+        ['celeste', 'Celeste Navarro. Na orla me chamam de Señora. De onde você é, ' + me() + '?', 'warm'],
+        ['you', 'De lugar nenhum, agora.', 'sad'],
+        ['celeste', 'Desci de um avião aqui em \'79 com uma mala só. Um garoto na esteira levou até os táxis e não quis gorjeta.', 'warm'],
+        ['celeste', 'Então contratei ele.', 'happy', { teo: 'happy' }],
+        ['celeste', 'Começamos de pequeno. Aqui — um pager. Quando ele tocar, é a Lola. Ela cuida dos meus telefones.', 'neutral'],
+        ['celeste', 'Não faça o Teo passar por bobo.', 'stern'],
+        ['teo', 'Fica com o carro hoje. Não arranha.', 'happy']]) }
     ] };
   }
   // (stopped at the kerb is stopped: it came in at a walking pace, and the

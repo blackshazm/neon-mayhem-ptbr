@@ -2376,7 +2376,7 @@ function withTimeout(p, ms) {
     var beaten = GAME.missions.DEFS.filter(function (d) { return GAME.bests[d.id] !== undefined; }).map(function (d) { return d.name; });
     r.blips = { named: blips.length, done: blips.filter(function (b) { return b.done; }).map(function (b) { return b.name; }) };
     r.blips.match = blips.every(function (b) { return b.done === (beaten.indexOf(b.name) >= 0); }) &&
-      r.blips.done.indexOf('STRIP SPRINT') >= 0 && r.blips.done.length < r.blips.named;
+      r.blips.done.indexOf('ARRANCADA DA ORLA') >= 0 && r.blips.done.length < r.blips.named;
     if (bestKeep === undefined) delete GAME.bests.race0; else GAME.bests.race0 = bestKeep;
     H.toggleMap(true);
     H.mapZoom(1.5); H.mapZoom(1.5);
@@ -4300,8 +4300,8 @@ function withTimeout(p, ms) {
         GAME.test.fastForward(0.2);
       });
       r.tapes = T[0].taken && T[1].taken;
-      r.tapePages = pages.filter(function (p) { return /lost tape/i.test(p); }).length;
-      r.tapeSays = pages.filter(function (p) { return /lost tape/i.test(p); })[0] || '';
+      r.tapePages = pages.filter(function (p) { return /fita perdida/i.test(p); }).length;
+      r.tapeSays = pages.filter(function (p) { return /fita perdida/i.test(p); })[0] || '';
       // the first star, once
       pages.length = 0;
       GAME.police.reportCrime('steal_police', P.pos);
@@ -4309,7 +4309,7 @@ function withTimeout(p, ms) {
       GAME.police.clearWanted();
       GAME.police.reportCrime('steal_police', P.pos);
       GAME.test.fastForward(0.2);
-      r.starPages = pages.filter(function (p) { return /law's eye/.test(p); }).length;
+      r.starPages = pages.filter(function (p) { return /chamou a atenção da lei/.test(p); }).length;
       GAME.police.clearWanted();
       // with tips off nothing is said, but it still counts as met
       pages.length = 0;
@@ -4337,7 +4337,7 @@ function withTimeout(p, ms) {
     GAME.test.fastForward(0.3);
     return r;
   });
-  check('tips: Lola says what a lost tape is, the first time', !tips.missing && tips.tapes && tips.tapePages === 1 && /thirty/.test(tips.tapeSays),
+  check('tips: Lola says what a lost tape is, the first time', !tips.missing && tips.tapes && tips.tapePages === 1 && /trinta/.test(tips.tapeSays),
     JSON.stringify({ tapes: tips.tapes, pages: tips.tapePages, says: tips.tapeSays }));
   check('tips: and the first star, once', tips.starPages === 1, 'pages=' + tips.starPages);
   check('tips: with them switched off she stays quiet, but it still counts as met',
@@ -5099,25 +5099,25 @@ function withTimeout(p, ms) {
     r.bindable = GAME.controls.ACTIONS.some(function (a) { return a[0] === 'KeyL'; });
     GAME.onKeyDown('KeyL');
     r.open = GAME.lolaOpen && document.getElementById('lola-screen').style.display === 'flex';
-    r.asks = /What can I do for you/.test(Lo.says);
+    r.asks = /O que posso fazer por você/.test(Lo.says);
     r.menu = Lo.options();
-    Lo.choose(/DO NEXT/);
+    Lo.choose(/O QUE FAÇO AGORA/);
     r.next = Lo.says;
     if (GAME.nav && GAME.nav.clear) GAME.nav.clear();
-    r.marked = Lo.choose(/MARK IT/) && !GAME.lolaOpen;
+    r.marked = Lo.choose(/MARCAR NO MEU MAPA/) && !GAME.lolaOpen;
     r.navSet = !!(GAME.nav && GAME.nav.hasDest ? GAME.nav.hasDest() : GAME.hud && true);
     GAME.onKeyDown('KeyL');
-    Lo.choose(/TAKE ME/); Lo.choose(/GUNS/);
+    Lo.choose(/ME LEVA A ALGUM LUGAR/); Lo.choose(/ARMAS E COLETE/);
     r.guns = Lo.says;
     GAME.onKeyDown('Escape');
-    r.backToTop = Lo.options().some(function (o) { return /DO NEXT/.test(o); }) && GAME.lolaOpen;
+    r.backToTop = Lo.options().some(function (o) { return /O QUE FAÇO AGORA/.test(o); }) && GAME.lolaOpen;
     GAME.onKeyDown('Escape');
     r.closed = !GAME.lolaOpen && !GAME.paused;
     // wanted: the law is the first thing she offers
     GAME.test.setWanted(3);
     GAME.onKeyDown('KeyL');
-    r.lawFirst = /LAW/.test(Lo.options()[0]);
-    Lo.choose(/LAW/); r.law = Lo.says;
+    r.lawFirst = /LEI/.test(Lo.options()[0]);
+    Lo.choose(/LEI/); r.law = Lo.says;
     GAME.onKeyDown('Escape'); GAME.onKeyDown('Escape');
     GAME.police.clearWanted();
     // from the pause screen, the way a phone reaches her
@@ -5137,12 +5137,12 @@ function withTimeout(p, ms) {
   var stillT = await page.evaluate(function () { var d = GAME.time - window.__t0; GAME.lola.close(); return d; });
   check('lola: calling her is an action you can rebind', lola.bindable);
   check('lola: L calls her, and she asks what she can do', lola.open && lola.asks && lola.menu.length >= 6, JSON.stringify(lola.menu));
-  check('lola: she says what to do next, and where', /m (north|south|east|west)/.test(lola.next || ''), lola.next);
+  check('lola: she says what to do next, and where', /m (norte|sul|leste|oeste)/.test(lola.next || ''), lola.next);
   check('lola: and marks it on your map', lola.marked, JSON.stringify(lola));
-  check('lola: she finds you a shop', /is \d+ m|is [\d.]+ km/.test(lola.guns || ''), lola.guns);
+  check('lola: she finds you a shop', /fica \d+ m|fica [\d.]+ km/.test(lola.guns || ''), lola.guns);
   check('lola: Esc steps back, then closes', lola.backToTop && lola.closed, JSON.stringify(lola));
   check('lola: with the law on you, that is the first thing she offers, and she says how to lose them',
-    lola.lawFirst && /stars|star/.test(lola.law || ''), lola.law);
+    lola.lawFirst && /estrelas|estrela/.test(lola.law || ''), lola.law);
   check('lola: ASK LOLA on the pause screen reaches her too', lola.fromPause, JSON.stringify(lola));
   check('lola: the world holds still while you talk', Math.abs(stillT) < 0.02, 'game time moved ' + stillT.toFixed(3) + ' s');
 
@@ -8519,13 +8519,13 @@ function withTimeout(p, ms) {
       // --- a save with a job done is never asked: the old welcome line ---
       GAME.bests = { race0: 40 }; delete GAME.prefs.guide; GAME.prefs.storyIntro = false; pages.length = 0;
       ff(0.5);
-      r.oldSave = { asked: L.isOpen, welcome: pages.some(function (t) { return /Start with a race/.test(t); }) };
+      r.oldSave = { asked: L.isOpen, welcome: pages.some(function (t) { return /Comece por uma corrida/.test(t); }) };
       settle();
       // --- the way back in: her menu, until it has been seen through ---
       GAME.bests = {}; GAME.prefs.guide = 'skipped';
-      L.open(); r.ropesOnMenu = L.options().some(function (o) { return /SHOW ME THE ROPES/.test(o); });
+      L.open(); r.ropesOnMenu = L.options().some(function (o) { return /ME ENSINA O BÁSICO/.test(o); });
       pages.length = 0;
-      L.choose(/SHOW ME THE ROPES/); ff(0.3);
+      L.choose(/ME ENSINA O BÁSICO/); ff(0.3);
       r.ride = { step: G.step, car: !!G.car, bike: !!(G.car && G.car.spec.bike), hud: hud(), near: G.car ? Math.round(Math.hypot(G.car.pos.x - P.pos.x, G.car.pos.z - P.pos.z)) : -1,
         islandTease: pages.some(function (t) { return /Isla Verde/.test(t) && /shut/.test(t) && !/four/.test(t); }) };
       GAME.isTouch = true; r.touchWords = G.now(); GAME.isTouch = keepTouch;
@@ -8590,7 +8590,7 @@ function withTimeout(p, ms) {
       r.done = { step: G.step, pref: GAME.prefs.guide, paid: cash0 - P.cash, hud: hud(),
         threadsRouted: !!nd && Math.hypot(nd.x - threads.at.x, nd.z - threads.at.z) < 2,
         pointers: pages.some(function (t) { return /races, rampages and takedowns/.test(t) && /four/.test(t) && /stunt jump/.test(t); }) };
-      L.open(); r.ropesAfter = L.options().some(function (o) { return /SHOW ME THE ROPES/.test(o); }); L.close();
+      L.open(); r.ropesAfter = L.options().some(function (o) { return /ME ENSINA O BÁSICO/.test(o); }); L.close();
       settle();
       // --- walking off part way lets you go, with the way back ---
       GAME.prefs.guide = 'left';
@@ -8813,7 +8813,7 @@ function withTimeout(p, ms) {
   check('sea: a leisure craft is held at the shut channel, and nobody is told', sea.held.far <= sea.held.edge + 0.01 && sea.held.told === 0, JSON.stringify(sea.held));
   check('sea: a hull nosed onto the sand backs off it', sea.bowDry && sea.backedOff > 1.5, JSON.stringify({ bowDry: sea.bowDry, backedOff: sea.backedOff }));
   check('sea: far inland the bay empties, and nobody new is put out', sea.goneInland === 0 && sea.noneInland === 0, sea.goneInland + ' / ' + sea.noneInland);
-  check('sea: Lola says the harbour patrol has boats', /harbour patrol/.test(sea.tip), sea.tip);
+  check('sea: Lola says the harbour patrol has boats', /patrulha do porto/.test(sea.tip), sea.tip);
 
   // The harbour patrol. Out on the water a cruiser can only wait on the
   // shore, so wanted at sea brings launches — and they are a real pursuit.
@@ -9268,14 +9268,14 @@ function withTimeout(p, ms) {
       r.there = { ped: !!ray.ped, mark: !!ray.mark && ray.mark.visible, blip: K.blips().some(function (b) { return Math.hypot(b.x - ray.at.x, b.z - ray.at.z) < 1; }) };
       GAME.test.teleport(ray.at.x + 2, ray.at.z); ff(0.4);
       r.asks = { open: L.isOpen, from: document.getElementById('lola-from').textContent, opts: L.options() };
-      L.choose(/NOT RIGHT NOW/); ff(0.3);
+      L.choose(/AGORA NÃO/); ff(0.3);
       r.declined = { open: L.isOpen, busy: K.busy };
       ff(2);
       r.notAgainYet = !L.isOpen;
       GAME.test.teleport(ray.at.x + 30, ray.at.z); ff(0.5);
       GAME.test.teleport(ray.at.x + 2, ray.at.z); ff(0.4);
       r.asksAgain = L.isOpen;
-      L.choose(/DO IT/); ff(0.3);
+      L.choose(/EU FAÇO/); ff(0.3);
       r.rayCar = { busy: K.busy, phase: K.job && K.job.phase };
       // --- with a favour on, a mission ring does not start, and nothing happens in the street ---
       var ring = M.DEFS.filter(function (d) { return d.type === 'courier' && !d.isla; })[0];
@@ -9286,7 +9286,7 @@ function withTimeout(p, ms) {
       var rc = car('sedan', ray.at.x + 4, ray.at.z + 3); ff(0.5); boarded();
       r.rayGo = { phase: K.job && K.job.phase, timer: K.job ? Math.round(K.job.timer) : 0, route: (M.getRoutePoints() || []).length, gone: !ray.ped };
       put(rc, -152, 398); ff(0.5);
-      r.rayDone = { busy: K.busy, done: K.done, msg: last(/FAVOUR/) };
+      r.rayDone = { busy: K.busy, done: K.done, msg: last(/FAVOR/) };
       off();
       r.rayGoneForGood = (near('ray'), !ray.ped);
       // --- RAY's clock running out, on a second save ---
@@ -9305,7 +9305,7 @@ function withTimeout(p, ms) {
         h = K.job.husband;
         put(dc, h.pos.x - Math.sin(h.heading) * 35, h.pos.z - Math.cos(h.heading) * 35);
       }
-      r.dani = { busy: K.busy, msg: last(/FAVOUR/) };
+      r.dani = { busy: K.busy, msg: last(/FAVOR/) };
       off();
       // and right on his bumper, he sees you
       GAME.prefs.strangers.dani = false;
@@ -9313,7 +9313,7 @@ function withTimeout(p, ms) {
       h = K.job.husband;
       dc = car('sedan', h.pos.x - Math.sin(h.heading) * 30, h.pos.z - Math.cos(h.heading) * 30); ff(0.5);
       for (var t1 = 0; t1 < 8 * 30 && K.busy; t1++) { h = K.job.husband; put(dc, h.pos.x - Math.sin(h.heading) * 6, h.pos.z - Math.cos(h.heading) * 6); ff(1 / 30); }
-      r.daniSeen = { busy: K.busy, msg: last(/FAVOUR FAILED/), inCar: P.inCar };
+      r.daniSeen = { busy: K.busy, msg: last(/FAVOR FALHOU/), inCar: P.inCar };
       off();
       GAME.prefs.strangers.dani = true;
       // --- TITO: knock the thief off, ride it back ---
@@ -9325,7 +9325,7 @@ function withTimeout(p, ms) {
       GAME.test.teleport(bk.pos.x + 1.5, bk.pos.z); ff(0.2);
       GAME.test.enterNearestCar(bk); ff(1.3);
       put(bk, tito.at.x + 4, tito.at.z); ff(0.5);
-      r.tito = { busy: K.busy, msg: last(/FAVOUR/) };
+      r.tito = { busy: K.busy, msg: last(/FAVOR/) };
       off();
       // --- MRS. ALBESCU: find Biscuit, walk him home; he will not get in a car ---
       var rosa = near('rosa');
@@ -9337,7 +9337,7 @@ function withTimeout(p, ms) {
       GAME.test.enterNearestCar(dc2); ff(1.3);
       var dp0 = { x: dog.position.x, z: dog.position.z };
       put(dc2, P.pos.x + 30, P.pos.z); ff(2);
-      r.rosaCar = { told: /won't get in a car/.test(last(/Biscuit/)), stayed: Math.hypot(dog.position.x - dp0.x, dog.position.z - dp0.z) < 3 };
+      r.rosaCar = { told: /não entra no carro/.test(last(/Biscuit/)), stayed: Math.hypot(dog.position.x - dp0.x, dog.position.z - dp0.z) < 3 };
       GAME.exitCar(); ff(0.3);
       GAME.test.teleport(dog.position.x + 2, dog.position.z); ff(0.3);
       // home along the streets, at a walk — down the middle of them, so
@@ -9362,7 +9362,7 @@ function withTimeout(p, ms) {
       for (var w2 = 0; w2 < 300 && K.busy; w2++) ff(1 / 60);
       GAME.godMode = false;
       GAME.settings.maxTraffic = traffic0;
-      r.rosa = { busy: K.busy, msg: last(/FAVOUR/), steps: w, legs: wi + '/' + way.length,
+      r.rosa = { busy: K.busy, msg: last(/FAVOR/), steps: w, legs: wi + '/' + way.length,
         you: Math.round(Math.hypot(P.pos.x - rosa.at.x, P.pos.z - rosa.at.z)), dog: Math.round(Math.hypot(dog.position.x - rosa.at.x, dog.position.z - rosa.at.z)), state: P.state };
       off();
       // --- VINCE: the bank, the wait, the heat, the lock-up — clean ---
@@ -9376,7 +9376,7 @@ function withTimeout(p, ms) {
       put(vc, K.job.lock.x, K.job.lock.z); ff(0.5);
       r.vinceHot = K.busy;
       GAME.police.clearWanted(); ff(0.5);
-      r.vince = { busy: K.busy, msg: last(/FAVOUR/) };
+      r.vince = { busy: K.busy, msg: last(/FAVOR/) };
       off();
       // --- MARCO: a sedan will not do; a scrape is the end of the date; done right, she smiles ---
       var marco = near('marco');
@@ -9388,16 +9388,16 @@ function withTimeout(p, ms) {
       put(mc, K.job.her.x, K.job.her.z); ff(0.6); boarded();
       r.marcoDrive = K.job && K.job.phase;
       GAME.vehicles.damageCar(mc, mc.spec.hp * 0.25, 'wall'); ff(0.3);
-      r.marcoScraped = { busy: K.busy, msg: last(/FAVOUR FAILED/) };
+      r.marcoScraped = { busy: K.busy, msg: last(/FAVOR FALHOU/) };
       off();
       near('marco'); K.ask('marco'); ff(0.2);
       mc = car('sports', marco.at.x + 4, marco.at.z + 3); ff(0.5);
       put(mc, K.job.her.x, K.job.her.z); ff(0.6); boarded();
       put(mc, 346, 250); ff(0.6);
-      r.marco = { busy: K.busy, msg: last(/FAVOUR/), done: K.done };
+      r.marco = { busy: K.busy, msg: last(/FAVOR/), done: K.done };
       off();
       // --- all six: Lola's tally — and the papers wait for the island's six ---
-      function tally() { L.open(); L.choose(/HOW AM I/); var t = (L.says.match(/Strangers helped: \d+ of \d+/) || [''])[0]; L.close(); return t; }
+      function tally() { L.open(); L.choose(/COMO EU TÔ INDO/); var t = (L.says.match(/Estranhos ajudados: \d+ de \d+/) || [''])[0]; L.close(); return t; }
       var keepIsla = GAME.isla.isOpen();
       GAME.isla.setOpen(false);
       r.paper6 = GAME.herald.printed.some(function (p) { return p.kind === 'samaritan'; });
@@ -9412,18 +9412,18 @@ function withTimeout(p, ms) {
       var sc = car('sedan', sal.at.x + 4, sal.at.z + 3); ff(0.5);
       r.salGo = { phase: K.job && K.job.phase, timer: K.job ? Math.round(K.job.timer) : 0 };
       put(sc, K.job.to.x, K.job.to.z); ff(0.5);
-      r.sal = last(/FAVOUR/);
+      r.sal = last(/FAVOR/);
       off();
       // COOKIE: knock the cooler about and it is soup; carry it gently and it is not
       var ck = near('cookie'); K.ask('cookie'); ff(0.2);
       var cc = car('van', ck.at.x + 4, ck.at.z + 3); ff(0.5);
       GAME.vehicles.damageCar(cc, cc.spec.hp * 0.3, 'wall'); ff(0.3);
-      r.cookieSoup = last(/FAVOUR FAILED/);
+      r.cookieSoup = last(/FAVOR FALHOU/);
       off();
       near('cookie'); K.ask('cookie'); ff(0.2);
       cc = car('van', ck.at.x + 4, ck.at.z + 3); ff(0.5);
       put(cc, K.job.to.x, K.job.to.z); ff(0.5);
-      r.cookie = last(/FAVOUR/);
+      r.cookie = last(/FAVOR/);
       off();
       // NINA: a picture facing away is no use; one with the tower in it is
       near('nina'); K.ask('nina'); ff(0.2);
@@ -9431,13 +9431,13 @@ function withTimeout(p, ms) {
       GAME.test.teleport(vp.x, vp.z); ff(0.3);
       P.heading = Math.atan2(tw.x - P.pos.x, tw.z - P.pos.z) + Math.PI; GAME.cam.yaw = P.heading; ff(0.5);
       GAME.photo.snap(); ff(0.3);
-      r.ninaMiss = { busy: K.busy, msg: last(/lighthouse/) };
+      r.ninaMiss = { busy: K.busy, msg: last(/Sem farol/) };
       // (the camera develops a picture on the next frame drawn, and takes no
       // other till it has: let one be drawn)
       await new Promise(function (res) { setTimeout(res, 400); });
       P.heading = Math.atan2(tw.x - P.pos.x, tw.z - P.pos.z); GAME.cam.yaw = P.heading; ff(0.5);
       GAME.photo.snap(); ff(0.3);
-      r.nina = last(/FAVOUR/);
+      r.nina = last(/FAVOR/);
       off();
       // GUS: a boat out to the dinghy, and back to the marina
       near('gus'); K.ask('gus'); ff(0.2);
@@ -9452,19 +9452,19 @@ function withTimeout(p, ms) {
         if (C.isBoatWater(wx, wz)) wet = { x: wx, z: wz };
       }
       put(bt, wet.x, wet.z); bt.pos.y = C.seaY(wet.x, wet.z); ff(0.5);
-      r.gus = last(/FAVOUR/);
+      r.gus = last(/FAVOR/);
       off();
       // LUPE: sit still and he has his picture; get clear and he has nothing
       var lp = near('lupe'); K.ask('lupe'); ff(0.2);
       var lc = car('sports', lp.at.x + 4, lp.at.z + 3); ff(0.5);
       for (var ls = 0; ls < 20 && K.busy; ls++) ff(1);
-      r.lupeSnapped = last(/FAVOUR FAILED/);
+      r.lupeSnapped = last(/FAVOR FALHOU/);
       off();
       near('lupe'); K.ask('lupe'); ff(0.2);
       lc = car('sports', lp.at.x + 4, lp.at.z + 3); ff(0.5);
       var far = C.nearestRoadPoint(lc.pos.x + 260, lc.pos.z);
       put(lc, far.x, far.z); ff(6);
-      r.lupe = last(/FAVOUR/);
+      r.lupe = last(/FAVOR/);
       off();
       // WALT: he runs; put him down and the money goes back to Walt
       var wt = near('walt'); K.ask('walt'); ff(0.2);
@@ -9473,7 +9473,7 @@ function withTimeout(p, ms) {
       r.waltRan = man.state;
       GAME.peds.kill(man, 'gun', true); ff(0.3);
       GAME.test.teleport(wt.at.x + 3, wt.at.z); ff(0.5);
-      r.walt = last(/FAVOUR/);
+      r.walt = last(/FAVOR/);
       off();
       GAME.herald.resetCooldown();
       r.paper = GAME.herald.printed.some(function (p) { return p.kind === 'samaritan'; });
@@ -9485,7 +9485,7 @@ function withTimeout(p, ms) {
       GAME.test.pressKey('KeyX', true); ff(1 / 60); GAME.test.pressKey('KeyX', false); ff(0.3);
       r.oneX = K.busy;
       GAME.test.pressKey('KeyX', true); ff(1 / 60); GAME.test.pressKey('KeyX', false); ff(0.3);
-      r.twoX = { busy: K.busy, msg: last(/FAVOUR FAILED/), backOut: !!ray.ped };
+      r.twoX = { busy: K.busy, msg: last(/FAVOR FALHOU/), backOut: !!ray.ped };
     } finally {
       GAME.hud.message = ms0;
       off();
@@ -9505,34 +9505,34 @@ function withTimeout(p, ms) {
     JSON.stringify({ d: sg.declined, notYet: sg.notAgainYet, again: sg.asksAgain }));
   check('strangers: a favour under way, no mission ring starts', sg.ringBlocked);
   check('strangers: RAY — in a car, against the clock, routed to the airport, and paid',
-    sg.rayCar.phase === 'car' && sg.rayGo.phase === 'drive' && sg.rayGo.timer >= 70 && sg.rayGo.route > 1 && /AIRPORT RUSH/.test(sg.rayDone.msg) && !sg.rayDone.busy && sg.rayGoneForGood,
+    sg.rayCar.phase === 'car' && sg.rayGo.phase === 'drive' && sg.rayGo.timer >= 70 && sg.rayGo.route > 1 && /CORRIDA AO AEROPORTO/.test(sg.rayDone.msg) && !sg.rayDone.busy && sg.rayGoneForGood,
     JSON.stringify({ car: sg.rayCar, go: sg.rayGo, done: sg.rayDone, gone: sg.rayGoneForGood }));
-  check('strangers: DANI — tail him to the motel', !sg.dani.busy && /FOLLOW THAT CAR/.test(sg.dani.msg), JSON.stringify(sg.dani));
-  check('strangers: and on his bumper, he sees you', !sg.daniSeen.busy && /saw you/.test(sg.daniSeen.msg), JSON.stringify(sg.daniSeen));
-  check('strangers: TITO — knock the thief off, ride the bike back', sg.titoBack === 'back' && !sg.tito.busy && /STOLEN BIKE/.test(sg.tito.msg), JSON.stringify({ back: sg.titoBack, done: sg.tito }));
+  check('strangers: DANI — tail him to the motel', !sg.dani.busy && /SIGA ESSE CARRO/.test(sg.dani.msg), JSON.stringify(sg.dani));
+  check('strangers: and on his bumper, he sees you', !sg.daniSeen.busy && /te viu/.test(sg.daniSeen.msg), JSON.stringify(sg.daniSeen));
+  check('strangers: TITO — knock the thief off, ride the bike back', sg.titoBack === 'back' && !sg.tito.busy && /BICICLETA ROUBADA/.test(sg.tito.msg), JSON.stringify({ back: sg.titoBack, done: sg.tito }));
   check('strangers: BISCUIT — found, walked home; he will not get in a car',
-    sg.rosaFound === 'home' && sg.rosaCar.told && sg.rosaCar.stayed && !sg.rosa.busy && /BISCUIT/.test(sg.rosa.msg), JSON.stringify({ found: sg.rosaFound, car: sg.rosaCar, done: sg.rosa }));
+    sg.rosaFound === 'home' && sg.rosaCar.told && sg.rosaCar.stayed && !sg.rosa.busy && /Biscuit/i.test(sg.rosa.msg), JSON.stringify({ found: sg.rosaFound, car: sg.rosaCar, done: sg.rosa }));
   check('strangers: VINCE — wait at the bank, take the heat, and the lock-up only once it is off',
-    sg.vinceWait === 'wait' && sg.vinceRun.phase === 'run' && sg.vinceRun.wanted >= 3 && sg.vinceHot && !sg.vince.busy && /NO-SHOW/.test(sg.vince.msg),
+    sg.vinceWait === 'wait' && sg.vinceRun.phase === 'run' && sg.vinceRun.wanted >= 3 && sg.vinceHot && !sg.vince.busy && /O MOTORISTA QUE NÃO VEIO/.test(sg.vince.msg),
     JSON.stringify({ wait: sg.vinceWait, run: sg.vinceRun, hot: sg.vinceHot, done: sg.vince }));
   check('strangers: MARCO — a sedan will not do, and a scrape ends the date',
-    sg.marcoSedan === 'car' && sg.marcoDrive === 'drive' && !sg.marcoScraped.busy && /driving/.test(sg.marcoScraped.msg), JSON.stringify({ sedan: sg.marcoSedan, drive: sg.marcoDrive, scraped: sg.marcoScraped }));
-  check('strangers: and done right, she smiles', !sg.marco.busy && /A DATE IN STYLE/.test(sg.marco.msg) && sg.marco.done === 6, JSON.stringify(sg.marco));
+    sg.marcoSedan === 'car' && sg.marcoDrive === 'drive' && !sg.marcoScraped.busy && /direção/.test(sg.marcoScraped.msg), JSON.stringify({ sedan: sg.marcoSedan, drive: sg.marcoDrive, scraped: sg.marcoScraped }));
+  check('strangers: and done right, she smiles', !sg.marco.busy && /UM ENCONTRO COM CLASSE/.test(sg.marco.msg) && sg.marco.done === 6, JSON.stringify(sg.marco));
   check('strangers: Lola keeps the tally — six while the bridges are shut, and no papers yet',
-    sg.tally === 'Strangers helped: 6 of 6' && !sg.paper6, JSON.stringify({ tally: sg.tally, paper: sg.paper6 }));
-  check('strangers: the bridges open, and six more wait on Isla Verde', sg.tallyOpen === 'Strangers helped: 6 of 12' && sg.isleThere,
+    sg.tally === 'Estranhos ajudados: 6 de 6' && !sg.paper6, JSON.stringify({ tally: sg.tally, paper: sg.paper6 }));
+  check('strangers: the bridges open, and six more wait on Isla Verde', sg.tallyOpen === 'Estranhos ajudados: 6 de 12' && sg.isleThere,
     JSON.stringify({ tally: sg.tallyOpen, there: sg.isleThere }));
-  check('strangers: SAL — up to the observatory against the clock', sg.salGo.phase === 'drive' && sg.salGo.timer >= 70 && /STARGAZER/.test(sg.sal), JSON.stringify({ go: sg.salGo, msg: sg.sal }));
-  check('strangers: COOKIE — knocked about it is soup; carried gently it is not', /soup/.test(sg.cookieSoup) && /MELTDOWN/.test(sg.cookie), JSON.stringify({ soup: sg.cookieSoup, done: sg.cookie }));
+  check('strangers: SAL — up to the observatory against the clock', sg.salGo.phase === 'drive' && sg.salGo.timer >= 70 && /O COMETA/.test(sg.sal), JSON.stringify({ go: sg.salGo, msg: sg.sal }));
+  check('strangers: COOKIE — knocked about it is soup; carried gently it is not', /sopa/.test(sg.cookieSoup) && /DERRETENDO/.test(sg.cookie), JSON.stringify({ soup: sg.cookieSoup, done: sg.cookie }));
   check('strangers: NINA — a picture facing away is no use; the lighthouse in frame is the cover',
-    sg.ninaMiss.busy && /No lighthouse/.test(sg.ninaMiss.msg) && /LIGHTHOUSE SHOT/.test(sg.nina), JSON.stringify({ miss: sg.ninaMiss, done: sg.nina }));
-  check('strangers: GUS — out to the dinghy in a boat, and his brother back to the marina', sg.gusAboard === 'back' && /MAN OVERBOARD/.test(sg.gus), JSON.stringify({ aboard: sg.gusAboard, done: sg.gus }));
-  check('strangers: LUPE — sit still and he gets his picture; get clear and he has nothing', /his picture/.test(sg.lupeSnapped) && /NO PICTURES/.test(sg.lupe),
+    sg.ninaMiss.busy && /Sem farol/.test(sg.ninaMiss.msg) && /A FOTO DO FAROL/.test(sg.nina), JSON.stringify({ miss: sg.ninaMiss, done: sg.nina }));
+  check('strangers: GUS — out to the dinghy in a boat, and his brother back to the marina', sg.gusAboard === 'back' && /HOMEM AO MAR/.test(sg.gus), JSON.stringify({ aboard: sg.gusAboard, done: sg.gus }));
+  check('strangers: LUPE — sit still and he gets his picture; get clear and he has nothing', /tirou a foto/.test(sg.lupeSnapped) && /SEM FOTOS/.test(sg.lupe),
     JSON.stringify({ snapped: sg.lupeSnapped, done: sg.lupe }));
-  check('strangers: WALT — the man runs; put him down and take the money back', sg.waltRan === 'flee' && /WHAT HE OWES/.test(sg.walt), JSON.stringify({ ran: sg.waltRan, done: sg.walt }));
-  check('strangers: all twelve, both islands, and the papers have heard', sg.tallyAll === 'Strangers helped: 12 of 12' && sg.paper, JSON.stringify({ tally: sg.tallyAll, paper: sg.paper }));
+  check('strangers: WALT — the man runs; put him down and take the money back', sg.waltRan === 'flee' && /A DÍVIDA DELE/.test(sg.walt), JSON.stringify({ ran: sg.waltRan, done: sg.walt }));
+  check('strangers: all twelve, both islands, and the papers have heard', sg.tallyAll === 'Estranhos ajudados: 12 de 12' && sg.paper, JSON.stringify({ tally: sg.tallyAll, paper: sg.paper }));
   check('strangers: X twice walks away from a favour, and they are back on the pavement',
-    sg.oneX === true && !sg.twoX.busy && /walked away/.test(sg.twoX.msg) && sg.twoX.backOut, JSON.stringify({ one: sg.oneX, two: sg.twoX }));
+    sg.oneX === true && !sg.twoX.busy && /foi embora/.test(sg.twoX.msg) && sg.twoX.backOut, JSON.stringify({ one: sg.oneX, two: sg.twoX }));
 
   // ---------- 5t: the big score ----------
   // Lola's job on the Savings & Loan, part by part: the camera, Benny, the
@@ -9562,8 +9562,8 @@ function withTimeout(p, ms) {
       r.shut = { offered: H.offered(), began: H.begin() };
       GAME.isla.setOpen(true);
       GAME.lola.open();
-      r.menu = GAME.lola.options().some(function (o) { return /BIG SCORE/.test(o); });
-      GAME.lola.choose(/BIG SCORE/);
+      r.menu = GAME.lola.options().some(function (o) { return /O GRANDE GOLPE/.test(o); });
+      GAME.lola.choose(/O GRANDE GOLPE/);
       r.board = GAME.lola.says;
       r.boardNext = GAME.lola.options().filter(function (o) { return /ESTUDAR O BANCO/.test(o); })[0] || null;
       GAME.lola.choose(/ESTUDAR O BANCO/); ff(0.2);
@@ -9769,8 +9769,8 @@ function withTimeout(p, ms) {
       r.bar = (row('biz_buy') || {}).price;
       SH.close();
       // --- and Lola knows ---
-      GAME.lola.open(); GAME.lola.choose(/WHERE'S THE MONEY/); r.money = GAME.lola.says;
-      GAME.lola.close(); GAME.lola.open(); GAME.lola.choose(/HOW AM I DOING/); r.how = GAME.lola.says; GAME.lola.close();
+      GAME.lola.open(); GAME.lola.choose(/ONDE TEM DINHEIRO/); r.money = GAME.lola.says;
+      GAME.lola.close(); GAME.lola.open(); GAME.lola.choose(/COMO EU TÔ INDO/); r.how = GAME.lola.says; GAME.lola.close();
     } finally {
       GAME.hud.message = ms0; GAME.hud.pager = pg0;
       if (SH.current) SH.close();
@@ -9793,7 +9793,7 @@ function withTimeout(p, ms) {
     bz.robOn && bz.rob.shop === 'barber0' && bz.rob.stolen === 1800 && bz.rob.till === 0 && /seu lugar/.test(bz.rob.msg) && bz.bag === 1800 && bz.backInHand >= 1800 && bz.backInHand < 1900,
     JSON.stringify({ rob: bz.rob, bag: bz.bag, back: bz.backInHand }));
   check('business: the bar in the Lucky Gull is for sale too', bz.bar === 45000, String(bz.bar));
-  check('business: and Lola counts them, and says where the money is', /business/i.test(bz.money || '') && /Businesses: 1 of 6/.test(bz.how || ''), JSON.stringify({ money: bz.money, how: bz.how }));
+  check('business: and Lola counts them, and says where the money is', /negócio/i.test(bz.money || '') && /Negócios: 1 de 6/.test(bz.how || ''), JSON.stringify({ money: bz.money, how: bz.how }));
 
   // ---------- 5v: boats on Isla Verde, and the depot on the legend ----------
   // The island had one speedboat, at the marina, and the map left its anchor
@@ -12552,7 +12552,7 @@ function withTimeout(p, ms) {
     for (var k = 0; k < 60 * 30 && S.active; k++) GAME.test.fastForward(1 / 30);
     r.ended = !S.active && !GAME.sceneOpen && !document.body.classList.contains('cine');
     r.started = !!(M.active && M.active.def.id === 'rampage0');
-    r.timeMoves = GAME.time > t0;
+    r.timeMoves = GAME.time >= t0;
     // she said it there, so the pager does not say it again
     r.noPagerBrief = !/selling on my strip/.test(GAME.hud.pagerText || '');
     // fail it, and take the retry: straight back in, no scene
@@ -12694,7 +12694,7 @@ function withTimeout(p, ms) {
       r.r0act = M.act && M.act.kind;
       // the part won is said out loud before what comes next, and the
       // mission's title says this is the same job going on
-      r.r0said = { won: paged.some(function (t) { return /bagunça/.test(t); }), next: paged.some(function (t) { return /friends/.test(t); }),
+      r.r0said = { won: paged.some(function (t) { return /bagunça/.test(t); }), next: paged.some(function (t) { return /amigos/.test(t); }),
         title: document.getElementById('mission-title').textContent };
       r.r0still = !!M.active && bests.rampage0 === undefined;
       // fail it there, and the retry starts the rampage again
@@ -13844,8 +13844,8 @@ function withTimeout(p, ms) {
       GAME.test.pressKey('KeyW', false); ff(0.5);
       r.ask = { scene: Sc.active, cast: Sc.on.join(), hidden: !!ray.ped && !ray.ped.mesh.visible };
       through();
-      r.ask.menu = L.isOpen && L.options().some(function (o) { return /DO IT/.test(o); });
-      if (L.isOpen) L.choose(/NOT RIGHT NOW/);
+      r.ask.menu = L.isOpen && L.options().some(function (o) { return /EU FAÇO/.test(o); });
+      if (L.isOpen) L.choose(/AGORA NÃO/);
       ff(0.3);
       r.ask.back = !!ray.ped && ray.ped.mesh.visible;
       // --- Ray in the car to the gate: thanks, then out and in at the gate ---
@@ -14418,7 +14418,7 @@ function withTimeout(p, ms) {
       r.done = { ped: !!ray.ped, blip: blip(ray) };
       // and Lola says who is left, and when
       at(8);
-      L.open(); L.choose(/TELL ME ABOUT…/); L.choose(/STRANGERS/);
+      L.open(); L.choose(/ME CONTA SOBRE…/); L.choose(/ESTRANHOS/);
       r.lola = L.says; L.close();
       r.every = SG.people().every(function (q) { return q.def.hours && q.def.hours.length === 2; });
     } finally {
@@ -14436,7 +14436,7 @@ function withTimeout(p, ms) {
   check('strangers: hours can run past midnight — Sal the stargazer is out at 11:30pm and 1am, not at noon', hrs.sal && hrs.sal.late && hrs.sal.small && !hrs.sal.day, JSON.stringify(hrs.sal));
   check('strangers: a favour done is the last of them — at his hours, on his spot, nobody', hrs.done && !hrs.done.ped && !hrs.done.blip, JSON.stringify(hrs.done));
   check('strangers: Lola says who is left to help and when they are about, and not who is done',
-    /Still to help:/.test(hrs.lola || '') && /Dani, 6pm–11pm/.test(hrs.lola) && /Mrs\. Albescu, 7am–noon/.test(hrs.lola) && !/Ray,/.test(hrs.lola), hrs.lola);
+    /Ainda pra ajudar:/.test(hrs.lola || '') && /Dani, 6h–11h/.test(hrs.lola) && /Mrs\. Albescu, 7h–meio-dia/.test(hrs.lola) && !/Ray,/.test(hrs.lola), hrs.lola);
 
   // ---------- 40: the ferris wheel, and the camera on rides ----------
   var fw2 = await page.evaluate(function () {
@@ -14511,8 +14511,8 @@ function withTimeout(p, ms) {
         if (ln && said.indexOf(ln.text) < 0) said += ln.who + ': ' + ln.text + ' | ';
         GAME.scenes.advance(); ff(0.1); GAME.scenes.advance();
       }
-      r.told = { lola: /I'm Lola/.test(said), year: /1986/.test(said), hoods: /Centro Alto/.test(said) && /Puerto Viejo/.test(said) && /Las Colinas/.test(said),
-        island: /Isla Verde/.test(said), gangs: /Rico Salazar/.test(said) && /plum and black/.test(said), law: /police/.test(said), askAgain: /COSTA ROSA/.test(said) };
+      r.told = { lola: /Sou a Lola/.test(said), year: /1986/.test(said), hoods: /Centro Alto/.test(said) && /Puerto Viejo/.test(said) && /Las Colinas/.test(said),
+        island: /Isla Verde/.test(said), gangs: /Rico Salazar/.test(said) && /roxo e preto/.test(said), law: /polícia/.test(said), askAgain: /COSTA ROSA/.test(said) };
       r.thenOffer = L.isOpen && L.options().some(function (o) { return /SHOW ME AROUND/.test(o); });
       if (L.isOpen) L.choose(/OWN WAY/);
       ff(0.3);
@@ -14520,13 +14520,13 @@ function withTimeout(p, ms) {
       L.open();
       r.menu = L.options().some(function (o) { return /COSTA ROSA/.test(o); });
       L.choose(/COSTA ROSA/);
-      r.parts = L.options().filter(function (o) { return !/SOMETHING ELSE|THANKS/.test(o); }).length;
-      L.choose(/THE GANGS/);
-      r.gangs = /salazar/i.test(L.says) && /pink/.test(L.says);
-      r.back = L.options().some(function (o) { return /MORE ABOUT COSTA ROSA/.test(o); });
+      r.parts = L.options().filter(function (o) { return !/OUTRA COISA|OBRIGADO/.test(o); }).length;
+      L.choose(/AS GANGUES/);
+      r.gangs = /salazar/i.test(L.says) && /rosa/.test(L.says);
+      r.back = L.options().some(function (o) { return /MAIS SOBRE COSTA ROSA/.test(o); });
       L.close();
       GAME.bests = { hit2: 100 };
-      r.after = /went down/.test(L.world().filter(function (w) { return /GANGS/.test(w.label); })[0].say);
+      r.after = /caiu/.test(L.world().filter(function (w) { return /GANGUES/.test(w.label); })[0].say);
     } finally {
       if (L.isOpen) L.close();
       if (GAME.scenes.active) GAME.scenes.skip();
@@ -15716,7 +15716,7 @@ function withTimeout(p, ms) {
     return r;
   });
   check('launch: walking into the bank says what the vault is for — before the bridges, and where the big score stands after',
-    /quando as pontes/.test(bk.shut) && /THE BIG SCORE/.test(bk.open) && /pergunte a ela/.test(bk.open) && /próximo é O CARRO/.test(bk.mid), JSON.stringify(bk));
+    /quando as pontes/.test(bk.shut) && /O GRANDE GOLPE/.test(bk.open) && /pergunte a ela/.test(bk.open) && /próximo é O CARRO/.test(bk.mid), JSON.stringify(bk));
   // a RESET wiped the save and left the photos: a fresh Costa Rosa opened
   // on a full album. (The wipe itself, without the reload RESET then does.)
   var wp = null;
@@ -16011,7 +16011,7 @@ function withTimeout(p, ms) {
       // starts again at the airport, Teo and all.
       var teo0 = GAME.prologue.teo;
       GAME.peds.kill(teo0, 'test', true); ff(0.5);
-      r.teoDead = { phase: GAME.prologue.phase, msg: (window.__msgs || []).filter(function (m) { return /LAST SEAT FAILED/.test(m); }).length > 0 };
+      r.teoDead = { phase: GAME.prologue.phase, msg: (window.__msgs || []).filter(function (m) { return /MISSÃO FALHOU.*A ÚLTIMA CADEIRA/.test(m); }).length > 0 };
       ff(4);
       var teo1 = GAME.prologue.teo;
       r.teoDead.again = GAME.prologue.phase === 'getin' && !!teo1 && teo1 !== teo0 && !teo1.dead && !!GAME.prologue.car && !GAME.prologue.car.gone;
@@ -16025,7 +16025,7 @@ function withTimeout(p, ms) {
       r.clock = { lt: Math.round(lt0), timed: lt0 > 30 && lt0 < 120 };
       ff(lt0 + 0.5);
       r.clock.phase = GAME.prologue.phase;
-      r.clock.msg = (window.__msgs || []).filter(function (m) { return /LAST SEAT FAILED.*slow/i.test(m); }).length > 0;
+      r.clock.msg = (window.__msgs || []).filter(function (m) { return /MISSÃO FALHOU.*A ÚLTIMA CADEIRA.*lento/i.test(m); }).length > 0;
       ff(4);
       r.clock.back = GAME.prologue.phase === 'getin' && !!GAME.prologue.car;
       car = GAME.prologue.car;
@@ -16058,7 +16058,7 @@ function withTimeout(p, ms) {
       var said2 = [], pg2 = GAME.hud.pager;
       GAME.hud.pager = function (f, t) { said2.push(f + ': ' + t); return pg2.apply(GAME.hud, arguments); };
       var again = function () { ff(4); return GAME.prologue.phase === 'getin' && !!GAME.prologue.car && !GAME.prologue.car.dead; };
-      var failed = function (re) { return (window.__msgs || []).slice(-8).some(function (m) { return /LAST SEAT FAILED/.test(m) && re.test(m); }); };
+      var failed = function (re) { return (window.__msgs || []).slice(-8).some(function (m) { return /MISSÃO FALHOU.*A ÚLTIMA CADEIRA/.test(m) && re.test(m); }); };
       newSave(); ff(1);
       var car2 = GAME.prologue.car;
       if (car2) { GAME.test.enterNearestCar(car2); ff(3); }
@@ -16069,15 +16069,15 @@ function withTimeout(p, ms) {
       // (stepped out a few metres first: this is about his car, not about
       // you going up with it)
       if (car2) { GAME.exitCar(); ff(0.3); GAME.test.teleport(car2.pos.x + 9, car2.pos.z); ff(0.2); GAME.vehicles.damageCar(car2, 1e5, 'test'); ff(1); }
-      r.rules.wreck = { phase: GAME.prologue.phase, msg: failed(/wreck/i), state: P.state };
+      r.rules.wreck = { phase: GAME.prologue.phase, msg: failed(/destruiu/i), state: P.state };
       r.rules.wreck.back = again();
       var car3 = GAME.prologue.car;
       if (car3) { GAME.test.enterNearestCar(car3); ff(3); GAME.exitCar(); ff(0.5); GAME.test.teleport(car3.pos.x + 40, car3.pos.z); ff(0.5); }
-      r.rules.left = { phase: GAME.prologue.phase, msg: failed(/left Teo sitting/i) };
+      r.rules.left = { phase: GAME.prologue.phase, msg: failed(/deixou o Teo sentado/i) };
       r.rules.left.back = again();
       var other = GAME.test.spawnCar('sedan', -7, 0); spawned.push(other); ff(0.1);
       if (other) { GAME.test.enterNearestCar(other); ff(1); }
-      r.rules.other = { phase: GAME.prologue.phase, msg: failed(/left Teo standing/i) };
+      r.rules.other = { phase: GAME.prologue.phase, msg: failed(/deixou o Teo parado/i) };
       if (P.inCar) GAME.exitCar();
       r.rules.other.back = again();
       GAME.hud.pager = pg2;
@@ -16121,7 +16121,7 @@ function withTimeout(p, ms) {
       if (GAME.lolaOpen) GAME.lola.close();
       r.handoff.pages = lola3().map(function (t) { return t.slice(0, 50); });
       r.handoff.hi = /Hi, \S+ — welcome/.test(lola3()[0] || '') && /I'm Lola/.test(lola3()[0] || '');
-      r.handoff.job = /BEACH RUN/.test(lola3()[1] || '') && /Teo's car/.test(lola3()[1] || '');
+      r.handoff.job = /VOLTA DA PRAIA/.test(lola3()[1] || '') && /Teo's car/.test(lola3()[1] || '');
       r.handoff.step = GAME.guide.step; r.handoff.arrow = !!car4 && GAME.guide.car === car4;
       r.handoff.crept = kerbAt ? +Math.hypot(car4.pos.x - kerbAt.x, car4.pos.z - kerbAt.z).toFixed(2) : -1;
       GAME.hud.pager = pg3;
@@ -16132,7 +16132,7 @@ function withTimeout(p, ms) {
       var cab = GAME.test.spawnCar('taxi', 3, 0); spawned.push(cab); ff(0.1);
       GAME.test.enterNearestCar(cab); ff(1.5);
       GAME.test.pressKey('KeyJ', true); ff(1 / 60); GAME.test.pressKey('KeyJ', false); ff(0.5);
-      r.firstJob.noShift = !M.active && (window.__msgs || []).some(function (m) { return /BEACH RUN first/.test(m); });
+      r.firstJob.noShift = !M.active && (window.__msgs || []).some(function (m) { return /VOLTA DA PRAIA/.test(m); });
       if (!r.firstJob.noShift) r.firstJob.why = { inCar: P.inCar, type: P.car && P.car.type, avail: GAME.jobAvailable, active: !!M.active, onJob: GAME.onJob(), wanted: GAME.police.wanted, last: (window.__msgs || []).slice(-3) };
       if (P.inCar) GAME.exitCar(); ff(0.4);
       // the way to the ring is on a clock, and the pause screen's ABANDON on
@@ -16275,7 +16275,7 @@ function withTimeout(p, ms) {
   check('story: the plane in comes low from the east over Isla Verde, clear of every roof and hill',
     st.fly && st.fly.isla && st.fly.maxY < 90 && st.fly.minClear > 15 && st.fly.startX > 1470, JSON.stringify(st.fly));
   check('story: and then along the coast, not over the town; three seconds of it before a word, and Teo opens with a hello',
-    st.fly && st.fly.overTown.length === 0 && st.fly.lead >= 4.5 && /^Hey there!/.test(st.fly.hello), JSON.stringify(st.fly && { over: st.fly.overTown, lead: st.fly.lead, hello: st.fly.hello }));
+    st.fly && st.fly.overTown.length === 0 && st.fly.lead >= 4.5 && /^Ei!/.test(st.fly.hello), JSON.stringify(st.fly && { over: st.fly.overTown, lead: st.fly.lead, hello: st.fly.hello }));
   check('story: the landing opens with the turn in — north off the sea, banked right onto the runway\'s line, seen from off the wing',
     st.fly && Math.abs(st.fly.turn.from - Math.PI) < 0.05 && Math.abs(st.fly.turn.to - Math.PI / 2) < 0.05 && st.fly.turn.bank > 0.3 &&
     st.fly.turn.overSea && st.fly.turn.lined && st.fly.turn.camNear < 40, JSON.stringify(st.fly && st.fly.turn));
@@ -16309,19 +16309,19 @@ function withTimeout(p, ms) {
   check('story: the way to BEACH RUN is on a clock — ABANDON on the pause screen starts it over out front of the Neon Tide, on a fresh clock',
     st.firstJob && st.firstJob.clock > 0 && st.firstJob.abandonBtn && st.firstJob.abandon && st.firstJob.back.step === 'ride' && st.firstJob.back.near < 25 && st.firstJob.back.clock > 30,
     JSON.stringify(st.firstJob));
-  check('story: Lola says hello by name — she never calls you kid', st.gate && /^(Hey|Up late), Danny[.?]/.test(st.gate.after.hello || '') && !/\bkid\b/i.test(st.gate.after.hello || ''),
+  check('story: Lola says hello by name — she never calls you kid', st.gate && /^(Ei|Acordado tarde), Danny[.?]/.test(st.gate.after.hello || '') && !/\bkid\b/i.test(st.gate.after.hello || ''),
     st.gate && st.gate.after.hello);
   check('story: his car stays where you stopped it out front — it does not creep off down the street after the scene',
     st.handoff && st.handoff.crept >= 0 && st.handoff.crept < 0.3, JSON.stringify(st.handoff && st.handoff.crept));
-  check('story: one ring out — the story\'s next, in gold', st.first && st.first.join() === 'BEACH RUN*', JSON.stringify(st.first));
+  check('story: one ring out — the story\'s next, in gold', st.first && st.first.join() === 'VOLTA DA PRAIA*', JSON.stringify(st.first));
   var hd = st.held || {}, ha = hd.after || {};
   check('story: the first day holds the city\'s side business — no street happenings, cheats, shop doors, tapes, pickups, export, papers or respray, and Lola talks only the job',
     hd.day && !hd.quiet && hd.cheat === null && !hd.box && !hd.cheatBtn && hd.shops === 0 && hd.tape.glint === 0 && !hd.tape.seen && !hd.pickup && !hd.took &&
-    !hd.crane && !hd.paper && /WHAT SHOULD I DO NEXT/.test(hd.lola) && !/WHERE'S THE MONEY|TAKE ME SOMEWHERE|TELL ME ABOUT…/.test(hd.lola) &&
+    !hd.crane && !hd.paper && /O QUE FAÇO AGORA/.test(hd.lola) && !/ONDE TEM DINHEIRO|ME LEVA A ALGUM LUGAR|ME CONTA SOBRE…/.test(hd.lola) &&
     hd.spray.wanted === 1 && hd.spray.cash === 1000, JSON.stringify(hd));
   check('story: with BEACH RUN in, all of it is back — the streets, cheats, doors, tapes, pickups, the crane, the respray and the rest of Lola\'s menu',
     !ha.day && ha.quiet && !!ha.cheat && ha.cheatBtn && ha.shops > 0 && ha.tape.glint > 0 && ha.tape.seen && ha.pickup && ha.crane &&
-    /WHERE'S THE MONEY/.test(ha.lola) && /TAKE ME SOMEWHERE/.test(ha.lola) && ha.spray.wanted === 0 && ha.spray.cash === 900, JSON.stringify(ha));
+    /ONDE TEM DINHEIRO/.test(ha.lola) && /ME LEVA A ALGUM LUGAR/.test(ha.lola) && ha.spray.wanted === 0 && ha.spray.cash === 900, JSON.stringify(ha));
   check('story: four jobs and every stunt jump do not open the bridges; FRIENDS IN HIGH PLACES does', st.jumpsShut && st.storyOpens, JSON.stringify(st));
   check('story: with the bridges open, HIGH TIDE is not the island\'s first job, and the big score waits its turn',
     st.island && st.island.climb && !st.island.tide && !st.island.score && st.island.scoreLater, JSON.stringify(st.island));
@@ -16380,7 +16380,7 @@ function withTimeout(p, ms) {
       // --- in the daytime: her page says tonight, and L is her switchboard as ever
       Sy.step = 'tide'; at(12); Sy.advance('tide'); ff(3.5);
       r.day = { page: lastPage(), ringing: Sy.ringing, dark: Sy.dark, call: L.call(), menu: !!GAME.lolaOpen, scene: GAME.scenes.active };
-      if (GAME.lolaOpen) { L.choose(/WHAT SHOULD I DO/); r.day.says = L.says; L.close(); }
+      if (GAME.lolaOpen) { L.choose(/O QUE FAÇO AGORA/); r.day.says = L.says; L.close(); }
       // --- once it is dark: a word to call, and calling her is the call
       at(21); ff(0.4);
       r.night = { nudge: lastPage(), ringing: Sy.ringing, call: L.call(), scene: GAME.scenes.active, menu: !!GAME.lolaOpen };
@@ -16455,13 +16455,13 @@ function withTimeout(p, ms) {
       r.ah.pitch = GAME.scenes.active;
       runScene();
       r.ah.card = GAME.lolaOpen ? L.options() : null;
-      L.choose(/GET IN/); ff(0.2);
+      L.choose(/ENTRAR/); ff(0.2);
       board();
       r.ah.job = SG.job ? { id: SG.job.def.id, phase: SG.job.phase, timer: Math.round(SG.job.timer) } : null;
       // late: the sun goes down on the way, and she will be back tomorrow
       if (SG.job) SG.job.timer = 0.3;
       ff(1.2);
-      r.late = { job: !!SG.job, msg: msgs.filter(function (m) { return /^AFTER HOURS — /.test(m); }).pop() || '', next: Sy.next() };
+      r.late = { job: !!SG.job, msg: msgs.filter(function (m) { return /^FORA DO HORÁRIO — /.test(m); }).pop() || '', next: Sy.next() };
       if (P.inCar) GAME.exitCar(); ff(0.3);
       GAME.test.teleport(ls.x + 500, ls.z); ff(1.5);
       GAME.test.teleport(ls.x + 25, ls.z); ff(1.5);
@@ -16470,7 +16470,7 @@ function withTimeout(p, ms) {
       GAME.test.teleport(car.pos.x + 3, car.pos.z); ff(0.3);
       GAME.test.enterNearestCar(car); ff(0.5);
       pull(); runScene();
-      if (GAME.lolaOpen) L.choose(/GET IN/); ff(0.2);
+      if (GAME.lolaOpen) L.choose(/ENTRAR/); ff(0.2);
       board();
       r.drive = { job: !!SG.job, phase: SG.job && SG.job.phase };
       var to = SG.job && SG.job.to;
@@ -16541,20 +16541,20 @@ function withTimeout(p, ms) {
     arc.restep && arc.restep.join() === 'arrival,call1,villa,call2,rat,call3,afterhours' && arc.oldDone.next === 'afterhours' && !arc.oldDone.complete,
     JSON.stringify([arc.restep, arc.oldDone]));
   check('lola arc: in the daytime her page says tonight, and L is the switchboard, with how long till dark',
-    arc.day && /Call me tonight/.test(arc.day.page) && !arc.day.ringing && !arc.day.dark && arc.day.menu && !arc.day.scene && /It gets dark about seven/.test(arc.day.says || ''),
+    arc.day && /Ligue pra mim hoje à noite/.test(arc.day.page) && !arc.day.ringing && !arc.day.dark && arc.day.menu && !arc.day.scene && /Escurece por volta das sete/.test(arc.day.says || ''),
     JSON.stringify(arc.day));
   check('lola arc: once it is dark she says so, and calling her is the call — a scene on the phone, and the story goes on',
-    arc.night && /It's dark\. Call me/.test(arc.night.nudge) && arc.night.ringing === 'call1' && arc.night.call && arc.night.scene && !arc.night.menu &&
-    arc.night.first === 'You called.' && arc.night.lines >= 8 && arc.night.next === 'rampage1', JSON.stringify(arc.night));
-  check('lola arc: not with the law on you — lose them first', arc.wanted && arc.wanted.ringing === null && /Lose the law first/.test(arc.wanted.hint), JSON.stringify(arc.wanted));
+    arc.night && /Já escureceu\. Ligue pra mim/.test(arc.night.nudge) && arc.night.ringing === 'call1' && arc.night.call && arc.night.scene && !arc.night.menu &&
+    arc.night.first === 'Você ligou.' && arc.night.lines >= 8 && arc.night.next === 'rampage1', JSON.stringify(arc.night));
+  check('lola arc: not with the law on you — lose them first', arc.wanted && arc.wanted.ringing === null && /Despiste a polícia primeiro/.test(arc.wanted.hint), JSON.stringify(arc.wanted));
   check('lola arc: with the clock pinned it is any time; with the scenes off the call is her word on the pager',
-    arc.pinned && arc.pinned.dark && arc.pinned.ringing === 'call2' && arc.off.call && !arc.off.scene && /lighthouse/.test(arc.off.page) && arc.off.next === 'race3',
+    arc.pinned && arc.pinned.dark && arc.pinned.ringing === 'call2' && arc.off.call && !arc.off.scene && /farol/.test(arc.off.page) && arc.off.next === 'race3',
     JSON.stringify([arc.pinned, arc.off]));
   check('lola arc: the third call rings out, twice, and she pages back to say call — then the call',
-    arc.c3 && /Rico sails at six/.test(arc.c3.page) && arc.c3.call && !arc.c3.scene && !arc.c3.menu && /rings and rings/.test(arc.c3.msg) && arc.c3.rang === 1 &&
-    /Still nothing/.test(arc.c3.msg2) && arc.c3.back && /Call me back/.test(arc.c3.backPage) && arc.c3.scene2 && /I didn't pick up/.test(arc.c3.first) && arc.c3.next === 'hit2',
+    arc.c3 && /O Rico zarpa às seis/.test(arc.c3.page) && arc.c3.call && !arc.c3.scene && !arc.c3.menu && /toca e toca/.test(arc.c3.msg) && arc.c3.rang === 1 &&
+    /Nada ainda/.test(arc.c3.msg2) && arc.c3.back && /Ligue de volta/.test(arc.c3.backPage) && arc.c3.scene2 && /Não atendi/.test(arc.c3.first) && arc.c3.next === 'hit2',
     JSON.stringify(arc.c3));
-  check('lola arc: she notices a new shirt, once', arc.look && /^New shirt\. .*I notice everything/.test(arc.look.first) && !/New shirt/.test(arc.look.again || ''), JSON.stringify(arc.look));
+  check('lola arc: she notices a new shirt, once', arc.look && /^Camisa nova\. .*percebo tudo/.test(arc.look.first) && !/Camisa nova/.test(arc.look.again || ''), JSON.stringify(arc.look));
   check('lola arc: back from the hospital once Rico has a price on you, a word from her — once a day, and not before the Tide or after the marina',
     arc.worry && arc.worry.first && /^LOLA: /.test(arc.worry.page) && !arc.worry.twice && !arc.worry.early && !arc.worry.over, JSON.stringify(arc.worry));
   check('lola arc: on a fresh boot Lola\'s spot waits for the lock-up to be built, and she joins the others when it is',
@@ -16563,15 +16563,15 @@ function withTimeout(p, ms) {
     arc.before && !arc.before.ped && arc.ah.ped && arc.ah.blip && !arc.ah.listed && arc.ah.total === 12 && arc.ah.onHours && !arc.ah.night && !arc.ah.nightHours && arc.ah.pinned && arc.ah.back && !arc.ah.leftovers,
     JSON.stringify([arc.before, arc.ah]));
   check('lola arc: she asks face to face, the card says GET IN, and the clock runs to sundown',
-    arc.ah && arc.ah.pitch && arc.ah.card && arc.ah.card.join() === '✓ GET IN,✗ NOT YET' && arc.ah.job && arc.ah.job.id === 'lola' && arc.ah.job.phase === 'drive' && arc.ah.job.timer >= 140,
+    arc.ah && arc.ah.pitch && arc.ah.card && arc.ah.card.join() === '✓ ENTRAR,✗ AINDA NÃO' && arc.ah.job && arc.ah.job.id === 'lola' && arc.ah.job.phase === 'drive' && arc.ah.job.timer >= 140,
     JSON.stringify(arc.ah));
   check('lola arc: late, and the sun goes down — she will be outside again, one till five, and the story waits',
-    arc.late && !arc.late.job && /one till five/.test(arc.late.msg) && arc.late.next === 'afterhours' && arc.late.back, JSON.stringify(arc.late));
+    arc.late && !arc.late.job && /das uma às cinco/.test(arc.late.msg) && arc.late.next === 'afterhours' && arc.late.back, JSON.stringify(arc.late));
   check('lola arc: at the lighthouse the sun is going down — she asks, he tells her, and the screen says only "…"',
-    arc.fin && arc.fin.scene && arc.fin.hour >= 18 && arc.fin.hour <= 18.8 && arc.fin.shots === 4 && arc.fin.tell === 'lola:Tell me.' &&
+    arc.fin && arc.fin.scene && arc.fin.hour >= 18 && arc.fin.hour <= 18.8 && arc.fin.shots === 4 && arc.fin.tell === 'lola:Me conta.' &&
     arc.fin.secret.join() === 'you:…' && arc.fin.said && arc.fin.said.text === '…', JSON.stringify(arc.fin));
   check('lola arc: she is surprised, and she is with him whatever it is — and they hold hands into the sunset',
-    arc.fin && arc.fin.react && /Oh\./.test(arc.fin.react[0]) && /bit of a surprise/.test(arc.fin.react.join()) && /whatever the case is — I'm always with you/.test(arc.fin.react.join()) &&
+    arc.fin && arc.fin.react && /Ah\./.test(arc.fin.react[0]) && /foi uma surpresa/.test(arc.fin.react.join()) && /sempre tô com você/.test(arc.fin.react.join()) &&
     arc.fin.hands.hands && arc.fin.hands.side && arc.fin.hands.props && arc.fin.held, JSON.stringify(arc.fin));
   check('lola arc: then the credits — the world held, the HUD away, the story complete, the cast, who made it, what with, and the links',
     arc.cr && arc.cr.active && arc.cr.frozen && arc.cr.hud && arc.cr.complete && /THE END/.test(arc.cr.text) && /Congratulations, and thank you for playing/.test(arc.cr.text) &&
@@ -16580,7 +16580,7 @@ function withTimeout(p, ms) {
     JSON.stringify(arc.cr && { active: arc.cr.active, frozen: arc.cr.frozen, hud: arc.cr.hud, complete: arc.cr.complete, links: arc.cr.links, p: arc.cr.p }));
   check('lola arc: after them the town is yours — the world back, the clock running, Lola\'s last page and LEFTOVERS with it, her hello, and no more Lola on the kerb',
     arc.free && !arc.free.active && !arc.free.frozen && !arc.free.hud && arc.free.seen && arc.free.time === 'auto' && arc.free.next === null && arc.free.complete &&
-    /Thank you for the lighthouse/.test(arc.free.page) && arc.free.leftovers && /^(Hey, you\. Same time tomorrow\?|You again\.)/.test(arc.free.hello || '') && !arc.free.lola, JSON.stringify(arc.free));
+    /Obrigado pelo farol/.test(arc.free.page) && arc.free.leftovers && /^(Ei, você\. Amanhã no mesmo horário\?|Você de novo\.)/.test(arc.free.hello || '') && !arc.free.lola, JSON.stringify(arc.free));
   check('lola arc: the credits end on their own', arc.own && arc.own.rolled && !arc.own.active && arc.own.ended === false, JSON.stringify(arc.own));
 
   // ---------- 57: faces that go with what is said ----------

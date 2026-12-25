@@ -193,7 +193,7 @@ GAME.stunts = (function () {
 GAME.missions = (function () {
   var DEFS = [
     {
-      id: 'race0', type: 'race', name: 'STRIP SPRINT', reward: 500, start: { x: 350, z: -350 },
+      id: 'race0', type: 'race', name: 'ARRANCADA DA ORLA', reward: 500, start: { x: 350, z: -350 },
       cps: [[350, -150], [350, 50], [350, 250], [250, 350], [150, 250], [150, 50]]
     },
     {
@@ -211,14 +211,14 @@ GAME.missions = (function () {
     // a fifth for traffic and corners. A flat-out clean run beats them
     // narrowly; a stroll does not finish.
     { id: 'courier0', type: 'courier', name: 'PLACAS QUENTES', reward: 300, time: 130, start: { x: 158.4, z: 41.6 }, drops: 4, legMin: 330, legMax: 720 },
-    { id: 'courier1', type: 'courier', name: 'NIGHT MAIL', reward: 320, time: 130, start: { x: -241.6, z: -41.6 }, drops: 4, legMin: 360, legMax: 780 },
+    { id: 'courier1', type: 'courier', name: 'CORREIO NOTURNO', reward: 320, time: 130, start: { x: -241.6, z: -41.6 }, drops: 4, legMin: 360, legMax: 780 },
     // (BEACH RUN is the first job Lola shows a new player, and it sat sixty
     // metres from where a new game starts: in and out of the ring before the
     // first drive was a drive. It waits a few blocks in off the strip, by
     // the Neon Tide, now — the best part of half a kilometre and three turns.)
-    { id: 'courier2', type: 'courier', name: 'BEACH RUN', reward: 340, time: 115, start: { x: 204, z: 225 }, drops: 4, legMin: 300, legMax: 660 },
-    { id: 'rampage0', type: 'rampage', name: 'STRIP HAVOC', reward: 400, time: 30, target: 3000, weapon: 'smg', ammo: 160, start: { x: 241.6, z: -258.4 } },
-    { id: 'rampage1', type: 'rampage', name: 'HARBOUR HAVOC', reward: 450, time: 30, target: 3500, weapon: 'shotgun', ammo: 30, start: { x: -341.6, z: 258.4 } },
+    { id: 'courier2', type: 'courier', name: 'VOLTA DA PRAIA', reward: 340, time: 115, start: { x: 204, z: 225 }, drops: 4, legMin: 300, legMax: 660 },
+    { id: 'rampage0', type: 'rampage', name: 'CAOS NA ORLA', reward: 400, time: 30, target: 3000, weapon: 'smg', ammo: 160, start: { x: 241.6, z: -258.4 } },
+    { id: 'rampage1', type: 'rampage', name: 'CAOS NO PORTO', reward: 450, time: 30, target: 3500, weapon: 'shotgun', ammo: 30, start: { x: -341.6, z: 258.4 } },
     { id: 'rampage2', type: 'rampage', name: 'CAOS NA ZONA ALTA', reward: 400, time: 30, target: 2500, weapon: 'smg', ammo: 160, start: { x: 41.6, z: -341.6 } },
     // On the water, in the bay between the beach and the channel: both start
     // beside a mooring where a boat waits, and both are run in one.
@@ -236,10 +236,10 @@ GAME.missions = (function () {
     // Isla Verde's own work, and it stays over here — every checkpoint, drop
     // and target is on the island, so nothing ever asks you to cross mid-run.
     // Coordinates come from the island itself once it has registered.
-    { id: 'race3', type: 'race', name: 'ALTA VERDE CLIMB', reward: 750, isla: 'climb', start: null, cps: null },
+    { id: 'race3', type: 'race', name: 'SUBIDA DA ALTA VERDE', reward: 750, isla: 'climb', start: null, cps: null },
     { id: 'race4', type: 'race', name: 'CORRIDA DO MIRADOR', reward: 800, isla: 'mirador', start: null, cps: null },
-    { id: 'courier3', type: 'courier', name: 'COLD CHAIN', reward: 420, time: 180, isla: 'port', start: null, drops: 4, legMin: 330, legMax: 720 },
-    { id: 'rampage3', type: 'rampage', name: 'DORADO HAVOC', reward: 550, time: 30, target: 3200, weapon: 'smg', ammo: 160, isla: 'dorado', start: null },
+    { id: 'courier3', type: 'courier', name: 'CADEIA DE FRIO', reward: 420, time: 180, isla: 'port', start: null, drops: 4, legMin: 330, legMax: 720 },
+    { id: 'rampage3', type: 'rampage', name: 'CAOS EM DORADO', reward: 550, time: 30, target: 3200, weapon: 'smg', ammo: 160, isla: 'dorado', start: null },
     // Takedowns: somebody in a car, somewhere out in the traffic, who has to
     // stop being a problem before the clock runs out. They drive about until
     // they see you, then run — and some of them shoot back.
@@ -252,9 +252,9 @@ GAME.missions = (function () {
     // The car is locked while he is in it, and nobody hands it over: wreck it
     // or knock it about till he bails — and then he comes at you with a gun.
     // The job is done when HE is.
-    { id: 'hit0', type: 'takedown', name: 'THE COLLECTOR', reward: 1200, time: 150, car: 'limo', armor: 2.15, flee: 19, shoots: true, early: false, foot: 70, start: { x: 250, z: 350 } },
-    { id: 'hit1', type: 'takedown', name: 'LOOSE ENDS', reward: 1000, time: 110, car: 'sports', armor: 1.15, flee: 24, shoots: 'hurt', early: true, foot: 45, ledger: true, start: { x: -50, z: -150 } },
-    { id: 'hit2', type: 'takedown', name: 'HIGH TIDE', reward: 12000, time: 160, car: 'pickup', armor: 2.85, flee: 21, shoots: true, early: false, foot: 100, isla: 'marina', start: null, flees: true },
+    { id: 'hit0', type: 'takedown', name: 'O COBRADOR', reward: 1200, time: 150, car: 'limo', armor: 2.15, flee: 19, shoots: true, early: false, foot: 70, start: { x: 250, z: 350 } },
+    { id: 'hit1', type: 'takedown', name: 'PONTAS SOLTAS', reward: 1000, time: 110, car: 'sports', armor: 1.15, flee: 24, shoots: 'hurt', early: true, foot: 45, ledger: true, start: { x: -50, z: -150 } },
+    { id: 'hit2', type: 'takedown', name: 'MARÉ ALTA', reward: 12000, time: 160, car: 'pickup', armor: 2.85, flee: 21, shoots: true, early: false, foot: 100, isla: 'marina', start: null, flees: true },
     // The story's own jobs (story.js): nothing but acts (below), from a ring
     // at the place it happens. `at` names where that is, worked out once the
     // landmarks stand (placeStoryDefs); `isNew` keeps them off a board that
@@ -268,9 +268,9 @@ GAME.missions = (function () {
     // like (story.js opens it with HIGH TIDE).
     { id: 'hit3', type: 'takedown', name: 'OS QUE SOBRARAM', reward: 1500, time: 150, car: 'sedan', armor: 1.6, flee: 22, shoots: true, early: false, foot: 60, at: 'lockup', start: null, isNew: true },
     { id: 'tide', type: 'story', name: 'THE NEON TIDE', reward: 1500, at: 'tide', start: null, isNew: true },
-    { id: 'vega', type: 'story', name: 'FRIENDS IN HIGH PLACES', reward: 2500, at: 'gull', start: null, isNew: true },
+    { id: 'vega', type: 'story', name: 'AMIGOS NO PODER', reward: 2500, at: 'gull', start: null, isNew: true },
     { id: 'villa', type: 'story', name: 'VILLA SALAZAR', reward: 3500, at: 'villa', start: null, isNew: true },
-    { id: 'rat', type: 'story', name: 'THE RAT', reward: 5000, at: 'lockup', start: null, isNew: true }
+    { id: 'rat', type: 'story', name: 'O RATO', reward: 5000, at: 'lockup', start: null, isNew: true }
   ];
 
   // The voices of it. Celeste Navarro — the Señora — runs the strip; Lola
@@ -280,38 +280,38 @@ GAME.missions = (function () {
   // (SCENES, below); side work gets the line and no more.
   var LOLA = {
     // ACT I
-    courier2: ['Six bars on the sand, and they all want their supplies before the lunch crowd. Every drop, then the takings to me at the lock-up.',
-      'All of it, counted. You\'ll do.'],
-    race0: ['Teo put your name down with the strip racers. Back of the grid — win and they stop laughing.',
-      'The bartenders are asking who you are. Teo\'s telling it like he drove.'],
-    rampage0: ['Somebody\'s selling on the Señora\'s strip without asking. Make a mess they\'ll remember.',
-      'Message received. Nobody\'s selling on that corner tonight.'],
-    courier1: ['Envelopes. Don\'t open them. Don\'t be late.',
-      'Not one envelope opened. The Señora noticed.'],
-    tide: ['Saturday at the Neon Tide. The Señora wants you on the door — Teo\'s late.',
-      'The Señora\'s fine. The marquee isn\'t.'],
+    courier2: ['Seis bares na praia, todos querendo suprimentos antes do almoço. Faça cada entrega e traga a arrecadação pra mim no depósito.',
+      'Tudo contado. Você serve.'],
+    race0: ['O Teo anotou seu nome com os corredores da orla. Último lugar no grid — vença e eles param de rir.',
+      'Os bartenders estão perguntando quem você é. O Teo conta como se tivesse dirigido.'],
+    rampage0: ['Alguém tá vendendo na orla da Señora sem pedir. Faça uma bagunça que eles não esqueçam.',
+      'Recado entendido. Ninguém vende nessa esquina hoje à noite.'],
+    courier1: ['Envelopes. Não abra. Não se atrase.',
+      'Nenhum envelope aberto. A Señora percebeu.'],
+    tide: ['Sábado no Neon Tide. A Señora quer você na porta — o Teo tá atrasado.',
+      'A Señora tá bem. O letreiro não.'],
     // ACT II
-    rampage1: ['Rico\'s crews moved into our warehouses on the harbour. Show them what that costs.',
-      'The warehouses are ours again. Nacho says hello from his crane.'],
-    hit0: ['Rico\'s collector drives a black limo round our strip, picking up our money. Put him out of business — he shoots back.',
-      'No more collections. Rico will be furious, and furious men make mistakes.'],
-    hit1: ['A Salazar bookkeeper is skipping town with Rico\'s books. He knows you\'re coming and he\'s scared enough to shoot. Bring the Señora that book.',
-      'The harbour\'s ours. Pink on every corner of Puerto Viejo by sunrise.'],
-    vega: ['Manny pays the councilman at the foot of the Gull\'s pier tonight. Get the two of them in one picture, and don\'t get close.',
-      'The barriers are up. Isla Verde is across the bridges — and so is Rico, soon enough.'],
-    villa: ['Villa Salazar, at the top of Las Colinas. Rico\'s last house on this side of the water. Go and knock.',
-      'Rico\'s on the island now. So are we.'],
+    rampage1: ['As equipes do Rico entraram nos nossos armazéns no porto. Mostre o preço disso.',
+      'Os armazéns são nossos de novo. O Nacho manda um abraço da grua.'],
+    hit0: ['O cobrador do Rico anda de limusine preta na nossa orla, recolhendo nosso dinheiro. Tire ele do negócio — ele atira de volta.',
+      'Fim das cobranças. O Rico vai ficar furioso, e homem furioso erra.'],
+    hit1: ['Um contador dos Salazar tá fugindo da cidade com os livros do Rico. Ele sabe que você vem e tá com medo o suficiente pra atirar. Traga esse livro pra Señora.',
+      'O porto é nosso. Rosa em cada esquina de Puerto Viejo ao amanhecer.'],
+    vega: ['O Manny paga o vereador no pé do píer do Gull hoje à noite. Pegue os dois na mesma foto, sem chegar perto.',
+      'As barreiras estão erguidas. Isla Verde fica do outro lado das pontes — e o Rico, logo mais.'],
+    villa: ['Villa Salazar, no alto de Las Colinas. A última casa do Rico deste lado da água. Vá bater à porta.',
+      'O Rico tá na ilha agora. Nós também.'],
     // ACT III
-    race3: ['Isla Verde\'s rich kids race the Alta Verde switchbacks. Win it and the island hears your name.',
-      'Top of the hill. Rico heard that one.'],
-    courier3: ['The ice cream factory in Puerto Dorado moves more than ice cream. Keep it cold and keep it moving.',
-      'Delivered cold. The factory is the Señora\'s now.'],
-    rampage3: ['Rico\'s lieutenant holds Puerto Dorado. Shake the town till he falls out of it.',
-      'He\'s out of friends over there. Not out of boats.'],
-    rat: ['The lock-up. The Señora wants you. It\'s about the bank.',
-      'The Señora\'s gone quiet. Give her a day.'],
-    hit2: ['Rico himself, in a black pickup, heading for the marina and a boat out at high tide. This ends today.',
-      'It\'s over. Both islands — and you came back in one piece. Good.'],
+    race3: ['Os ricos da Isla Verde correm as curvas da Alta Verde. Vença e a ilha vai saber seu nome.',
+      'No topo da colina. O Rico ouviu essa.'],
+    courier3: ['A fábrica de sorvete em Puerto Dorado move mais que sorvete. Mantenha frio e mantenha em movimento.',
+      'Entregue frio. A fábrica agora é da Señora.'],
+    rampage3: ['O tenente do Rico domina Puerto Dorado. Sacuda a cidade até ele cair fora.',
+      'Ele ficou sem amigos por lá. Não sem barcos.'],
+    rat: ['O depósito. A Señora quer você. É sobre o banco.',
+      'A Señora ficou quieta. Dê a ela um dia.'],
+    hit2: ['O próprio Rico, numa caminhonete preta, rumo à marina e a um barco na maré alta. Isso termina hoje.',
+      'Acabou. As duas ilhas — e você voltou inteiro. Bom.'],
     // side work: a job going, from whoever is offering it
     race1: ['As turmas do porto correm uma volta passando os armazéns. Vença no território deles.',
       'O porto está falando de você.'],
@@ -362,68 +362,68 @@ GAME.missions = (function () {
   // how they all start with the scenes switched off.
   var SCENES = {
     race0: { shots: [{ set: 'here', cast: ['teo', 'you'], lines: [
-      ['teo', 'The strip racers meet under the hotel signs every night, and they laugh at anybody they don\'t know.'],
-      ['you', 'And you put my name down.', 'surprised'],
-      ['teo', 'Back of the grid, rookie. Win this and they stop laughing.', 'smug']] }] },
-    rampage0: [['lola', 'Somebody\'s selling on the Señora\'s strip without asking.', 'stern'],
-      ['you', 'Want me to ask them to stop?', 'smug'],
-      ['lola', 'Make a mess they\'ll remember. That IS asking, round here.', 'smug']],
-    courier1: [['lola', 'Envelopes. Don\'t open them.', 'stern'],
-      ['you', 'What\'s in them?', 'neutral'],
-      ['lola', 'That was opening them. And don\'t be late.', 'smug']],
+      ['teo', 'Os corredores da orla se encontram toda noite sob as letreiras dos hotéis, e riem de qualquer desconhecido.'],
+      ['you', 'E você anotou meu nome.', 'surprised'],
+      ['teo', 'Último lugar no grid, novato. Vença e eles param de rir.', 'smug']] }] },
+    rampage0: [['lola', 'Alguém tá vendendo na orla da Señora sem pedir.', 'stern'],
+      ['you', 'Quer que eu peça pra pararem?', 'smug'],
+      ['lola', 'Faça uma bagunça que eles lembrem. Isso É pedir, por aqui.', 'smug']],
+    courier1: [['lola', 'Envelopes. Não abra.', 'stern'],
+      ['you', 'Tem o quê dentro?', 'neutral'],
+      ['lola', 'Isso foi abrir. E não se atrase.', 'smug']],
     tide: { shots: [{ set: 'tide', cast: ['celeste', 'you'], lines: [
-      ['celeste', 'Saturday. Half the strip is on my dance floor, and Teo is late.', 'stern'],
-      ['you', 'I\'ve got the door.', 'neutral'],
-      ['celeste', 'Good. Nobody comes in that I don\'t know.', 'smug']] }] },
-    rampage1: [['lola', 'Rico\'s crews moved into our warehouses last night. Walked in like they had keys.', 'angry'],
-      ['you', 'Did they?', 'neutral'],
-      ['lola', 'They had bolt cutters. Show them what that costs.', 'angry']],
+      ['celeste', 'Sábado. Metade da orla tá na minha pista, e o Teo tá atrasado.', 'stern'],
+      ['you', 'Eu fico na porta.', 'neutral'],
+      ['celeste', 'Bom. Não entra ninguém que eu não conheça.', 'smug']] }] },
+    rampage1: [['lola', 'As equipes do Rico entraram nos nossos armazéns ontem à noite. Entraram como se tivessem chave.', 'angry'],
+      ['you', 'Entraram?', 'neutral'],
+      ['lola', 'Tinham alicate de cortar cadeado. Mostre o que isso custa.', 'angry']],
     hit0: { shots: [{ set: 'tide', cast: ['celeste', 'you'], lines: [
-      ['celeste', 'Rico\'s collector drives a black limo round my strip, picking up my money.', 'angry'],
-      ['you', 'You want it back?', 'neutral'],
-      ['celeste', 'I want him out of business. Careful, kid — he shoots back.', 'stern']] }] },
-    hit1: [['lola', 'A Salazar bookkeeper is skipping town with Rico\'s books. Every cop, every dockmaster — everybody Rico pays.', 'stern'],
-      ['you', 'Skipping in what?', 'neutral'],
-      ['lola', 'Something fast. He knows you\'re coming and he\'s scared enough to shoot. The Señora wants that book.', 'worried']],
+      ['celeste', 'O cobrador do Rico anda de limusine preta na minha orla, recolhendo meu dinheiro.', 'angry'],
+      ['you', 'Quer de volta?', 'neutral'],
+      ['celeste', 'Quero ele fora do negócio. Cuidado, garoto — ele atira de volta.', 'stern']] }] },
+    hit1: [['lola', 'Um contador dos Salazar tá fugindo com os livros do Rico. Todo policial, todo chefe do porto — todo mundo que o Rico paga.', 'stern'],
+      ['you', 'Fugindo em quê?', 'neutral'],
+      ['lola', 'Algo rápido. Ele sabe que você vem e tá com medo o suficiente pra atirar. A Señora quer esse livro.', 'worried']],
     vega: { shots: [{ set: 'tide', cast: ['celeste', 'you'], lines: [
-      ['celeste', 'The bridges have been closed for inspection for two years. Councilman Vega signs the inspection every month.', 'stern'],
-      ['you', 'And Manny pays him for it.', 'smug'],
-      ['celeste', 'Every Friday, at the foot of the Gull\'s pier. A ledger can be argued with. A photograph can\'t.', 'smug'],
-      ['celeste', 'Both of them in one picture — and don\'t let Manny see you.', 'stern']] }] },
+      ['celeste', 'As pontes estão fechadas pra inspeção há dois anos. O vereador Vega assina a inspeção todo mês.', 'stern'],
+      ['you', 'E o Manny paga por isso.', 'smug'],
+      ['celeste', 'Toda sexta, no pé do píer do Gull. Um livro contábil dá pra discutir. Uma foto não.', 'smug'],
+      ['celeste', 'Os dois na mesma foto — e não deixe o Manny te ver.', 'stern']] }] },
     villa: { shots: [{ set: 'tide', cast: ['celeste', 'you'], lines: [
-      ['celeste', 'The harbour is mine. City Hall is mine. All Rico has left on this side of the water is a house on a hill.', 'smug'],
-      ['you', 'Is he home?', 'smug'],
-      ['celeste', 'Go and knock.']] }] },
-    race3: [['lola', 'Isla Verde\'s rich kids race the Alta Verde switchbacks.'],
-      ['you', 'On Rico\'s island.', 'worried'],
-      ['lola', 'For now. Beat them to the top and the whole island hears your name.', 'happy']],
-    courier3: [['lola', 'The ice cream factory moves more than ice cream.', 'smug'],
-      ['you', 'I figured.', 'smug'],
-      ['lola', 'Then figure this: it melts. Keep it cold and keep it moving.', 'happy']],
+      ['celeste', 'O porto é meu. A prefeitura é minha. Tudo que o Rico deixou deste lado da água é uma casa no morro.', 'smug'],
+      ['you', 'Ele tá em casa?', 'smug'],
+      ['celeste', 'Vá e bata à porta.']] }] },
+    race3: [['lola', 'Os ricos da Isla Verde correm as curvas da Alta Verde.'],
+      ['you', 'Na ilha do Rico.', 'worried'],
+      ['lola', 'Por enquanto. Vença eles até o topo e a ilha inteira vai saber seu nome.', 'happy']],
+    courier3: [['lola', 'A fábrica de sorvete move mais que sorvete.', 'smug'],
+      ['you', 'Eu imaginava.', 'smug'],
+      ['lola', 'Então imagine isso: derrete. Mantenha frio e mantenha em movimento.', 'happy']],
     rampage3: { shots: [
       { set: 'marina', cast: ['rico', 'manny'], lines: [
-        ['rico', 'She sends a kid. Celeste Navarro sends a KID to take my island.', 'angry'],
-        ['manny', 'He took the hill, boss. And the factory.', 'worried'],
-        ['rico', 'Then Puerto Dorado is where he stops. Tell the boys.', 'stern']] },
+        ['rico', 'Ela manda um garoto. Celeste Navarro manda um GAROTO pra tomar minha ilha.', 'angry'],
+        ['manny', 'Ele tomou o morro, chefe. E a fábrica.', 'worried'],
+        ['rico', 'Então ele para em Puerto Dorado. Avisa os rapazes.', 'stern']] },
       { set: 'lockup', cast: ['lola', 'you'], lines: [
-        ['lola', 'Rico\'s lieutenant is holed up in Puerto Dorado, and he thinks it\'s a fortress.', 'smug'],
-        ['you', 'Is it?', 'neutral'],
-        ['lola', 'Shake it and find out.', 'happy']] }] },
+        ['lola', 'O tenente do Rico tá entrincheirado em Puerto Dorado, e acha que é uma fortaleza.', 'smug'],
+        ['you', 'É?', 'neutral'],
+        ['lola', 'Sacuda e descubra.', 'happy']] }] },
     rat: { shots: [{ set: 'lockup', cast: ['celeste', 'you'], lines: [
-      ['celeste', 'Four people knew about the bank. You, Teo, Lola and Benny.', 'stern', { you: 'surprised' }],
-      ['celeste', 'It isn\'t you. Two years ago you didn\'t exist.', 'stern', { you: 'neutral' }],
-      ['you', 'So it\'s one of the other three.', 'worried'],
-      ['celeste', 'I told each of them a different lie. A shipment at the docks for Lola. A meeting at the film lot for Benny. Money at the stadium for Teo.', 'stern'],
-      ['celeste', 'Watch all three. Whichever one Rico\'s men turn up at — that\'s my friend.', 'angry']] }] },
+      ['celeste', 'Quatro pessoas sabiam do banco. Você, o Teo, a Lola e o Benny.', 'stern', { you: 'surprised' }],
+      ['celeste', 'Não é você. Dois anos atrás você não existia.', 'stern', { you: 'neutral' }],
+      ['you', 'Então é um dos outros três.', 'worried'],
+      ['celeste', 'Contei uma mentira diferente pra cada um. Um carregamento nos cais pra Lola. Um encontro no estúdio pro Benny. Dinheiro no estádio pro Teo.', 'stern'],
+      ['celeste', 'Vigie os três. Onde os homens do Rico aparecerem — esse é meu amigo.', 'angry']] }] },
     hit2: { shots: [
       { set: 'marina', cast: ['rico', 'manny'], lines: [
-        ['manny', 'Boat\'s fuelled, boss. Tide turns at six.', 'stern'],
-        ['rico', 'Load the pickup. Costa Rosa can keep its sunshine.', 'stern'],
-        ['rico', 'And if the kid shows up — he doesn\'t leave the marina.', 'angry']] },
+        ['manny', 'O barco tá abastecido, chefe. A maré vira às seis.', 'stern'],
+        ['rico', 'Carregue a caminhonete. Costa Rosa pode ficar com o sol dela.', 'stern'],
+        ['rico', 'E se o garoto aparecer — ele não sai da marina.', 'angry']] },
       { set: 'lockup', cast: ['celeste', 'you'], lines: [
-        ['celeste', 'Rico\'s running. A black pickup, heading for the marina and a boat out at high tide.', 'stern'],
-        ['you', 'Then I\'d better be early.', 'stern'],
-        ['celeste', 'This ends today, kid. Both islands.', 'angry']] }] }
+        ['celeste', 'O Rico tá fugindo. Uma caminhonete preta, rumo à marina e a um barco na maré alta.', 'stern'],
+        ['you', 'Então é melhor eu chegar cedo.', 'stern'],
+        ['celeste', 'Isso termina hoje, garoto. As duas ilhas.', 'angry']] }] }
   };
   for (var sk in SCENES) SCENES[sk].id = sk;
   // What comes after each job's own part (see "the acts after the job"
@@ -439,171 +439,171 @@ GAME.missions = (function () {
   function call(id, lines) { return { id: id, shots: [{ set: null, lines: lines }] }; }
   var ACTS = {
     // BEACH RUN: the takings to the lock-up, where Lola is at her switchboard
-    courier2: [{ kind: 'deliver', time: 150, say: 'The bars paid up.', sayMood: 'happy', lola: 'Bring the takings to me at the lock-up on the harbour road. All of them.',
+    courier2: [{ kind: 'deliver', time: 150, say: 'Os bares pagaram.', sayMood: 'happy', lola: 'Traga a arrecadação pra mim no depósito da estrada do porto. Toda ela.',
       obj: 'A grana ao depósito da Lola', late: 'Tempo esgotado — a Lola conta isso como roubo.' },
       { kind: 'scene', script: { id: 'lola-meet', shots: [{ set: 'lockup', cast: ['lola', 'you'], lines: [
-        ['lola', 'So you\'re the stray. I\'m Lola.', 'smug'],
-        ['lola', 'Every page you get comes through me. Where something is, who somebody is, how something works — you ask me.', 'warm'],
-        ['you', 'And you answer?', 'smug'],
-        ['lola', 'If you\'re polite.', 'smug'],
-        ['lola', 'It\'s all here. Every dollar. The Señora will hear about that.', 'happy']] }] } }],
-    rampage0: [{ kind: 'heavies', time: 150, say: 'The seller had friends, and they\'re on their way.', obj: 'Os amigos dele — derrube-os' },
+        ['lola', 'Então você é o sem-dono. Sou a Lola.', 'smug'],
+        ['lola', 'Todo pager que você recebe passa por mim. Onde é algo, quem é alguém, como funciona — você pergunta pra mim.', 'warm'],
+        ['you', 'E você responde?', 'smug'],
+        ['lola', 'Se você for educado.', 'smug'],
+        ['lola', 'Tá tudo aqui. Cada dólar. A Señora vai ficar sabendo.', 'happy']] }] } }],
+    rampage0: [{ kind: 'heavies', time: 150, say: 'O vendedor tinha amigos, e eles estão chegando.', obj: 'Os amigos dele — derrube-os' },
       { kind: 'scene', script: { id: 'crates', shots: [
         { set: 'here', cast: ['teo', 'you'], lines: [
-          ['teo', 'Look at his crates. Plum stencil on the wood — that\'s Salazar.', 'surprised'],
-          ['you', 'Rico\'s?', 'surprised'],
-          ['teo', 'Rico\'s. The Señora\'s going to love this.', 'smug']] },
+          ['teo', 'Olha os caixotes dele. Carimbo roxo na madeira — é o Salazar.', 'surprised'],
+          ['you', 'Do Rico?', 'surprised'],
+          ['teo', 'Do Rico. A Señora vai adorar isso.', 'smug']] },
         { set: 'tide', cast: ['celeste', 'teo'], lines: [
-          ['celeste', 'Rico\'s testing the fence.', 'stern'],
-          ['teo', 'What do we do?', 'worried'],
-          ['celeste', 'Let\'s see if he likes the answer.', 'smug']] }] } }],
-    courier1: [{ kind: 'heavies', time: 150, say: 'One of those envelopes was Rico\'s. His men want it back.',
-      lola: 'Rico\'s men know which car you\'re in. Deal with them.', obj: 'Os homens do Rico querem o envelope deles' },
+          ['celeste', 'O Rico tá testando a cerca.', 'stern'],
+          ['teo', 'O que fazemos?', 'worried'],
+          ['celeste', 'Vamos ver se ele gosta da resposta.', 'smug']] }] } }],
+    courier1: [{ kind: 'heavies', time: 150, say: 'Um desses envelopes era do Rico. Os homens dele querem de volta.',
+      lola: 'Os homens do Rico sabem em qual carro você está. Lide com eles.', obj: 'Os homens do Rico querem o envelope deles' },
       { kind: 'scene', script: { id: 'rico-villa', shots: [
         { set: null, lines: [
-          ['lola', 'Somebody told them which car you were in. Don\'t look at me — I just send you places.', 'worried'],
-          ['rico', 'So you\'re the new kid. We should meet sometime.', 'smug']] },
+          ['lola', 'Alguém contou em qual carro você estava. Não olha pra mim — eu só mando você pros lugares.', 'worried'],
+          ['rico', 'Então você é o novo garoto. Devemos nos conhecer qualquer dia.', 'smug']] },
         { set: 'villa', cast: ['rico', 'manny'], lines: [
-          ['rico', 'Who\'s the kid?', 'stern'],
-          ['manny', 'New. Came in on the evening flight with Teo Marín.', 'neutral'],
-          ['rico', 'Did he.', 'smug'],
-          ['rico', 'I\'ll know where the kid is before the kid does.', 'smug']] }] } }],
+          ['rico', 'Quem é o garoto?', 'stern'],
+          ['manny', 'Novo. Chegou no voo da tarde com o Teo Marín.', 'neutral'],
+          ['rico', 'É mesmo.', 'smug'],
+          ['rico', 'Vou saber onde o garoto está antes dele mesmo.', 'smug']] }] } }],
     // THE NEON TIDE: they come in two carloads, and the last car runs
     tide: [
-      { kind: 'crew', at: PLACES.tideStreet, men: 3, hot: true, sedan: true, time: 120, say: 'Black sedans on the strip — Rico\'s men, and they\'re out of the cars!',
+      { kind: 'crew', at: PLACES.tideStreet, men: 3, hot: true, sedan: true, time: 120, say: 'Sedãs pretos na orla — homens do Rico, e já saíram dos carros!',
         obj: 'Segure a porta — homens do Rico', lost: 'Você abandonou a porta.' },
-      { kind: 'crew', at: PLACES.tideStreet, men: 4, hot: true, sedan: true, time: 120, say: 'Another car! Keep them off the door!',
+      { kind: 'crew', at: PLACES.tideStreet, men: 4, hot: true, sedan: true, time: 120, say: 'Outro carro! Não deixa eles chegarem na porta!',
         obj: 'Segure a porta — o segundo carro', lost: 'Você abandonou a porta.' },
       { kind: 'takedown', car: 'sedan', armor: 1.3, flee: 22, shoots: true, early: true, near: true, foot: 50, time: 120,
-        say: 'The last car is running — the one that shot up the marquee. Stop it!', obj: 'Pare o último carro' },
+        say: 'O último carro tá fugindo — o que atirou no letreiro. Pare ele!', obj: 'Pare o último carro' },
       { kind: 'scene', script: { id: 'tide-after', shots: [
-        { set: null, lines: [['celeste', 'Upstairs. Now.', 'angry']] },
+        { set: null, lines: [['celeste', 'Para cima. Agora.', 'angry']] },
         { set: 'tide', cast: ['celeste', 'you', 'teo'], lines: [
-          ['celeste', 'He came to my house. On my night.', 'angry'],
-          ['you', 'They won\'t be coming back.', 'stern'],
-          ['celeste', 'No. So now we go to his.', 'stern'],
-          ['teo', 'Flat tyre on the causeway. Of all the nights. You all right?', 'worried'],
-          ['you', 'Rico has a price on my head now.', 'worried'],
-          ['teo', 'Then you\'re somebody, rookie. Stay out of his streets in a hurry.', 'happy']] },
+          ['celeste', 'Ele veio à minha casa. Na minha noite.', 'angry'],
+          ['you', 'Eles não vão voltar.', 'stern'],
+          ['celeste', 'Não. Então agora vamos à dele.', 'stern'],
+          ['teo', 'Pneu furado na avenida. Justo hoje. Você tá bem?', 'worried'],
+          ['you', 'O Rico pôs preço na minha cabeça agora.', 'worried'],
+          ['teo', 'Então você é alguém, novato. Evita as ruas dele por um tempo.', 'happy']] },
         // and Lola, off her switchboard for once (the night call is next: story.js)
         { set: 'tide', cast: ['teo', 'you', 'lola'], lines: [
-          ['lola', 'I don\'t come here.', 'worried'],
-          ['you', 'You\'re here.', 'surprised'],
-          ['lola', 'Tonight I\'m off. I heard the shots on the police band.', 'worried'],
-          ['teo', 'Lola doesn\'t come to the Tide. Lola doesn\'t come anywhere.', 'smug', { lola: 'shy' }],
-          ['lola', 'Go home, Teo.', 'stern'],
-          ['lola', 'And you — call me later. Late. My own line, not the switchboard.', 'shy', { you: 'surprised' }]] }] } }],
+          ['lola', 'Eu não venho aqui.', 'worried'],
+          ['you', 'Você veio.', 'surprised'],
+          ['lola', 'Hoje eu tô de folga. Ouvi os tiros no rádio da polícia.', 'worried'],
+          ['teo', 'A Lola não vem no Tide. A Lola não vai a lugar nenhum.', 'smug', { lola: 'shy' }],
+          ['lola', 'Vai pra casa, Teo.', 'stern'],
+          ['lola', 'E você — me liga depois. Tarde. Na minha linha, não na central.', 'shy', { you: 'surprised' }]] }] } }],
     // the old jobs, and what comes after them
     rampage1: [{ kind: 'crew', at: 'start', men: 3, boss: 'foreman', bossLook: { shirt: 0xd8c070, pants: 0x3a3a44, skin: 0xb98260, hair: 'mullet', hairCol: 0x2a1a10 }, bossHp: 110,
-      time: 180, say: 'Salazar\'s foreman is still in the warehouse office.', lola: 'The foreman stayed. Make him wish he hadn\'t.',
+      time: 180, say: 'O capataz do Salazar ainda tá no escritório do armazém.', lola: 'O capataz ficou. Faça ele se arrepender.',
       obj: 'O capataz e a turma dele', lost: 'O capataz fugiu pelos fundos.' }],
-    hit0: [{ kind: 'grab', at: 'here', color: 0x2a2a30, say: 'He dropped the collection bag.', sayMood: 'happy', obj: 'Recupere a sacola', got: 'O dinheiro da Señora — cada envelope que ele pegou.' },
-      { kind: 'deliver', time: 150, heavies: true, heavyT: 10, lola: 'That\'s the Señora\'s money. The lock-up, before Rico sends somebody for it.',
+    hit0: [{ kind: 'grab', at: 'here', color: 0x2a2a30, say: 'Ele deixou cair a sacola da cobrança.', sayMood: 'happy', obj: 'Recupere a sacola', got: 'O dinheiro da Señora — cada envelope que ele pegou.' },
+      { kind: 'deliver', time: 150, heavies: true, heavyT: 10, lola: 'É o dinheiro da Señora. Leve ao depósito antes que o Rico mande alguém buscar.',
         obj: 'A sacola ao depósito da Lola', late: 'Tempo esgotado — o dinheiro nunca chegou.' }],
     hit1: [{ kind: 'scene', script: { id: 'books', shots: [{ set: 'lockup', cast: ['celeste', 'you', 'lola'], lines: [
-      ['lola', 'You\'re bleeding on my floor.', 'worried'],
-      ['you', 'Some of it\'s his.', 'smug'],
-      ['lola', 'Sit down before you fall down. The Señora can read while I patch you up.', 'worried'],
-      ['celeste', 'Rico\'s books. Every cop, every dockmaster…', 'stern'],
-      ['celeste', 'Well. Look who\'s here.', 'surprised'],
-      ['you', 'Who?', 'neutral'],
-      ['celeste', 'City Hall. Councilman Vega — a payment every month, next to the word BRIDGES.', 'smug']] }] } }],
+      ['lola', 'Você tá sangrando no meu chão.', 'worried'],
+      ['you', 'Parte é dele.', 'smug'],
+      ['lola', 'Senta antes de cair. A Señora pode ler enquanto eu te remendo.', 'worried'],
+      ['celeste', 'Os livros do Rico. Todo policial, todo chefe do porto…', 'stern'],
+      ['celeste', 'Olha só quem tá aqui.', 'surprised'],
+      ['you', 'Quem?', 'neutral'],
+      ['celeste', 'A prefeitura. Vereador Vega — um pagamento todo mês, ao lado da palavra PONTES.', 'smug']] }] } }],
     // FRIENDS IN HIGH PLACES: the picture, the film out, the barriers up
     vega: [
       { kind: 'photo', at: PLACES.gullMeet, who: ['manny', 'vega'], time: 240,
         obj: 'Manny e o vereador — os dois numa foto só', made: 'Manny viu você chegando — o vereador foi embora.' },
-      { kind: 'deliver', time: 180, heavies: true, heavyT: 3, say: 'Manny\'s boys saw the flash!', lola: 'They saw the camera. Get that film to me at the lock-up!',
+      { kind: 'deliver', time: 180, heavies: true, heavyT: 3, say: 'Os homens do Manny viram o flash!', lola: 'Eles viram a câmera. Traga esse filme pra mim no depósito!',
         obj: 'O filme ao depósito da Lola', late: 'Tempo esgotado — os homens do Manny pegaram o filme.' },
       { kind: 'scene', script: { id: 'vega-after', shots: [{ set: 'lockup', cast: ['celeste', 'you'], lines: [
-        ['celeste', 'Manny\'s envelope, going into the councilman\'s jacket. In focus, even.', 'happy'],
-        ['you', 'What happens now?', 'neutral'],
-        ['celeste', 'Now the councilman gets a copy in the post.', 'smug'],
-        ['celeste', 'Funny how fast City Hall works when it\'s scared. The inspection will be finished by morning.', 'happy']] }] } }],
+        ['celeste', 'O envelope do Manny, entrando no paletó do vereador. Nítido, ainda.', 'happy'],
+        ['you', 'O que acontece agora?', 'neutral'],
+        ['celeste', 'Agora o vereador recebe uma cópia pelo correio.', 'smug'],
+        ['celeste', 'Engraçado como a prefeitura corre quando tá com medo. A inspeção termina de manhã.', 'happy']] }] } }],
     // VILLA SALAZAR: through the gate, the safe, the book home
     villa: [
       { kind: 'crew', at: PLACES.villaYard, men: 5, boss: 'guard', bossLook: { shirt: 0x1a1a22, pants: 0x1a1a22, skin: 0x8a6848, hair: 'flattop', hairCol: 0x0e0c0c }, bossHp: 140,
-        time: 240, say: 'Rico\'s men are in the gardens.', obj: 'Através dos homens do Rico, nos jardins da villa', lost: 'Você se afastou da villa.' },
+        time: 240, say: 'Os homens do Rico estão nos jardins.', obj: 'Através dos homens do Rico, nos jardins da villa', lost: 'Você se afastou da villa.' },
       { kind: 'scene', script: { id: 'villa-run', shots: [{ set: 'villa', cast: ['rico', 'manny'], lines: [
-        ['manny', 'They\'re in the gardens, boss!', 'scared'],
-        ['rico', 'The truck. Out the back.', 'angry'],
-        ['manny', 'The bridge?', 'worried'],
-        ['rico', 'The bridge the kid opened for us.', 'smug']] }] } },
-      { kind: 'grab', at: PLACES.villaSteps, color: 0x3a2418, say: 'Rico\'s gone out the back — and he left his safe open.', sayMood: 'surprised', obj: 'O livro do Rico, do cofre aberto', got: 'O próprio livro do Rico.' },
-      { kind: 'deliver', time: 180, heavies: true, heavyT: 8, lola: 'He went over the bridge. Bring the book home — and yourself.',
+        ['manny', 'Eles tão nos jardins, chefe!', 'scared'],
+        ['rico', 'A caminhonete. Pela traseira.', 'angry'],
+        ['manny', 'A ponte?', 'worried'],
+        ['rico', 'A ponte que o garoto abriu pra gente.', 'smug']] }] } },
+      { kind: 'grab', at: PLACES.villaSteps, color: 0x3a2418, say: 'O Rico saiu pelos fundos — e deixou o cofre aberto.', sayMood: 'surprised', obj: 'O livro do Rico, do cofre aberto', got: 'O próprio livro do Rico.' },
+      { kind: 'deliver', time: 180, heavies: true, heavyT: 8, lola: 'Ele atravessou a ponte. Traga o livro de volta — e você também.',
         obj: 'O livro do Rico ao depósito da Lola', late: 'Tempo esgotado — o livro nunca chegou.' },
       { kind: 'scene', script: { id: 'el-amigo', shots: [
         { set: 'lockup', cast: ['you', 'celeste', 'teo'], lines: [
-          ['celeste', 'You opened those bridges for us. He used them first.', 'angry'],
-          ['celeste', 'His own book. Most of these names I bought years ago. But this one…', 'stern'],
-          ['you', '"EL AMIGO."', 'surprised'],
-          ['celeste', 'Paid every month, for two years. A friend. Rico has a friend in my house.', 'angry'],
-          ['teo', 'Half this town calls itself somebody\'s friend, Celeste.', 'worried'],
-          ['celeste', 'Then we find out which half.', 'stern']] }] } }],
-    race3: [{ kind: 'heavies', time: 150, rico: 'Told you. My boys were waiting at the top.', obj: 'Os homens do Rico, no topo da colina' }],
-    courier3: [{ kind: 'heat', stars: 2, say: 'The port police want to see inside the van.', obj: 'Despiste a polícia do porto' }],
+          ['celeste', 'Você abriu essas pontes pra gente. Ele usou primeiro.', 'angry'],
+          ['celeste', 'O livro dele mesmo. A maioria desses nomes eu comprei anos atrás. Mas esse…', 'stern'],
+          ['you', '"O AMIGO."', 'surprised'],
+          ['celeste', 'Pago todo mês, por dois anos. Um amigo. O Rico tem um amigo na minha casa.', 'angry'],
+          ['teo', 'Metade desta cidade se diz amiga de alguém, Celeste.', 'worried'],
+          ['celeste', 'Então vamos descobrir qual metade.', 'stern']] }] } }],
+    race3: [{ kind: 'heavies', time: 150, rico: 'Disse a você. Meus homens estavam esperando no topo.', obj: 'Os homens do Rico, no topo da colina' }],
+    courier3: [{ kind: 'heat', stars: 2, say: 'A polícia do porto quer ver dentro da van.', obj: 'Despiste a polícia do porto' }],
     rampage3: [{ kind: 'crew', at: 'start', men: 4, boss: 'lieutenant', bossLook: { shirt: 0x8a1a2a, pants: 0x1a1a22, skin: 0x9a6a48, hair: 'pompadour', hairCol: 0x0e0c0c }, bossHp: 140,
-      time: 200, rico: 'You want Dorado, kid? My lieutenant says come and take it.', obj: 'O tenente do Rico e os homens dele', lost: 'O tenente escapou.' }],
+      time: 200, rico: 'Quer Dorado, garoto? Meu tenente diz pra vir pegar.', obj: 'O tenente do Rico e os homens dele', lost: 'O tenente escapou.' }],
     // THE RAT: three lies, three places to watch, one of them answered
     rat: [
       { kind: 'stake', at: PLACES.docks, wait: 10, time: 150, obj: 'Vigie as docas — a mentira da Lola', quiet: 'Nada nas docas. Não é a Lola.' },
       { kind: 'stake', at: PLACES.filmLot, wait: 10, time: 150, obj: 'Vigie o estúdio de cinema — a mentira do Benny', quiet: 'Nada no estúdio. Não é o Benny.' },
       { kind: 'stake', at: PLACES.stadium, wait: 8, time: 150, obj: 'Vigie o estádio — a mentira do Teo', quiet: 'Um sedã preto parando no portão do estádio. Homens do Rico.' },
-      { kind: 'heavies', time: 150, say: 'Rico\'s men — at the stadium. They\'ve seen you.', obj: 'Homens do Rico, no estádio' },
-      { kind: 'scene', script: call('rat-stadium', [['celeste', 'The stadium.'], ['celeste', 'That was Teo\'s.'], ['lola', 'He\'s on the strip in the pink car. He knows. He\'s running.']]) },
+      { kind: 'heavies', time: 150, say: 'Homens do Rico — no estádio. Eles te viram.', obj: 'Homens do Rico, no estádio' },
+      { kind: 'scene', script: call('rat-stadium', [['celeste', 'O estádio.'], ['celeste', 'Era a mentira do Teo.'], ['lola', 'Ele tá na orla no carro rosa. Ele sabe. Tá fugindo.']]) },
       { kind: 'takedown', who: 'teo', car: 'sports', color: 0xff6fb8, armor: 1.4, flee: 24, shoots: 'hurt', early: true, foot: 70, time: 150,
-        obj: 'Teo', say: 'Teo\'s running — in the pink car the Señora bought him.',
+        obj: 'Teo', say: 'O Teo tá fugindo — no carro rosa que a Señora deu pra ele.',
         lastWords: { id: 'teo-last', shots: [{ set: 'here', cast: ['teo', 'you'], lines: [
-          ['teo', 'Forty thousand at the Gull. Rico bought my markers two years ago.', 'sad'],
-          ['teo', 'You know what Rico does to people who owe him? He makes them useful.', 'sad'],
-          ['you', 'You told him about me. The plane.', 'angry'],
-          ['teo', 'He asked what you were. I said you were running. I liked you, kid. I still do.', 'sad', { you: 'sad' }],
-          ['teo', 'Lola\'s sweet on you. Has been since the beach bars. Celeste\'s got a rule about that.', 'warm', { you: 'surprised' }],
-          ['teo', 'He\'s going. High tide, six o\'clock, the marina. Tell Celeste—', 'scared']] }] } },
+          ['teo', 'Quarenta mil no Gull. O Rico comprou minhas notas dois anos atrás.', 'sad'],
+          ['teo', 'Você sabe o que o Rico faz com quem deve pra ele? Ele torna a pessoa útil.', 'sad'],
+          ['you', 'Você contou sobre mim. O avião.', 'angry'],
+          ['teo', 'Ele perguntou quem você era. Eu disse que tava fugindo. Eu gostei de você, garoto. Ainda gosto.', 'sad', { you: 'sad' }],
+          ['teo', 'A Lola tá a fim de você. Desde os bares da praia. A Celeste tem uma regra sobre isso.', 'warm', { you: 'surprised' }],
+          ['teo', 'Ele vai zarpar. Maré alta, seis horas, a marina. Conta pra Celeste—', 'scared']] }] } },
       { kind: 'scene', script: { id: 'rat-after', shots: [
         { set: 'lockup', cast: ['lola', 'you', 'celeste'], lines: [
-          ['lola', 'You thought it was me.', 'sad'],
-          ['you', 'For about an hour.', 'worried'],
-          ['lola', '…Fair.', 'warm'],
-          ['celeste', 'Did he say anything?', 'sad'],
-          ['you', 'Nothing worth repeating.', 'sad'],
-          ['celeste', 'He carried my suitcase off a plane in \'79.', 'sad'],
-          ['celeste', 'And yours.']] }] } }],
+          ['lola', 'Você achou que era eu.', 'sad'],
+          ['you', 'Por mais ou menos uma hora.', 'worried'],
+          ['lola', '…Justo.', 'warm'],
+          ['celeste', 'Ele disse alguma coisa?', 'sad'],
+          ['you', 'Nada que valha repetir.', 'sad'],
+          ['celeste', 'Ele carregou minha mala do avião em \'79.', 'sad'],
+          ['celeste', 'E a sua.']] }] } }],
     hit2: [
       { kind: 'scene', script: function () {
         return active.ricoDead
-          ? { id: 'hightide-manny', shots: [{ set: null, lines: [['manny', 'The boss is gone! Everybody — the marina, now!', 'scared']] }] }
-          : { id: 'hightide-run', shots: [{ set: null, lines: [['rico', 'Manny! Start the boat!', 'scared'], ['manny', 'The marina, boss — go, go!', 'scared'], ['you', 'Not on this tide.', 'angry']] }] };
+          ? { id: 'hightide-manny', shots: [{ set: null, lines: [['manny', 'O chefe sumiu! Todo mundo — pra marina, agora!', 'scared']] }] }
+          : { id: 'hightide-run', shots: [{ set: null, lines: [['rico', 'Manny! Liga o barco!', 'scared'], ['manny', 'A marina, chefe — corre, corre!', 'scared'], ['you', 'Não nessa maré.', 'angry']] }] };
       } },
       { kind: 'crew', at: marinaQuay, boss: function () { return active.ricoDead ? null : 'rico'; }, second: 'manny', men: 3, bossHp: 180,
-        time: 200, say: 'Rico\'s making his stand on the marina.', obj: 'Rico e a turma dele, na marina', lost: 'Rico escapou com a maré.' },
+        time: 200, say: 'O Rico tá fazendo sua última parada na marina.', obj: 'Rico e a turma dele, na marina', lost: 'Rico escapou com a maré.' },
       { kind: 'scene', script: { id: 'epilogue', shots: [
-        { set: null, lines: [['lola', 'It\'s done. The Señora wants you at the Tide. So do I.', 'happy']] },
+        { set: null, lines: [['lola', 'Acabou. A Señora quer você no Tide. Eu também.', 'happy']] },
         { set: 'tide', cast: ['celeste', 'you'], lines: [
-          ['celeste', 'So that\'s Rico Salazar. Gone on his own marina.', 'smug'],
-          ['celeste', 'I\'ve had people work for me since \'79. I trusted one of them, and look how that went.', 'sad'],
-          ['celeste', 'So I\'m done with people working for me. That\'s the key to Villa Salazar. I want a partner.', 'warm', { you: 'surprised' }],
+          ['celeste', 'Então esse é o Rico Salazar. Sumiu na própria marina.', 'smug'],
+          ['celeste', 'Tenho gente trabalhando pra mim desde \'79. Confiei em uma delas, e vi como terminou.', 'sad'],
+          ['celeste', 'Então chega de gente trabalhando pra mim. Essa é a chave da Villa Salazar. Eu quero um parceiro.', 'warm', { you: 'surprised' }],
           ['you', 'Señora—', 'surprised'],
-          ['celeste', 'Celeste. Partners call me Celeste.', 'happy'],
-          ['celeste', 'You never told me what you were running from.', 'warm'],
-          ['you', 'Doesn\'t matter. I stopped.', 'warm'],
-          ['celeste', 'Both islands are ours, kid. Go and enjoy the view — you earned it.', 'happy'],
-          ['celeste', 'And go and see Lola.', 'smug'],
-          ['you', 'Lola?', 'surprised'],
-          ['celeste', 'You think I don\'t listen to my own phones?', 'smug', { you: 'shy' }]] }] } }
+          ['celeste', 'Celeste. Parceiros me chamam de Celeste.', 'happy'],
+          ['celeste', 'Você nunca me contou do que tava fugindo.', 'warm'],
+          ['you', 'Não importa. Parei.', 'warm'],
+          ['celeste', 'As duas ilhas são nossas, garoto. Vá curtir a vista — você mereceu.', 'happy'],
+          ['celeste', 'E vá ver a Lola.', 'smug'],
+          ['you', 'A Lola?', 'surprised'],
+          ['celeste', 'Você acha que eu não escuto meus próprios telefones?', 'smug', { you: 'shy' }]] }] } }
     ],
     // side work: the sting in the tail
-    race1: [{ kind: 'heavies', time: 150, say: 'The harbour boys don\'t lose quietly — a black sedan is coming for you.', obj: 'Destrua os maus perdedores', late: 'Eles perderam você — e vão contar outra história.' }],
-    race2: [{ kind: 'heat', stars: 2, say: 'Somebody downtown called it in.', lola: 'Cops at the finish — some suit lost his shirt on you. Lose them.', obj: 'Despiste a polícia' }],
-    courier0: [{ kind: 'heat', stars: 2, say: 'The last stop was being watched — the plates were hot.', obj: 'Despiste a polícia' }],
-    rampage2: [{ kind: 'heat', stars: 3, say: 'Uptown has the police on speed dial.', obj: 'Despiste a polícia' }],
-    boat1: [{ kind: 'heat', stars: 2, say: 'The coastguard is back — and this time they saw you.', obj: 'Despiste a patrulha do porto' }]
+    race1: [{ kind: 'heavies', time: 150, say: 'Os rapazes do porto não perdem calados — um sedã preto vem atrás de você.', obj: 'Destrua os maus perdedores', late: 'Eles perderam você — e vão contar outra história.' }],
+    race2: [{ kind: 'heat', stars: 2, say: 'Alguém no centro ligou.', lola: 'Polícia na chegada — um engravatado perdeu a camisa com você. Despiste.', obj: 'Despiste a polícia' }],
+    courier0: [{ kind: 'heat', stars: 2, say: 'A última parada tava sendo vigiada — as placas estavam quentes.', obj: 'Despiste a polícia' }],
+    rampage2: [{ kind: 'heat', stars: 3, say: 'A zona alta tem a polícia na velocidade discada.', obj: 'Despiste a polícia' }],
+    boat1: [{ kind: 'heat', stars: 2, say: 'A guarda costeira voltou — e desta vez eles te viram.', obj: 'Despiste a patrulha do porto' }]
   };
   DEFS.forEach(function (d) { if (ACTS[d.id]) d.then = ACTS[d.id]; });
   // Rico has his say too, by pager, the first time a job of yours costs him
   var RICO = {
-    rampage1: 'Those were MY warehouses for one night. Enjoy them while you can, kid.',
-    hit0: 'My collector. You took my collector. I\'ll remember your face — I\'m very good with faces.',
-    race3: 'Long way from home, aren\'t you, kid? Whatever you\'re running from — it was nicer than me.'
+    rampage1: 'Aqueles eram os MEUS armazéns por uma noite. Aproveite enquanto pode, garoto.',
+    hit0: 'Meu cobrador. Você levou meu cobrador. Vou lembrar seu rosto — eu sou muito bom com rostos.',
+    race3: 'Longe de casa, não é, garoto? Seja do que você tá fugindo — era melhor do que eu.'
   };
 
   // Island mission anchors, resolved after the island registers. A race's
@@ -1266,7 +1266,7 @@ GAME.missions = (function () {
     active.heavies = null; active.heavyT = 4;   // they are a few seconds behind the news
     GAME.audio.pickup();
     GAME.hud.message('Peguei os livros do Rico. Leve ao depósito da Lola, na estrada do porto.', 3.5);
-    lola('That\'s Rico\'s book, and the Señora wants it. His boys will know you have it before you\'re round the corner — bring it to the lock-up, and don\'t stop for anybody.', 7);
+    lola('Esse é o livro do Rico, e a Señora quer. Os homens dele vão saber que você tem antes de virar a esquina — leve ao depósito e não pare pra ninguém.', 7);
     updateCp();
     GAME.hud.missionObjective(objectiveText());
   }
@@ -2851,7 +2851,7 @@ GAME.missions = (function () {
       // bridges open, or the last when there is no work of hers left
       if (prev === undefined && LOLA[d.id] && !opened && !active.replay) lola(LOLA[d.id][1]);
       if (prev === undefined && RICO[d.id] && !active.replay) rico(RICO[d.id], 7);
-      if (opened) lola('The barriers are up — the bridges east are open. Isla Verde is across the water, and so is the rest of Rico.', 7);
+      if (opened) lola('As barreiras estão erguidas — as pontes para o leste abriram. Isla Verde fica do outro lado da água, e o resto do Rico também.', 7);
       // (the end of the story has its own last word: story.js, once the card is put away)
       if (opened) return cleanup();     // the bridges card takes the screen
       GAME.share.show({
@@ -3145,8 +3145,8 @@ GAME.missions = (function () {
     // a brand new save: she offers to show you around instead (guide.js)
     if (GAME.guide && GAME.guide.offer()) return;
     if (GAME.lola && GAME.lola.meet) GAME.lola.meet();   // (this is her hello)
-    lola('Lola here — I run the Señora\'s phones. You need work, she has work: the rings on your map are hers. ' +
-      (GAME.story && GAME.story.enabled ? 'The gold one is what she wants next.' : 'Start with a race, and win it.'), 9);
+    lola('Aqui é a Lola — cuido dos telefones da Señora. Você precisa de trabalho, ela tem: os anéis no seu mapa são dela. ' +
+      (GAME.story && GAME.story.enabled ? 'O dourado é o que ela quer agora.' : 'Comece por uma corrida, e vença.'), 9);
   }
 
   function update(dt) {

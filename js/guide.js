@@ -5,7 +5,7 @@
 //
 // Shown around, you are walked through one thing of each kind the town is
 // made of: a ride (a bike at the kerb, marked, with the button for whatever
-// you play on), a job (BEACH RUN, a few blocks in off the strip from where a
+// you play on), a job (VOLTA DA PRAIA, a few blocks in off the strip from where a
 // new game starts, so there is a drive to it — three drops instead of four, on a kinder
 // clock, because failing your first job is a bad first five minutes), and
 // what the money is for (CORTES CUTS, a short drive up into Las Colinas: a new look with the
@@ -139,7 +139,7 @@ GAME.guide = (function () {
     if (c && !c.spec.bike) return 'Get in the car under the arrow — ' + getIn();
     return 'Get on the bike under the arrow — ' + getIn();
   }
-  function title() { return story() ? 'BEACH RUN' : 'FIRST DAY'; }
+  function title() { return story() ? 'VOLTA DA PRAIA' : 'FIRST DAY'; }
   function toRing() {
     go('ring');
     hideArrow();
@@ -281,7 +281,7 @@ GAME.guide = (function () {
     backT = 1.4; backFaded = false; reachT = -1; reachHeat = false; xAsk = 0;
     GAME.hud.missionTimer(null);
     hideArrow();
-    GAME.hud.message('BEACH RUN — ' + why + ' Back to the Neon Tide.', 3.5);
+    GAME.hud.message('VOLTA DA PRAIA — ' + why + ' Back to the Neon Tide.', 3.5);
     if (GAME.player.state === 'alive') GAME.audio.sting('wasted');
     if (GAME.track) GAME.track('guide-back');
   }
@@ -319,7 +319,7 @@ GAME.guide = (function () {
     clearHud();
     step = null;
     begin(true);
-    say('Back out front of the Neon Tide. Teo\'s car is at the kerb — BEACH RUN, the ring\'s on your map. And this time don\'t keep her waiting.', 8);
+    say('Back out front of the Neon Tide. Teo\'s car is at the kerb — VOLTA DA PRAIA, the ring\'s on your map. And this time don\'t keep her waiting.', 8);
   }
 
   // ---------- her question ----------
@@ -355,7 +355,7 @@ GAME.guide = (function () {
     if (GAME.track) GAME.track('guide-offered');
     var me = GAME.cast ? GAME.cast.first('you') : 'Danny';
     say('Hi, ' + me + ' — welcome to the family. I\'m Lola. I run the Señora\'s phones from a switchboard on the harbour road: anything she wants from you comes through me, on this pager.', 9);
-    say('And she wants you working today. Six bars on the beach need their supplies before the lunch crowd — BEACH RUN. ' +
+    say('And she wants you working today. Six bars on the beach need their supplies before the lunch crowd — VOLTA DA PRAIA. ' +
       (usable(teoCar) ? 'Take Teo\'s car. ' : '') + 'The ring\'s on your map. Don\'t keep her waiting.', 9);
     begin(true);
   }
@@ -493,7 +493,7 @@ GAME.guide = (function () {
       if (GAME.keyPressed('KeyX')) {
         if (GAME.time < xAsk) { back('starting over.'); return; }
         xAsk = GAME.time + 3;
-        GAME.hud.message(K('KeyX') + ' again to start BEACH RUN over from the Neon Tide', 3);
+        GAME.hud.message(K('KeyX') + ' again to start VOLTA DA PRAIA over from the Neon Tide', 3);
       }
     }
 
@@ -530,7 +530,7 @@ GAME.guide = (function () {
       if (GAME.police.wanted > 0 && !saidHeat) { saidHeat = true; say('Lose the stars first — nobody starts a job with the heat on you.', 6); }
       if (ringAt && GAME.nav && !GAME.nav.dest && U.dist2(f.x, f.z, ringAt.x, ringAt.z) > 30 * 30) route(ringAt.x, ringAt.z);
       if (walkedOff(ringAt, 550)) {
-        if (held()) { nag('Wrong way, ' + (GAME.cast ? GAME.cast.first('you') : 'Danny') + '. The bars need their supplies — BEACH RUN, the ring on your map. The Señora\'s waiting on those takings.'); route(ringAt.x, ringAt.z); }
+        if (held()) { nag('Wrong way, ' + (GAME.cast ? GAME.cast.first('you') : 'Danny') + '. The bars need their supplies — VOLTA DA PRAIA, the ring on your map. The Señora\'s waiting on those takings.'); route(ringAt.x, ringAt.z); }
         else leave('Changed your mind? No problem — the job\'s on your map whenever you want it.');
       }
       return;
@@ -608,7 +608,7 @@ GAME.guide = (function () {
     get step() { return step; },
     // the way to the first ring, while its clock runs: the pause screen's
     // ABANDON takes you back to the club (hud.js, missions.abandon)
-    get activeJob() { return reaching() && backT < 0 && !(GAME.missions && GAME.missions.active) ? { def: { name: 'BEACH RUN' } } : null; },
+    get activeJob() { return reaching() && backT < 0 && !(GAME.missions && GAME.missions.active) ? { def: { name: 'VOLTA DA PRAIA' } } : null; },
     abandon: function () { if (!reaching() || backT >= 0) return false; back('starting over.'); return true; },
     // (headless) the clock to the ring, and a restart under way
     get reachTime() { return reachT; },

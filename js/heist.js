@@ -120,16 +120,16 @@ GAME.heist = (function () {
   // has been saving you for (scenes.js). Once said, a second go — after a
   // part that went wrong — goes straight in.
   var PITCH = { id: 'bigscore', shots: [{ set: 'tide', cast: ['celeste', 'you'], lines: [
-    ['celeste', 'Rico doesn\'t keep his money under a mattress. It sits in the Savings & Loan — on my strip — washed clean by a manager whose name is in his book.', 'smug'],
-    ['you', 'And it pays his men.', 'neutral'],
-    ['celeste', 'Every one of them. A Keller vault, a door nobody ever opened. Take what\'s behind it, and his crew walks.', 'smug'],
-    ['you', 'Nobody walks out of a bank with that.', 'worried'],
-    ['celeste', 'So we walk in first. Take a camera and case it: the front from across the street, then the vault, as a customer.', 'smug']] }] };
+    ['celeste', 'O Rico não guarda o dinheiro debaixo do colchão. Está na Savings & Loan — na minha orla — lavado por um gerente cujo nome consta no livro dele.', 'smug'],
+    ['you', 'E paga os homens dele.', 'neutral'],
+    ['celeste', 'Todos eles. Um cofre Keller, uma porta que ninguém nunca abriu. Pegue o que está atrás dela, e a turma dele se espalha.', 'smug'],
+    ['you', 'Ninguém sai de um banco com isso.', 'worried'],
+    ['celeste', 'Então entramos primeiro. Pegue uma câmera e estude o lugar: a fachada do outro lado da rua, e depois o cofre, como cliente.', 'smug']] }] };
   // and Benny, the first time he gets in your car: no cut, just his say
   var BENNY = { id: 'benny', shots: [{ set: null, lines: [
-    ['benny', 'The Señora\'s friend? Nice car. Don\'t talk while I\'m thinking.', 'smug'],
-    ['you', 'I didn\'t say anything.', 'surprised'],
-    ['benny', 'You were thinking about it. Drive.', 'stern']] }] };
+    ['benny', 'Amiga da Señora? Carro bonito. Não fale enquanto eu penso.', 'smug'],
+    ['you', 'Eu não disse nada.', 'surprised'],
+    ['benny', 'Você estava pensando. Dirija.', 'stern']] }] };
   function begin() {
     if (job || !offered()) return false;
     var p = P(), M = GAME.missions;
@@ -138,9 +138,9 @@ GAME.heist = (function () {
     if (n === 0 && !prefs().pitched && GAME.scenes &&
         GAME.scenes.play(PITCH, function () { prefs().pitched = true; GAME.save(); begin(); })) return true;
     job = { step: n, t: 0, phase: '', target: null, bits: [], t0: GAME.time };
-    GAME.hud.missionStart('THE BIG SCORE — ' + STEPS[n], '');
+    GAME.hud.missionStart('O GRANDE GOLPE — ' + STEPS[n], '');
     GAME.audio.pickup();
-    if (GAME.track) GAME.track('heist-' + n, 'The Big Score started: ' + STEPS[n]);
+    if (GAME.track) GAME.track('heist-' + n, 'O Grande Golpe iniciado: ' + STEPS[n]);
     [caseBegin, earBegin, wheelsBegin, jobBegin][n](job);
     return true;
   }
@@ -162,10 +162,10 @@ GAME.heist = (function () {
   function done(line) {
     var n = job.step, s = prefs();
     s.step = n + 1;
-    if (GAME.track) GAME.track('heist-passed-' + n, 'The Big Score passed: ' + STEPS[n]);
+    if (GAME.track) GAME.track('heist-passed-' + n, 'O Grande Golpe concluído: ' + STEPS[n]);
     GAME.audio.sting('win');
     if (GAME.haptics && GAME.haptics.win) GAME.haptics.win();
-    say('THE BIG SCORE — ' + STEPS[n] + ': FEITO' + (line ? '  ·  ' + line : ''), 5);
+    say('O GRANDE GOLPE — ' + STEPS[n] + ': FEITO' + (line ? '  ·  ' + line : ''), 5);
     GAME.save();
     tidy();
     var next = [
@@ -176,9 +176,9 @@ GAME.heist = (function () {
     if (next) lola(next, 9);
   }
   function fail(reason) {
-    if (GAME.track) GAME.track('heist-failed-' + job.step, 'The Big Score failed: ' + STEPS[job.step]);
+    if (GAME.track) GAME.track('heist-failed-' + job.step, 'O Grande Golpe falhou: ' + STEPS[job.step]);
     GAME.audio.sting('wasted');
-    say('THE BIG SCORE — ' + STEPS[job.step] + ' cancelado: ' + reason + '  ·  ligue para Lola e tente de novo', 4.5);
+    say('O GRANDE GOLPE — ' + STEPS[job.step] + ' cancelado: ' + reason + '  ·  ligue para Lola e tente de novo', 4.5);
     tidy();
   }
   function abandon() {
@@ -247,9 +247,9 @@ GAME.heist = (function () {
       if (j.ped && car && land(car) && dist(car.pos, j.ped.pos.x, j.ped.pos.z) < 12 && Math.abs(car.speed) < 2) {
         j.phase = 'board'; j.car = car;
         if (!prefs().bennyMet && GAME.scenes && GAME.scenes.play(BENNY)) prefs().bennyMet = true;
-        else say('BENNY: "The Señora\'s friend? Nice car. Don\'t talk while I\'m thinking."', 3.5);
+        else say('BENNY: "Amiga da Señora? Carro bonito. Não fale enquanto eu penso."', 3.5);
       } else if (j.ped && car && !land(car) && dist(car.pos, j.ped.pos.x, j.ped.pos.z) < 20 && !j.told) {
-        j.told = true; say('BENNY: "In that? Four wheels, kid."', 2.5);
+        j.told = true; say('BENNY: "Nisso? Quatro rodas, garoto."', 2.5);
       }
       return;
     }
@@ -343,7 +343,7 @@ GAME.heist = (function () {
       if (!j.car && dist(f, LOCKUP.x, LOCKUP.z) < 60) j.car = spawnRide(j);
       if (j.car && p.inCar && p.car === j.car) {
         j.phase = 'drive';
-        say('BENNY: "Bags are in the back. So am I. Drive normal."', 3);
+        say('BENNY: "As sacolas estão atrás. Eu também. Dirija normal."', 3);
         objective('À Savings & Loan. Estacione na frente.');
         target(b.at.x, b.at.z);
       } else if (j.car && dist(f, LOCKUP.x, LOCKUP.z) < 30) objective('Entre. Benny está atrás.');
@@ -486,12 +486,12 @@ GAME.heist = (function () {
     prefs().car = null;
     GAME.audio.sting('win');
     if (GAME.haptics && GAME.haptics.win) GAME.haptics.win();
-    say('THE BIG SCORE  +$' + PAY.toLocaleString() + '  ·  Benny conta duas vezes.', 6);
+    say('O GRANDE GOLPE  +$' + PAY.toLocaleString() + '  ·  Benny conta duas vezes.', 6);
     GAME.save();
     if (GAME.herald) GAME.herald.front('heist', { alarm: j.alarm });
     if (GAME.share && GAME.share.show) {
       GAME.share.show({
-        slug: 'big-score', eyebrow: 'Costa Rosa · 1986', title: 'THE BIG SCORE', subtitle: 'A Savings & Loan, esvaziada',
+        slug: 'big-score', eyebrow: 'Costa Rosa · 1986', title: 'O GRANDE GOLPE', subtitle: 'A Savings & Loan, esvaziada',
         accent: '#e8c86a',
         stats: [
           { label: 'Levantado', value: '$' + PAY.toLocaleString() },
@@ -500,17 +500,17 @@ GAME.heist = (function () {
         ]
       });
     }
-    if (GAME.track) GAME.track('heist-done', 'The Big Score passed: ' + STEPS[3]);
+    if (GAME.track) GAME.track('heist-done', 'O Grande Golpe concluído: ' + STEPS[3]);
     tidy();
     // in the story, it is Rico's money — and the police were there too soon
     if (GAME.story && GAME.story.enabled && GAME.story.next() === 'heist') {
-      GAME.hud.pager('BENNY', 'Somebody called it in before we were through the door, kid. Ask yourself who knew.', 9);
-      GAME.hud.pager('LOLA', 'Rico\'s men don\'t get paid this week. Most of them stop working for him.', 7);
-      GAME.hud.pager('TEO', 'Benny\'s opened safes for Rico too, you know. Just saying.', 7);
+      GAME.hud.pager('BENNY', 'Alguém ligou antes de atravessarmos a porta, garoto. Pense em quem sabia.', 9);
+      GAME.hud.pager('LOLA', 'Os homens do Rico não recebem esta semana. A maioria para de trabalhar para ele.', 7);
+      GAME.hud.pager('TEO', 'O Benny também abriu cofres para o Rico, sabia? Só dizendo.', 7);
       GAME.story.advance('heist');
       return;
     }
-    lola('Nobody in this town ever did that. Nobody. Go somewhere warm for a while — and call me when you\'re back.', 9);
+    lola('Ninguém nesta cidade já fez isso. Ninguém. Vá para algum lugar quente por um tempo — e me ligue quando voltar.', 9);
   }
 
   // ---------- each tick ----------
@@ -540,7 +540,7 @@ GAME.heist = (function () {
     if (enabled && !nudged && offered() && !prefs().told && !(GAME.story && GAME.story.enabled) && !job && P().state === 'alive' && !(GAME.missions && GAME.missions.active) &&
         !(GAME.strangers && GAME.strangers.busy) && GAME.police.wanted === 0) {
       nudged = true; prefs().told = true; GAME.save();
-      lola('Ei, você — a Señora tem algo maior que um anel no mapa. Ligue para mim — THE BIG SCORE.', 8);
+      lola('Ei, você — a Señora tem algo maior que um anel no mapa. Ligue para mim — O GRANDE GOLPE.', 8);
     }
     if (!job) return;
     job.t += dt;
@@ -549,7 +549,7 @@ GAME.heist = (function () {
     if (GAME.keyPressed('KeyX')) {
       if (GAME.time < abandonAsk) { abandon(); return; }
       abandonAsk = GAME.time + 3;
-      say((GAME.controls ? GAME.controls.label('KeyX') : 'X') + ' de novo para desistir de THE BIG SCORE', 3);
+      say((GAME.controls ? GAME.controls.label('KeyX') : 'X') + ' de novo para desistir de O GRANDE GOLPE', 3);
     }
     [caseStep, earStep, wheelsStep, jobStep][job.step](job, dt);
     stepRoute(dt);
@@ -591,7 +591,7 @@ GAME.heist = (function () {
     if (n >= STEPS.length) return ' A porta nova do cofre ainda está encomendada.';
     if (!offered()) return GAME.story && GAME.story.enabled ? ' Rico guarda dinheiro aqui. A Señora sabe.'
       : ' A Lola tem planos para esse cofre: quando as pontes para Isla Verde abrirem, ela liga para você.';
-    return ' O grande golpe da Señora, e quem toca é a Lola — ' + (n === 0 ? 'pergunte a ela (' + ask + ', THE BIG SCORE) para começar.' : 'o próximo é ' + STEPS[n] + ' (' + ask + ', THE BIG SCORE).');
+    return ' O grande golpe da Señora, e quem toca é a Lola — ' + (n === 0 ? 'pergunte a ela (' + ask + ', O GRANDE GOLPE) para começar.' : 'o próximo é ' + STEPS[n] + ' (' + ask + ', THE BIG SCORE).');
   }
   function board() {
     var n = step(), lines = STEPS.map(function (s, i) { return (i < n ? '✓ ' : i === n ? '▶ ' : '· ') + s; }).join('   ');

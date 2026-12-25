@@ -649,8 +649,8 @@ GAME.city = (function () {
 
   var SIGN_TEXTS = ['CLUB FLAMINGO', 'HOTEL MIRAJE', "ROXY'S", 'EL DORADO', 'NEON PALMS', 'TIKI LOUNGE',
     'LA SIRENA', 'STARDUST', 'CASA AZUL', 'VOLTAGE', 'PINK IGUANA', 'INFERNO ROOM',
-    'COCKTAILS', 'ARCADE', 'HOTEL RIVIERA', 'PALM COURT', 'DISCO 2000', 'MOTEL LUNA',
-    'RESPRAY', 'HOSPITAL', 'POLICE', 'AXIS TOWER', 'COSTA ROSA PIER', 'FUN FAIR',
+    'COQUETÉIS', 'FLIPERAMA', 'HOTEL RIVIERA', 'PALM COURT', 'DISCO 2000', 'MOTEL LUNA',
+    'REPINTURA', 'HOSPITAL', 'POLÍCIA', 'AXIS TOWER', 'PIER DE COSTA ROSA', 'PARQUE DE DIVERSÕES',
     // Isla Verde keeps its own names; appended, so every index above still holds
     'SUNNY SCOOPS', 'EL FARO', 'PUERTO DORADO', 'MARINA VERDE', 'MIRADOR',
     'CASA DEL SOL', 'BAHIA CLUB', 'VERDE MOTORS',
@@ -661,9 +661,9 @@ GAME.city = (function () {
     // storefronts — the shops are real buildings with their names in lights
     // (slots consumed by js/shops.js; keep this order in sync with SIGN_SLOT there)
     'ROSA HARDWARE', 'VERDE HARDWARE', 'THREADS', 'CORTES CUTS',
-    'GRAN ROSA MOTORS', 'THE LUCKY GULL', 'DOCKSIDE FLAT', 'STRIP CONDO', 'MARINA VILLA',
+    'GRAN ROSA MOTORS', 'THE LUCKY GULL', 'APARTAMENTO DO PORTO', 'CONDO DA ORLA', 'VILLA DA MARINA',
     // civic lettering for the landmark dressing (43, 44)
-    'EMERGENCY', 'DEPARTURES',
+    'EMERGÊNCIA', 'PARTIDAS',
     // the bank on the strip (45: shops.js SIGN_SLOT)
     'SAVINGS & LOAN',
     // the cab firm on Isla Verde (46)
@@ -684,8 +684,8 @@ GAME.city = (function () {
     for (var i = 0; i < SIGN_TEXTS.length; i++) {
       var col = i % 2, row = Math.floor(i / 2);
       var x = col * 512, y = row * ROW;
-      var color = SIGN_TEXTS[i] === 'HOSPITAL' || SIGN_TEXTS[i] === 'EMERGENCY' ? '#ff6a6a'
-        : SIGN_TEXTS[i] === 'POLICE' ? '#5aa0ff' : SIGN_COLORS[i % SIGN_COLORS.length];
+      var color = SIGN_TEXTS[i] === 'HOSPITAL' || SIGN_TEXTS[i] === 'EMERGÊNCIA' ? '#ff6a6a'
+        : SIGN_TEXTS[i] === 'POLÍCIA' ? '#5aa0ff' : SIGN_COLORS[i % SIGN_COLORS.length];
       g.save();
       g.font = 'italic 900 ' + FONT + 'px "Segoe UI", Arial, sans-serif';
       g.textAlign = 'center'; g.textBaseline = 'middle';

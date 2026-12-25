@@ -111,10 +111,10 @@
 //       is a voice on its own side; people murmur only when they are about;
 //       a car's cabin and a room muffle it all; the island has crickets at
 //       night and the sea has gulls by day; an overlay silences it.
-//   5q. LOLA'S FIRST DAY — a fresh save is asked whether it wants showing
+//   5q. LOLA'S PRIMEIRO DIA — a fresh save is asked whether it wants showing
 //       around (closing her is no, and says the island is shut; a save with
 //       a job done is never asked); shown around, a parked car is marked, the
-//       ring is routed, BEACH RUN runs kinder (three drops, 150 s) and a
+//       ring is routed, VOLTA DA PRAIA runs kinder (three drops, 150 s) and a
 //       failure or a retry stays kind; paid, she waits out the card and sends
 //       you to CORTES CUTS, and after the chair the wider picture; driving
 //       off or abandoning lets you go, and her menu has the way back.
@@ -134,7 +134,7 @@
 //       a slipped four-star manhunt does too, a bust does not). Six
 //       strangers on the mainland pavements ask a favour each, six more on
 //       Isla Verde once the bridges open, and Lola counts them.
-//   5t. THE BIG SCORE — once the bridges open, Lola's job on the strip's
+//   5t. THE O GRANDE GOLPO — once the bridges open, Lola's job on the strip's
 //       Savings & Loan, part by part: the camera (front and vault), Benny
 //       from the marina, a Vulture GT through the paint shop (which sends a
 //       car out another colour), and the job — hands up, the floor kept or
@@ -149,7 +149,7 @@
 //       depot sits in the Shops & property row, and its solo.
 //   5w. UNDER A BRIDGE — a boat crossing under a span keeps the camera under
 //       the girder, level or looked steeply up.
-//   5x. LOOSE ENDS — the target's car is locked (F rattles it, and he goes);
+//   5x. PONTAS SOLTAS — the target's car is locked (F rattles it, and he goes);
 //       boxed in across the road he gets out of it; hurt, he shoots out of
 //       the window; bailed, he is on foot with a gun and the job waits on
 //       him; down, the ledger is on him; taken, Rico's men come for it in a
@@ -319,7 +319,7 @@
 //      back to the gate, and a win that pays.
 //  27. ROUTES         — the route line stops at the destination: never on to
 //      the next corner and back, nor back to the one behind you first.
-//  28. FIRST DAY II   — Lola comes to you to say well done after the first
+//  28. PRIMEIRO DIA II   — Lola comes to you to say well done after the first
 //      pay, and outside the barber's to offer THREADS; no radio ads in a
 //      job; a shop you own is on the house; a door mat by your parked car
 //      takes you in.
@@ -3566,7 +3566,7 @@ function withTimeout(p, ms) {
       var rp = C.nearestRoadPoint(d.start.x, d.start.z);
       return Math.hypot(rp.x - d.start.x, rp.z - d.start.z) > 3.6;
     }).map(function (d) { return d.id; });
-    // and driving up to BEACH RUN's in a van starts it
+    // and driving up to VOLTA DA PRAIA's in a van starts it
     var d = GAME.missions.DEFS.filter(function (x) { return x.id === 'courier2'; })[0];
     var rp = C.nearestRoadPoint(d.start.x, d.start.z);
     var ax = rp.axis === 'z' ? 0 : 1;   // along the road
@@ -3657,7 +3657,7 @@ function withTimeout(p, ms) {
     return r;
   });
   check('playtest: every job you start in a vehicle is in reach of the road', pt.far.length === 0, JSON.stringify(pt.far));
-  check('playtest: drive up to BEACH RUN in a van and it starts', pt.courierStarted);
+  check('playtest: drive up to VOLTA DA PRAIA in a van and it starts', pt.courierStarted);
   check('playtest: walking up to a car says you can get in', pt.prompt);
   check('playtest: a quick tap of F between frames still gets you in', pt.tapped);
   check('playtest: a nudge into a wall does not dent the car', pt.nudge <= 3, pt.nudge + ' hp');
@@ -8527,7 +8527,7 @@ function withTimeout(p, ms) {
       pages.length = 0;
       L.choose(/ME ENSINA O BÁSICO/); ff(0.3);
       r.ride = { step: G.step, car: !!G.car, bike: !!(G.car && G.car.spec.bike), hud: hud(), near: G.car ? Math.round(Math.hypot(G.car.pos.x - P.pos.x, G.car.pos.z - P.pos.z)) : -1,
-        islandTease: pages.some(function (t) { return /Isla Verde/.test(t) && /shut/.test(t) && !/four/.test(t); }) };
+        islandTease: pages.some(function (t) { return /Isla Verde/.test(t) && /fechado/.test(t) && !/quatro/.test(t); }) };
       GAME.isTouch = true; r.touchWords = G.now(); GAME.isTouch = keepTouch;
       // --- in the car: off to the ring, on the map ---
       GAME.test.enterNearestCar(G.car); ff(1.5);
@@ -8582,14 +8582,14 @@ function withTimeout(p, ms) {
       r.waitsInside = G.step === 'counter';
       GAME.interiors.leave(); ff(1.5);
       var threads = S.locations().filter(function (l) { return l.kind === 'dress'; })[0];
-      r.threads = { step: G.step, asked: L.isOpen && L.options().some(function (o) { return /MARK THREADS/.test(o); }) && L.options().some(function (o) { return /EXPLORE/.test(o); }),
+      r.threads = { step: G.step, asked: L.isOpen && L.options().some(function (o) { return /MARQUE AS INSTRUÇÕES/.test(o); }) && L.options().some(function (o) { return /EXPLORE/.test(o); }),
         line: pages.some(function (t) { return /THREADS/.test(t); }) };
-      if (L.isOpen) L.choose(/MARK THREADS/);
+      if (L.isOpen) L.choose(/MARQUE AS INSTRUÇÕES/);
       ff(0.3);
       nd = GAME.nav && GAME.nav.dest;
       r.done = { step: G.step, pref: GAME.prefs.guide, paid: cash0 - P.cash, hud: hud(),
         threadsRouted: !!nd && Math.hypot(nd.x - threads.at.x, nd.z - threads.at.z) < 2,
-        pointers: pages.some(function (t) { return /races, rampages and takedowns/.test(t) && /four/.test(t) && /stunt jump/.test(t); }) };
+        pointers: pages.some(function (t) { return /corridas, devastações e derrubadas/.test(t) && /quatro/.test(t) && /saltos/.test(t); }) };
       L.open(); r.ropesAfter = L.options().some(function (o) { return /ME ENSINA O BÁSICO/.test(o); }); L.close();
       settle();
       // --- walking off part way lets you go, with the way back ---
@@ -8599,7 +8599,7 @@ function withTimeout(p, ms) {
       GAME.test.enterNearestCar(G.car); ff(1.5);
       pages.length = 0;
       GAME.test.teleport(-300, -300); ff(0.6);
-      r.wandered = { step: G.step, pref: GAME.prefs.guide, line: pages.some(function (t) { return /SHOW ME THE ROPES/.test(t); }) };
+      r.wandered = { step: G.step, pref: GAME.prefs.guide, line: pages.some(function (t) { return /SHOW ME A ROTA/.test(t); }) };
       settle();
       // --- and so does abandoning the run ---
       GAME.test.teleport(356, 40); ff(0.5);
@@ -8610,16 +8610,16 @@ function withTimeout(p, ms) {
       var started = !!M.active;
       M.abandon(); ff(0.3);
       r.abandoned = { started: started, step: G.step, pref: GAME.prefs.guide };
-      // --- outside her day, BEACH RUN is BEACH RUN ---
+      // --- outside her day, VOLTA DA PRAIA is VOLTA DA PRAIA ---
       r.untouched = G.jobFor(courier) === courier;
       // --- and once the island is open, she says so instead of teasing it ---
       GAME.isla.setOpen(true);
       GAME.prefs.guide = 'left'; pages.length = 0;
       G.begin(); ff(0.3);
-      r.openIsland = { tease: pages.some(function (t) { return /shut/.test(t); }) };
+      r.openIsland = { tease: pages.some(function (t) { return /trancado/.test(t); }) };
       settle();
       G.skip(); ff(0.2);
-      r.openIsland.skipTease = pages.some(function (t) { return /shut/.test(t); });
+      r.openIsland.skipTease = pages.some(function (t) { return /trancado/.test(t); });
     } finally {
       GAME.hud.pager = pg0; GAME.hud.message = ms0;
       if (G.step) G.skip();
@@ -8636,15 +8636,15 @@ function withTimeout(p, ms) {
     return r;
   });
   check('guide: a fresh save is asked — show me around, or find my own way', gd.asked &&
-    gd.choices.length === 2 && /SHOW ME AROUND/.test(gd.choices[0]) && /OWN WAY/.test(gd.choices[1]), JSON.stringify(gd.choices));
+    gd.choices.length === 2 && /ME MOSTRE POR AQUI/.test(gd.choices[0]) && /MEU CAMINHO/.test(gd.choices[1]), JSON.stringify(gd.choices));
   check('guide: closing her is finding your own way, told the island is shut, and the old hints keep quiet',
     gd.skipped && !!gd.skipLine && gd.oldHints === 0, JSON.stringify({ skipped: gd.skipped, line: gd.skipLine, oldHints: gd.oldHints }));
   check('guide: a save with a job done is not asked, and keeps the old welcome', !gd.oldSave.asked && gd.oldSave.welcome, JSON.stringify(gd.oldSave));
-  check('guide: SHOW ME THE ROPES on her menu starts it: a bike marked close by, the button named',
-    gd.ropesOnMenu && gd.ride.step === 'ride' && gd.ride.car && gd.ride.bike && gd.ride.near < 100 && /Get on the bike/.test(gd.ride.hud) && gd.ride.islandTease &&
+  check('guide: SHOW ME A ROTA on her menu starts it: a bike marked close by, the button named',
+    gd.ropesOnMenu && gd.ride.step === 'ride' && gd.ride.car && gd.ride.bike && gd.ride.near < 100 && /Suba na moto/.test(gd.ride.hud) && gd.ride.islandTease &&
     /ENTER/.test(gd.touchWords), JSON.stringify({ menu: gd.ropesOnMenu, ride: gd.ride, touch: gd.touchWords }));
   check('guide: in the car, the ring is routed on the map', gd.ring.step === 'ring' && gd.ring.routed && /ring/.test(gd.ring.hud), JSON.stringify(gd.ring));
-  check('guide: the ring starts BEACH RUN made kinder — three drops, 150 s — and leaves the real one alone',
+  check('guide: the ring starts VOLTA DA PRAIA made kinder — three drops, 150 s — and leaves the real one alone',
     gd.job && gd.job.id === 'courier2' && gd.job.drops === 3 && gd.job.time === 150 && gd.job.sameJob && gd.job.step === 'job' && gd.realJobUntouched,
     JSON.stringify(gd.job));
   check('guide: a failed run goes back to the ring, and a retry is the same kinder run',
@@ -8661,7 +8661,7 @@ function withTimeout(p, ms) {
     JSON.stringify({ done: gd.done, ropesAfter: gd.ropesAfter }));
   check('guide: driving off lets you go, with the way back', gd.wandered.step === null && gd.wandered.pref === 'left' && gd.wandered.line, JSON.stringify(gd.wandered));
   check('guide: so does abandoning the run', gd.abandoned.started && gd.abandoned.step === null && gd.abandoned.pref === 'left', JSON.stringify(gd.abandoned));
-  check('guide: outside her day BEACH RUN is untouched', gd.untouched);
+  check('guide: outside her day VOLTA DA PRAIA is untouched', gd.untouched);
   check('guide: with the island open she does not call it shut', !gd.openIsland.tease && !gd.openIsland.skipTease, JSON.stringify(gd.openIsland));
 
   // ---------- 5r: out on the water ----------
@@ -9250,7 +9250,7 @@ function withTimeout(p, ms) {
     // boardStep): drive off first and they stop and wait
     function boarded() { for (var b = 0; b < 600 && K.job && K.job.boarding; b++) ff(1 / 30); }
     // (and any ring the car was stood in when a favour ended — VINCE's
-    // lock-up is a random spot, and once it was NIGHT MAIL's ring, whose
+    // lock-up is a random spot, and once it was CORREIO NOTURNO's ring, whose
     // run then went on into every group after this one)
     function off() { if (L.isOpen) L.close(); if (P.inCar) GAME.exitCar(); if (M.active) M.abandon(); GAME.police.clearWanted(); ff(0.3); }
     function near(id) { var q = K.people().filter(function (p) { return p.def.id === id; })[0]; GAME.test.teleport(q.at.x + 20, q.at.z); ff(0.4); return q; }
@@ -9495,7 +9495,7 @@ function withTimeout(p, ms) {
     }
     return r;
   });
-  // (and Lola's own spot outside the lock-up for AFTER HOURS, the story's: not one of the twelve)
+  // (and Lola's own spot outside the lock-up for FORA DO HORÁRIO, the story's: not one of the twelve)
   check('strangers: twelve of them, both islands, on the pavement, off every road and clear of the walls',
     sg.spots.filter(function (s) { return !s.story; }).length === 12 && sg.spots.every(function (s) { return s.road >= 6.6 && s.clear; }), JSON.stringify(sg.spots));
   check('strangers: come near and one is there, marked, and on the radar', sg.there.ped && sg.there.mark && sg.there.blip, JSON.stringify(sg.there));
@@ -9689,7 +9689,7 @@ function withTimeout(p, ms) {
   if (hz.error) hz = Object.assign({ shut: {}, caseAway: {}, caseDone: {}, benny: {}, earDone: {}, unpainted: {}, paint: {}, wheelsDone: {}, walkedOut: {}, floor: {}, bags: {}, street: {}, payday: {}, abandoned: {} }, hz);
   check('heist: a Savings & Loan on the strip, with a vault inside', hz.bank.there && hz.bank.room && hz.bank.vault, JSON.stringify(hz.bank));
   check('heist: not before the bridges open', !hz.shut.offered && !hz.shut.began, JSON.stringify(hz.shut));
-  check('heist: then Lola has THE BIG SCORE on her menu, and the first part to go and do', hz.menu && /Savings & Loan/.test(hz.board) && !!hz.boardNext && hz.caseOn, JSON.stringify({ menu: hz.menu, next: hz.boardNext, on: hz.caseOn }));
+  check('heist: then Lola has THE O GRANDE GOLPO on her menu, and the first part to go and do', hz.menu && /Savings & Loan/.test(hz.board) && !!hz.boardNext && hz.caseOn, JSON.stringify({ menu: hz.menu, next: hz.boardNext, on: hz.caseOn }));
   check('heist: CASE IT — a picture of the wrong way is no use; the front, and the vault inside, are',
     !hz.caseAway.front && hz.caseFront && hz.caseDone.step === 1 && !hz.caseDone.busy && /FEITO/.test(hz.caseDone.msg) && hz.caseDone.page, JSON.stringify({ away: hz.caseAway, front: hz.caseFront, why: hz.frontWhy, done: hz.caseDone }));
   check('heist: THE EAR — Benny waits by the marina on Isla Verde, gets in, and is taken to the lock-up',
@@ -9929,7 +9929,7 @@ function withTimeout(p, ms) {
   check('bridge camera: and looked steeply up, it is still held under it',
     bc.up.under >= 2 && bc.up.worst < 0, JSON.stringify({ deck: bc.deck, up: bc.up }));
 
-  // ---------- 5x: LOOSE ENDS — a takedown with some fight in it ----------
+  // ---------- 5x: PONTAS SOLTAS — a takedown with some fight in it ----------
   // F at the target's window pulled him out and that was the job: no chase,
   // no pushback, nobody firing. Now his car is locked and he drives like a
   // man on the run; hurt, he shoots back; out of it, he has a gun; and the
@@ -12567,7 +12567,7 @@ function withTimeout(p, ms) {
     r.retryNoScene = S.played === played1 && !S.active;
     if (M.active) M.failActive('test');
     GAME.test.fastForward(0.3);
-    // Esc cuts it short, and the job still starts (HARBOUR HAVOC: side work
+    // Esc cuts it short, and the job still starts (CAOS NO PORTO: side work
     // like UPTOWN HAVOC has a pager line and no scene now)
     var def2 = M.DEFS.filter(function (d) { return d.id === 'rampage1'; })[0];
     GAME.test.teleport(def.start.x + 30, def.start.z);
@@ -12642,7 +12642,7 @@ function withTimeout(p, ms) {
   // A story job's own part won is the first act of several (missions.js
   // ACTS): Rico's men come for you after a rampage, a crew waits round the
   // corner from the warehouses, the collector's bag goes back to the lock-up,
-  // and HIGH TIDE's Rico bails out of his pickup for a stand on the marina.
+  // and MARÉ ALTA's Rico bails out of his pickup for a stand on the marina.
   // A run that fails in a later act retries from the top.
   var acts = await page.evaluate(function () {
     var M = GAME.missions, P = GAME.player, r = {};
@@ -12750,7 +12750,7 @@ function withTimeout(p, ms) {
       if (to) { GAME.test.teleport(to[0], to[1]); GAME.test.fastForward(0.5); }
       r.h0done = !M.active && bests.hit0 !== undefined;
       if (GAME.share && GAME.share.hide) GAME.share.hide();
-      // HIGH TIDE: Rico bails, and it ends on the marina with him in it
+      // MARÉ ALTA: Rico bails, and it ends on the marina with him in it
       GAME.isla.setOpen(true); GAME.test.fastForward(0.3);
       board();
       r.h2 = walkIn(def('hit2'));
@@ -12798,14 +12798,14 @@ function withTimeout(p, ms) {
   check('acts: and they wait on the pavement, not in the traffic', acts.r1offRoad, JSON.stringify(acts));
   check('acts: and with all of them down, it is passed', acts.r1done, JSON.stringify(acts));
   check('acts: the collector drops his bag, and the bag goes to the lock-up', acts.h0act === 'grab' && acts.h0act2 === 'deliver' && acts.h0lockup && acts.h0done, JSON.stringify(acts));
-  check('acts: HIGH TIDE — Rico bails out of the pickup and runs, he does not fight in the street',
+  check('acts: MARÉ ALTA — Rico bails out of the pickup and runs, he does not fight in the street',
     acts.h2 && acts.h2act === 'crew' && acts.h2streetFree, JSON.stringify(acts));
   check('acts: and makes his stand on the marina, with Manny and his men', acts.h2marina >= 0 && acts.h2marina < 60 && acts.h2men >= 5 && acts.h2rico, JSON.stringify(acts));
-  check('acts: and with them down, HIGH TIDE is passed', acts.h2done, JSON.stringify(acts));
+  check('acts: and with them down, MARÉ ALTA is passed', acts.h2done, JSON.stringify(acts));
 
   // ---------- 17: gangs and turf ----------
   // Lola's people stand about the strip in pink; Rico's crew holds the
-  // harbour in plum and black until LOOSE ENDS, and Puerto Dorado until HIGH
+  // harbour in plum and black until PONTAS SOLTAS, and Puerto Dorado until HIGH
   // TIDE. After the warehouses his men draw on sight; before, they are only a
   // colour on the corner. The two sides go at each other, and never at their
   // own.
@@ -13697,7 +13697,7 @@ function withTimeout(p, ms) {
       r.out = { scene: GAME.scenes.active, step: G.step, threads: false, cut: cut, first: ((GAME.scenes.line || {}).text || '') };
       P.cash = cash0;
       for (var j = 0; j < 40 && GAME.scenes.active; j++) { if (/THREADS/.test((GAME.scenes.line || {}).text || '')) r.out.threads = true; GAME.scenes.advance(); ff(0.3); GAME.scenes.advance(); ff(0.1); }
-      r.out.asked = L.isOpen && L.options().some(function (o) { return /MARK THREADS/.test(o); });
+      r.out.asked = L.isOpen && L.options().some(function (o) { return /MARQUE AS INSTRUÇÕES/.test(o); });
       if (L.isOpen) L.choose(/EXPLORE/);
       ff(0.3);
       r.out.done = G.step === null && GAME.prefs.guide === 'done';
@@ -14513,7 +14513,7 @@ function withTimeout(p, ms) {
       }
       r.told = { lola: /Sou a Lola/.test(said), year: /1986/.test(said), hoods: /Centro Alto/.test(said) && /Puerto Viejo/.test(said) && /Las Colinas/.test(said),
         island: /Isla Verde/.test(said), gangs: /Rico Salazar/.test(said) && /roxo e preto/.test(said), law: /polícia/.test(said), askAgain: /COSTA ROSA/.test(said) };
-      r.thenOffer = L.isOpen && L.options().some(function (o) { return /SHOW ME AROUND/.test(o); });
+      r.thenOffer = L.isOpen && L.options().some(function (o) { return /ME MOSTRE POR AQUI/.test(o); });
       if (L.isOpen) L.choose(/OWN WAY/);
       ff(0.3);
       // and any time after, to read: every part, following the story
@@ -15854,7 +15854,7 @@ function withTimeout(p, ms) {
   // ---------- 55: the story is a chain ----------
   // Every ring was out from the first minute, in any order, as often as you
   // liked: four of anything (or every stunt jump) opened the bridges, and
-  // HIGH TIDE — Rico's last stand — could be the first real job you took,
+  // MARÉ ALTA — Rico's last stand — could be the first real job you took,
   // and the tenth time he died. The story is a chain now (story.js): a new
   // game opens on the plane in with Teo (prologue.js), one gold ring is out
   // at a time, each is played once, the bridges open with it and only with
@@ -16145,7 +16145,7 @@ function withTimeout(p, ms) {
       GAME.prologue.reset(); Sy.step = 'courier2'; ff(0.5);
       // --- one ring out: the story's next, in gold
       r.first = named();
-      // --- the first day: until BEACH RUN is in, the city keeps its side
+      // --- the first day: until VOLTA DA PRAIA is in, the city keeps its side
       // business to itself (the security van on its rounds paged a new
       // player on the drive in with Teo). All of it asked, then again after.
       var hold = function () {
@@ -16192,10 +16192,10 @@ function withTimeout(p, ms) {
       GAME.prefs.stunts = { found: {}, rewarded: true, v: 2 };
       I.syncUnlock();
       r.jumpsShut = !I.isOpen();
-      Sy.step = 'villa';   // past FRIENDS IN HIGH PLACES
+      Sy.step = 'villa';   // past AMIGOS NO PODER
       I.syncUnlock();
       r.storyOpens = I.isOpen();
-      // --- with them open, HIGH TIDE is not the island's first job
+      // --- with them open, MARÉ ALTA is not the island's first job
       Sy.step = 'race3'; GAME.bests = {};
       r.island = { climb: out('race3'), tide: out('hit2'), score: GAME.heist.offered() };
       Sy.step = 'heist'; r.island.scoreLater = GAME.heist.offered();
@@ -16230,15 +16230,15 @@ function withTimeout(p, ms) {
     function out(id) { var d = M.DEFS.filter(function (x) { return x.id === id; })[0]; return named().some(function (n) { return n.replace('*', '') === d.name; }); }
     function def(id) { return M.DEFS.filter(function (x) { return x.id === id; })[0]; }
     try {
-      // --- FRIENDS IN HIGH PLACES: the picture, the film home — and the bridges
+      // --- AMIGOS NO PODER: the picture, the film home — and the bridges
       I.setOpen(false);
       Sy.step = 'vega';
       r.vega = { parts: play('vega'), next: Sy.next(), open: I.isOpen() };
-      // --- VILLA SALAZAR and THE RAT
+      // --- VILLA SALAZAR and O RATO
       r.villa = { parts: play('villa'), next: Sy.next() };
       Sy.step = 'rat';
       r.rat = { parts: play('rat'), next: Sy.next() };
-      // --- HIGH TIDE, once: passed, its ring is gone, and the villa is yours
+      // --- MARÉ ALTA, once: passed, its ring is gone, and the villa is yours
       M.acts = false;
       Sy.step = 'hit2';
       play('hit2');
@@ -16291,7 +16291,7 @@ function withTimeout(p, ms) {
     st.aboard && st.met && st.met.next === 'courier2' && st.met.done && st.met.intro, JSON.stringify([st.aboard, st.met]));
   check('story: every leg of Teo\'s drive has a clock — sat still past it, THE LAST SEAT fails and starts again',
     st.clock && st.clock.timed && st.clock.phase === 'again' && st.clock.msg && st.clock.back, JSON.stringify(st.clock));
-  check('story: after the Señora the first job is not a choice — Lola puts you on BEACH RUN and keeps you on it; shifts and favours wait',
+  check('story: after the Señora the first job is not a choice — Lola puts you on VOLTA DA PRAIA and keeps you on it; shifts and favours wait',
     st.firstJob && st.firstJob.next === 'courier2' && !st.firstJob.card && !!st.firstJob.step && st.firstJob.guide === 'on' && st.firstJob.strangers === 0 && st.firstJob.held && st.firstJob.noShift,
     JSON.stringify(st.firstJob));
   check('story: THE LAST SEAT cannot be walked away from — X twice does nothing, and the pause screen has no ABANDON for it',
@@ -16303,10 +16303,10 @@ function withTimeout(p, ms) {
   check('story: no Lola before her hello — no page, no tip, no L, no ASK LOLA or TIPS; all of it from her first page on',
     st.gate && !st.gate.known && !st.gate.open && !st.gate.tip && st.gate.page === false && !st.gate.pause.ask && !st.gate.pause.tips && st.gate.kept &&
     st.gate.after.known && st.gate.after.met && st.gate.after.pause.ask && st.gate.after.pause.tips && st.gate.after.open, JSON.stringify(st.gate));
-  check('story: after the Señora you are on foot by his car, and Lola pages ten seconds on — hello first, then BEACH RUN, the arrow over his car',
+  check('story: after the Señora you are on foot by his car, and Lola pages ten seconds on — hello first, then VOLTA DA PRAIA, the arrow over his car',
     st.handoff && st.handoff.next === 'courier2' && st.handoff.onFoot && st.handoff.kerb && st.handoff.calling > 5 && st.handoff.early === 0 &&
     st.handoff.hi && st.handoff.job && st.handoff.step === 'ride' && st.handoff.arrow, JSON.stringify(st.handoff));
-  check('story: the way to BEACH RUN is on a clock — ABANDON on the pause screen starts it over out front of the Neon Tide, on a fresh clock',
+  check('story: the way to VOLTA DA PRAIA is on a clock — ABANDON on the pause screen starts it over out front of the Neon Tide, on a fresh clock',
     st.firstJob && st.firstJob.clock > 0 && st.firstJob.abandonBtn && st.firstJob.abandon && st.firstJob.back.step === 'ride' && st.firstJob.back.near < 25 && st.firstJob.back.clock > 30,
     JSON.stringify(st.firstJob));
   check('story: Lola says hello by name — she never calls you kid', st.gate && /^(Ei|Acordado tarde), Danny[.?]/.test(st.gate.after.hello || '') && !/\bkid\b/i.test(st.gate.after.hello || ''),
@@ -16319,22 +16319,22 @@ function withTimeout(p, ms) {
     hd.day && !hd.quiet && hd.cheat === null && !hd.box && !hd.cheatBtn && hd.shops === 0 && hd.tape.glint === 0 && !hd.tape.seen && !hd.pickup && !hd.took &&
     !hd.crane && !hd.paper && /O QUE FAÇO AGORA/.test(hd.lola) && !/ONDE TEM DINHEIRO|ME LEVA A ALGUM LUGAR|ME CONTA SOBRE…/.test(hd.lola) &&
     hd.spray.wanted === 1 && hd.spray.cash === 1000, JSON.stringify(hd));
-  check('story: with BEACH RUN in, all of it is back — the streets, cheats, doors, tapes, pickups, the crane, the respray and the rest of Lola\'s menu',
+  check('story: with VOLTA DA PRAIA in, all of it is back — the streets, cheats, doors, tapes, pickups, the crane, the respray and the rest of Lola\'s menu',
     !ha.day && ha.quiet && !!ha.cheat && ha.cheatBtn && ha.shops > 0 && ha.tape.glint > 0 && ha.tape.seen && ha.pickup && ha.crane &&
     /ONDE TEM DINHEIRO/.test(ha.lola) && /ME LEVA A ALGUM LUGAR/.test(ha.lola) && ha.spray.wanted === 0 && ha.spray.cash === 900, JSON.stringify(ha));
-  check('story: four jobs and every stunt jump do not open the bridges; FRIENDS IN HIGH PLACES does', st.jumpsShut && st.storyOpens, JSON.stringify(st));
-  check('story: with the bridges open, HIGH TIDE is not the island\'s first job, and the big score waits its turn',
+  check('story: four jobs and every stunt jump do not open the bridges; AMIGOS NO PODER does', st.jumpsShut && st.storyOpens, JSON.stringify(st));
+  check('story: with the bridges open, MARÉ ALTA is not the island\'s first job, and the big score waits its turn',
     st.island && st.island.climb && !st.island.tide && !st.island.score && st.island.scoreLater, JSON.stringify(st.island));
   check('story: side work opens with the story, and a story ring once passed is gone', st.side && st.side.shut && st.side.open, JSON.stringify(st.side));
   check('story: an old save walks into the chain where its record leaves off, and keeps its bridges',
     st.old && st.old.next === 'courier1' && st.old.legacy && st.old.open && st.old.skipsDone && st.old.ricoGone, JSON.stringify(st.old));
   check('story: THE NEON TIDE — the door held twice, the last car stopped — and then Rico has a price on you, and Lola\'s call',
     st.tide && st.tide.parts.join() === 'crew,takedown' && st.tide.next === 'call1' && st.tide.hostile === true, JSON.stringify(st.tide));
-  check('story: FRIENDS IN HIGH PLACES — the picture, the film home, and the bridges open',
+  check('story: AMIGOS NO PODER — the picture, the film home, and the bridges open',
     st.vega && st.vega.parts.join() === 'photo,deliver' && st.vega.next === 'villa' && st.vega.open, JSON.stringify(st.vega));
   check('story: VILLA SALAZAR — the gardens, the safe, the book home', st.villa && st.villa.parts.join() === 'crew,grab,deliver' && st.villa.next === 'call2', JSON.stringify(st.villa));
-  check('story: THE RAT — three places watched, Rico\'s men at the third, and Teo', st.rat && st.rat.parts.join() === 'stake,heavies,takedown' && st.rat.next === 'call3', JSON.stringify(st.rat));
-  check('story: HIGH TIDE is played once — passed, its ring is gone, Villa Salazar is yours, and Lola\'s lighthouse is next',
+  check('story: O RATO — three places watched, Rico\'s men at the third, and Teo', st.rat && st.rat.parts.join() === 'stake,heavies,takedown' && st.rat.next === 'call3', JSON.stringify(st.rat));
+  check('story: MARÉ ALTA is played once — passed, its ring is gone, Villa Salazar is yours, and Lola\'s lighthouse is next',
     st.end && st.end.next === 'afterhours' && st.end.gone && st.end.villa && st.end.again, JSON.stringify(st.end));
 
   // ---------- 56: Lola's arc — the night calls, the lighthouse, the credits ----------
@@ -16342,7 +16342,7 @@ function withTimeout(p, ms) {
   // story ended on the marina. Three night calls are story steps now — no
   // ring, it waits on dark and on you calling her own line (story.js), the
   // third rings out and she pages back — and the last of the story is hers:
-  // AFTER HOURS, her outside the lock-up one till five, the lighthouse before
+  // FORA DO HORÁRIO, her outside the lock-up one till five, the lighthouse before
   // the sun goes down, what Danny tells her said with no words on the
   // screen, and hands held into the sunset (strangers.js). Then the credits
   // (credits.js), and the town is yours.
@@ -16433,7 +16433,7 @@ function withTimeout(p, ms) {
       ff(1 / 30);
       r.boot.after = SG.people().some(function (q) { return q.def.id === 'lola'; });
       r.boot.n = SG.people().length;
-      // --- AFTER HOURS: not out before the story is there; then one till five, outside the lock-up
+      // --- FORA DO HORÁRIO: not out before the story is there; then one till five, outside the lock-up
       Sy.step = 'hit2'; SG.reset();
       var ls = SG.lolaSpot(), lola = function () { return SG.people().filter(function (q) { return q.def.id === 'lola'; })[0]; };
       at(14); GAME.test.teleport(ls.x + 25, ls.z); ff(1);
@@ -16559,7 +16559,7 @@ function withTimeout(p, ms) {
     arc.worry && arc.worry.first && /^LOLA: /.test(arc.worry.page) && !arc.worry.twice && !arc.worry.early && !arc.worry.over, JSON.stringify(arc.worry));
   check('lola arc: on a fresh boot Lola\'s spot waits for the lock-up to be built, and she joins the others when it is',
     arc.boot && !arc.boot.before && arc.boot.after && arc.boot.n === 13, JSON.stringify(arc.boot));
-  check('lola arc: AFTER HOURS — not out before the story gets there; then Lola outside the lock-up one till five, a pink blip, not one of the strangers, and no LEFTOVERS ring at her door yet',
+  check('lola arc: FORA DO HORÁRIO — not out before the story gets there; then Lola outside the lock-up one till five, a pink blip, not one of the strangers, and no LEFTOVERS ring at her door yet',
     arc.before && !arc.before.ped && arc.ah.ped && arc.ah.blip && !arc.ah.listed && arc.ah.total === 12 && arc.ah.onHours && !arc.ah.night && !arc.ah.nightHours && arc.ah.pinned && arc.ah.back && !arc.ah.leftovers,
     JSON.stringify([arc.before, arc.ah]));
   check('lola arc: she asks face to face, the card says GET IN, and the clock runs to sundown',
@@ -16790,7 +16790,7 @@ function withTimeout(p, ms) {
   // that had opened the bridges by clearing every stunt jump, with no best on
   // file, came back to the plane with the bridges shut; and one that had done
   // all sorts but never the beach bars was held on a first day — homes,
-  // shops, cheats and all shut. Teo's leg clock, and the clock to BEACH RUN,
+  // shops, cheats and all shut. Teo's leg clock, and the clock to VOLTA DA PRAIA,
   // ran on while the game said to lose the law first. Lola's "once a day"
   // was a day number off a clock that starts over with every load. M did
   // nothing over the credits, and Teo's car came back to the kerb pointing
@@ -16848,9 +16848,9 @@ function withTimeout(p, ms) {
       if (P.inCar) GAME.exitCar();
       GAME.prologue.reset();
 
-      // --- and the clock to BEACH RUN; and Teo's car back at the kerb the right way round
+      // --- and the clock to VOLTA DA PRAIA; and Teo's car back at the kerb the right way round
       // (the offer before a frame goes by: on a tick of its own the guide pages
-      // BEACH RUN without a car — guide.js update — and so does the game's
+      // VOLTA DA PRAIA without a car — guide.js update — and so does the game's
       // first page without storyIntro, after the story is read — missions.js)
       blank(); GAME.prefs.story = Sy.testMigrate(); Sy.step = 'courier2'; GAME.prefs.lolaMet = true; GAME.prefs.storyIntro = true;
       var kc = GAME.test.spawnCar('sports', 6, 0); spawned.push(kc);
@@ -16909,13 +16909,13 @@ function withTimeout(p, ms) {
     rv.jumps && rv.jumps.legacy && rv.jumps.open && !rv.jumps.plane && rv.jumps.next === 'courier2' && !rv.jumps.firstDay && rv.jumps.home && rv.jumps.known,
     JSON.stringify(rv.jumps));
   check('old saves: a home bought and nothing else is somebody who has been in town', rv.home && rv.home.legacy, JSON.stringify(rv.home));
-  check('old saves: a veteran who never ran the beach bars has BEACH RUN next, and no first-day lockdown',
+  check('old saves: a veteran who never ran the beach bars has VOLTA DA PRAIA next, and no first-day lockdown',
     rv.vet && rv.vet.legacy && rv.vet.next === 'courier2' && !rv.vet.firstDay && rv.vet.home && rv.vet.known && rv.vet.newOne, JSON.stringify(rv.vet));
   check('the flight in: Teo\'s leg clock waits while the law is on you, and starts afresh once you have lost them',
     rv.leg && rv.leg.phase === 'go' && rv.leg.aboard && rv.leg.held && rv.leg.fresh, JSON.stringify(rv.leg));
-  check('BEACH RUN: the clock to the ring waits while the law is on you, and starts afresh after',
+  check('VOLTA DA PRAIA: the clock to the ring waits while the law is on you, and starts afresh after',
     rv.reach && rv.reach.offered && rv.reach.ran && rv.reach.held && rv.reach.fresh, JSON.stringify(rv.reach));
-  check('BEACH RUN: started over, Teo\'s car is back at the kerb the way it was parked, not the way it was last driven',
+  check('VOLTA DA PRAIA: started over, Teo\'s car is back at the kerb the way it was parked, not the way it was last driven',
     rv.reach && rv.reach.turned && rv.reach.abandon && rv.reach.kerb && rv.reach.kerb.same && Math.abs(rv.reach.kerb.dh) < 0.05 && rv.reach.kerb.mesh < 0.05,
     JSON.stringify(rv.reach && rv.reach.kerb));
   check('Lola\'s worry: once a day on this load\'s clock — a day number from another load neither hushes her nor doubles her up',

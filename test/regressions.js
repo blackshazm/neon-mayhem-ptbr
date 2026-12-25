@@ -751,7 +751,7 @@ function withTimeout(p, ms) {
   check('parachute: real respawn completed', revived);
   check('parachute: still stowed after a real respawn', respawn.parachuting === false);
   check('parachute: no glide step ran at the hospital ("Feet dry.")',
-    !respawn.msgs.some(function (m) { return m.indexOf('Feet dry') >= 0; }),
+    !respawn.msgs.some(function (m) { return m.indexOf('Pés secos') >= 0; }),
     JSON.stringify(respawn.msgs.slice(-3)));
 
   // ---------- 3b: a canopy over the sea has not landed in it ----------
@@ -799,7 +799,7 @@ function withTimeout(p, ms) {
     sea.down && sea.down.para === false && sea.down.wet === true,
     'at the end: ' + JSON.stringify(sea.down));
   check('parachute: and it never claimed feet dry over open water',
-    !(sea.msgs || []).some(function (m) { return m.indexOf('Feet dry') >= 0; }),
+    !(sea.msgs || []).some(function (m) { return m.indexOf('Pés secos') >= 0; }),
     JSON.stringify((sea.msgs || []).slice(-3)));
 
   // The sea is not a fade back to the beach any more: you come down in it
@@ -809,7 +809,7 @@ function withTimeout(p, ms) {
     GAME.test.fastForward(0.5);
     return { swimming: !!P.swimming, drowning: !!P.drowning, state: P.state,
              depth: +(C.seaY(P.pos.x, P.pos.z) - P.pos.y).toFixed(2),
-             soaked: window.__msgs.some(function (m) { return m.indexOf('soaked') >= 0; }) };
+             soaked: window.__msgs.some(function (m) { return m.indexOf('encharcado') >= 0; }) };
   });
   check('parachute: and the canopy leaves you swimming at the surface, not washed up on the beach',
     sea.down && sea.down.swimming === true && sea.down.drowning === false &&
@@ -1873,7 +1873,7 @@ function withTimeout(p, ms) {
     // the night passes behind a real fade, so wait for morning rather than a clock
     try {
       await page.waitForFunction(function () {
-        return window.__msgs.some(function (m) { return m.indexOf('Eight hours later') >= 0; });
+        return window.__msgs.some(function (m) { return m.indexOf('Oito horas depois') >= 0; });
       }, null, { timeout: 8000 });
     } catch (e) { /* reported below as an unchanged level */ }
     var woke = await page.evaluate(function () {
@@ -2018,7 +2018,7 @@ function withTimeout(p, ms) {
       }
       o.copShots = copShots;
       o.heliAt = heliAt;
-      o.told = window.__msgs.some(function (m) { return m.indexOf('air support') >= 0; });
+      o.told = window.__msgs.some(function (m) { return m.indexOf('apoio aéreo') >= 0; });
       o.stillUp = P.pos.y > pick.h - 0.5;
       return o;
     }
@@ -2076,14 +2076,14 @@ function withTimeout(p, ms) {
     M.failActive('test');
     GAME.test.fastForward(1 / 60);
     r.far = Math.round(line());
-    r.offered = window.__msgs.some(function (m) { return m.indexOf('Y to retry') >= 0; });
+    r.offered = window.__msgs.some(function (m) { return m.indexOf('para tentar de novo') >= 0; });
     r.button = GAME.retryAvailable === true;
     // not with the heat on
     GAME.test.setWanted(1);
     window.__msgs = [];
     pressY();
     GAME.test.fastForward(1);
-    r.hotRefused = !M.active && window.__msgs.some(function (m) { return m.indexOf('Lose the stars') >= 0; });
+    r.hotRefused = !M.active && window.__msgs.some(function (m) { return m.indexOf('Perca as estrelas') >= 0; });
     GAME.police.clearWanted();
     pressY();
     GAME.test.fastForward(1.2);
@@ -2121,7 +2121,7 @@ function withTimeout(p, ms) {
     var def = M.DEFS.filter(function (d) { return d.id === 'race0'; })[0];
     GAME.test.fastForward(0.2);
     r.alive = P.state === 'alive';
-    r.offered = window.__msgs.some(function (m) { return m.indexOf('Y to retry: ' + def.name) >= 0; });
+    r.offered = window.__msgs.some(function (m) { return m.indexOf('para tentar de novo: ' + def.name) >= 0; });
     r.onFoot = !P.inCar;
     GAME.test.pressKey('KeyY'); GAME.test.fastForward(1 / 60); GAME.test.pressKey('KeyY', false);
     GAME.test.fastForward(1.2);
@@ -2695,7 +2695,7 @@ function withTimeout(p, ms) {
     for (var i = 0; i < 60 * 10; i++) { GAME.test.fastForward(1 / 60); minX = Math.min(minX, h.pos.x); }
     GAME.test.pressKey('KeyW', false);
     r.heli = { minX: +minX.toFixed(1), endX: +h.pos.x.toFixed(1), facing: +Math.sin(h.heading).toFixed(2) };
-    r.toldEdge = window.__msgs.some(function (m) { return m.indexOf('Edge of the map') >= 0; });
+    r.toldEdge = window.__msgs.some(function (m) { return m.indexOf('Limite do mapa') >= 0; });
     // the ceiling, climbing flat out for a minute
     window.__msgs = [];
     h = board('helicopter', 0, 0, 150, 0);
@@ -2704,7 +2704,7 @@ function withTimeout(p, ms) {
     for (var j = 0; j < 60 * 40; j++) { GAME.test.fastForward(1 / 60); top = Math.max(top, h.pos.y); }
     GAME.test.pressKey('Space', false);
     r.heliTop = +top.toFixed(1);
-    r.toldCeiling = window.__msgs.some(function (m) { return m.indexOf('too thin') >= 0; });
+    r.toldCeiling = window.__msgs.some(function (m) { return m.indexOf('O ar aqui em cima') >= 0; });
     // a plane, flying at the north edge
     var pl = board('airplane', 0, E.closed.minZ + 54, 120, Math.PI);
     pl.speed = 45; pl.pitch = 0; pl.roll = 0;
@@ -3203,7 +3203,7 @@ function withTimeout(p, ms) {
     r.run = { speed: +b.speed.toFixed(1), sinking: b.sinking, afloat: Math.abs(b.pos.y - C.seaY(b.pos.x, b.pos.z)) < 0.05 };
     GAME.test.fastForward(12);
     r.channel = { x: Math.round(b.pos.x), speed: +b.speed.toFixed(1), stars: GAME.test.getState().wanted,
-      told: window.__msgs.some(function (m) { return m.indexOf('channel is closed') >= 0; }) };
+      told: window.__msgs.some(function (m) { return m.indexOf('O canal está fechado') >= 0; }) };
     // straight at the beach: it stops dead on the water
     b.pos.set(C.shoreline(window.__beachZ()) + 40, -0.35, window.__beachZ());
     b.heading = -Math.PI / 2; b.vx = b.vz = 0; b.speed = 0;
@@ -3453,7 +3453,7 @@ function withTimeout(p, ms) {
       GAME.test.teleport(condo.x + 8, condo.z);
       GAME.test.fastForward(0.4);
       walkTo(condo.x, condo.z);
-      r.forSale = GAME.shopOpen && /BUY/.test(document.getElementById('shop-items').textContent) && !P.interior;
+      r.forSale = GAME.shopOpen && /COMPRAR/.test(document.getElementById('shop-items').textContent) && !P.interior;
       if (GAME.shopOpen) GAME.shops.close();
       // own it, and the same mat takes you in — wanted or not
       GAME.prefs.safehouses = ['condo'];
@@ -3493,7 +3493,7 @@ function withTimeout(p, ms) {
         var bed = room.rings[1];
         (bed.via || []).forEach(function (p) { walkTo(p.x, p.z, 8); });
         walkTo(bed.x, bed.z, 8);
-        r.bed = GAME.shopOpen && /SLEEP IT OFF/.test(document.getElementById('shop-items').textContent);
+        r.bed = GAME.shopOpen && /DORMIR E RECUPERAR/.test(document.getElementById('shop-items').textContent);
         if (GAME.shopOpen) GAME.shops.close();
         // and the mat by the door takes you back out, and stays shut
         var ex = room.rings[0];
@@ -3509,7 +3509,7 @@ function withTimeout(p, ms) {
       GAME.test.setWanted(1);
       window.__msgs = [];
       walkTo(cas.x, cas.z);
-      r.doorman = !P.interior && window.__msgs.some(function (m) { return /doorman/.test(m); });
+      r.doorman = !P.interior && window.__msgs.some(function (m) { return /segurança olha para você/.test(m); });
       GAME.police.clearWanted();
       GAME.test.teleport(cas.x, cas.z - 8);
       GAME.test.fastForward(0.4);
@@ -3526,7 +3526,7 @@ function withTimeout(p, ms) {
         r.healed = P.health >= 75;
         // and the wheel is the wheel
         walkTo(cr.rings[1].x, cr.rings[1].z, 12);
-        r.wheel = GAME.shopOpen && /SPIN THE WHEEL/.test(document.getElementById('shop-items').textContent);
+        r.wheel = GAME.shopOpen && /GIRAR A RODA/.test(document.getElementById('shop-items').textContent);
         if (GAME.shopOpen) GAME.shops.close();
         I.reset();
       }
@@ -3604,7 +3604,7 @@ function withTimeout(p, ms) {
     P.pos.set(100, 0, -100 + 3.1);
     GAME.test.fastForward(0.3);
     var hint = document.getElementById('enter-hint');
-    r.prompt = !!hint && hint.style.opacity === '1' && /get in the Cadenza/.test(hint.textContent);
+    r.prompt = !!hint && hint.style.opacity === '1' && /entre no Cadenza/.test(hint.textContent);
     GAME.test.pressKey('KeyF', true); GAME.test.pressKey('KeyF', false);
     GAME.test.fastForward(1.2);
     r.tapped = P.inCar && P.car === car;
@@ -3743,13 +3743,13 @@ function withTimeout(p, ms) {
     r.raceOn = !!(M.active && M.active.def === race);
     window.__msgs = [];
     tapX();
-    r.asked = !!(M.active && M.active.def === race) && window.__msgs.some(function (m) { return /again to abandon/.test(m); });
+    r.asked = !!(M.active && M.active.def === race) && window.__msgs.some(function (m) { return /de novo para abandonar/.test(m); });
     GAME.test.fastForward(3.5);
     tapX();
     r.strayKept = !!(M.active && M.active.def === race);     // the ask lapsed: that was a fresh ask
     tapX();
     GAME.test.fastForward(0.2);
-    r.walked = !M.active && window.__msgs.some(function (m) { return /MISSION ABANDONED/.test(m); });
+    r.walked = !M.active && window.__msgs.some(function (m) { return /MISSÃO ABANDONADA/.test(m); });
     r.retryOffered = GAME.retryAvailable === true;
     GAME.exitCar();
     GAME.test.fastForward(0.3);
@@ -3797,7 +3797,7 @@ function withTimeout(p, ms) {
       GAME.test.teleport(st.x, st.z + 9);
       GAME.test.fastForward(0.4);
       walkTo(st.x, st.z + 6, 3);
-      r.liftHint = /ELEVATOR/.test(document.getElementById('poi-hint').textContent) && document.getElementById('poi-hint').style.opacity === '1';
+      r.liftHint = /ELEVADOR/.test(document.getElementById('poi-hint').textContent) && document.getElementById('poi-hint').style.opacity === '1';
       walkTo(st.x, st.z);
       GAME.test.fastForward(11);     // the ride up the glass (5l)
       r.up = { y: +P.pos.y.toFixed(1), d: +Math.hypot(P.pos.x - rf.x, P.pos.z - rf.z).toFixed(1), alive: P.state === 'alive' };
@@ -4063,7 +4063,7 @@ function withTimeout(p, ms) {
   });
   try {
     await page.waitForFunction(function () {
-      return window.__msgs.some(function (m) { return m.indexOf('Eight hours later') >= 0; });
+      return window.__msgs.some(function (m) { return m.indexOf('Oito horas depois') >= 0; });
     }, null, { timeout: 8000 });
   } catch (e) { /* reported below */ }
   var bedCalls = await page.evaluate(function () {
@@ -4262,7 +4262,7 @@ function withTimeout(p, ms) {
     }
     ['KeyW', 'KeyA', 'KeyD', 'Space'].forEach(function (c) { key(c, false); });
     r.t = +t.toFixed(1);
-    r.won = window.__msgs.some(function (m) { return /RACE WON/.test(m); });
+    r.won = window.__msgs.some(function (m) { return /CORRIDA VENCIDA/.test(m); });
     r.field = A ? A.racers.map(function (c) { return { cp: c.cpIndex, aboard: c.occupied === 'ai' }; }) : [];
     if (M.active) M.failActive('test');
     GAME.test.fastForward(0.5);
@@ -4501,7 +4501,7 @@ function withTimeout(p, ms) {
       r.inside = !!room && room.id === id && room.kind === 'shop' && room.shop === loc.kind && P.interior === room;
       r.menuAtDoor = GAME.shopOpen;
       if (room) {
-        var c = room.rings.filter(function (x) { return !/EXIT/.test(x.label); })[0];
+        var c = room.rings.filter(function (x) { return !/EXIT|SAÍDA/.test(x.label); })[0];
         r.counter = c && c.label;
         if (c) walkTo(c.x, c.z);
         r.opens = GAME.shopOpen && S.current === loc;
@@ -4571,14 +4571,14 @@ function withTimeout(p, ms) {
       var room = I.current;
       r.home = !!room && room.kind === 'home';
       if (!r.home) r.why = { st: P.state, inCar: P.inCar, busy: I.busy, shop: GAME.shopOpen, d: Math.round(Math.hypot(P.pos.x - condo.x, P.pos.z - condo.z)) };
-      var ring = room && room.rings.filter(function (x) { return /WARDROBE/.test(x.label); })[0];
+      var ring = room && room.rings.filter(function (x) { return /SEU GUARDA-ROUPA/.test(x.label); })[0];
       r.ring = !!ring;
       // not on the way in from the door
       r.clear = !!ring && Math.hypot(ring.x - room.entry.x, ring.z - room.entry.z) > 2.5;
       if (ring) { (ring.via || []).forEach(function (p) { walkTo(p.x, p.z); }); walkTo(ring.x, ring.z); }
       r.opens = GAME.shopOpen && S.current && S.current.kind === 'wardrobe';
       var rows = r.opens ? document.getElementById('shop-items').innerText : '';
-      r.lists = /Club White/.test(rows) && /Banana Cream/.test(rows) && /Teal Classics/.test(rows) && /Sand Chinos/.test(rows) && !/Hot Pink|Midnight/.test(rows);
+      r.lists = /Branco do Clube/.test(rows) && /Creme de Banana/.test(rows) && /Verde-azulado Clássico/.test(rows) && /Chino Areia/.test(rows) && !/Rosa Flamingo|Noir da Meia-Noite/.test(rows);
       var cash = P.cash;
       S.buy('shirt_banana');
       r.changed = GAME.prefs.outfit.shirt === 'banana' && P.cash === cash;
@@ -4591,7 +4591,7 @@ function withTimeout(p, ms) {
       GAME.test.teleport(th.at.x + 8, th.at.z);
       GAME.test.fastForward(0.4);
       walkTo(th.at.x, th.at.z);
-      var counter = I.current && I.current.rings.filter(function (x) { return /MIRROR/.test(x.label); })[0];
+      var counter = I.current && I.current.rings.filter(function (x) { return /O ESPELHO/.test(x.label); })[0];
       if (counter) walkTo(counter.x, counter.z);
       r.threads = GAME.shopOpen && S.current === th;
       cash = P.cash;
@@ -4606,7 +4606,7 @@ function withTimeout(p, ms) {
       GAME.test.teleport(condo.x + 8, condo.z);
       GAME.test.fastForward(0.4);
       walkTo(condo.x, condo.z);
-      ring = I.current && I.current.rings.filter(function (x) { return /WARDROBE/.test(x.label); })[0];
+      ring = I.current && I.current.rings.filter(function (x) { return /SEU GUARDA-ROUPA/.test(x.label); })[0];
       if (ring) { (ring.via || []).forEach(function (p) { walkTo(p.x, p.z); }); walkTo(ring.x, ring.z); }
       r.hangs = GAME.shopOpen && document.getElementById('shop-items').innerText.indexOf(fresh.name) >= 0;
       r.fresh = fresh.name;
@@ -4677,12 +4677,12 @@ function withTimeout(p, ms) {
     if (ring) walkTo(ring.x, ring.z);
     r.opens = GAME.shopOpen && S.current && S.current.kind === 'derby';
     var rows = r.opens ? document.getElementById('shop-items').innerText : '';
-    r.rows = f.runners.every(function (h) { return rows.indexOf(h.name) >= 0; }) && /^YOUR STAKE · \$100/.test(rows) && /\$2,000/.test(rows);
-    r.chip = /BET · \$100/.test(rows);
+    r.rows = f.runners.every(function (h) { return rows.indexOf(h.name) >= 0; }) && /^SUA APOSTA · \$100/.test(rows) && /\$2,000/.test(rows);
+    r.chip = /TROCAR/.test(rows);
     // a $500 stake on number 2, rigged to win: the stake goes, then odds+1 times it comes back
     P.cash = 5000;
     S.buy('stake');
-    r.stake = D.stake === 500 && P.cash === 5000 && /YOUR STAKE · \$500/.test(document.getElementById('shop-items').innerText);
+    r.stake = D.stake === 500 && P.cash === 5000 && /SUA APOSTA · \$500/.test(document.getElementById('shop-items').innerText);
     var odds = f.runners[1].odds;
     D.rig(2);
     S.buy('horse2');
@@ -4703,7 +4703,7 @@ function withTimeout(p, ms) {
     var c1 = P.cash;
     S.open(D.loc);
     var again = S.buy('horse3');
-    r.oneBet = again === false && P.cash === c1 && /One bet a race/.test(document.getElementById('shop-items').innerText);
+    r.oneBet = again === false && P.cash === c1 && /Uma aposta por corrida/.test(document.getElementById('shop-items').innerText);
     if (S.isOpen) S.close();
     for (k = 0; k < 40 && D.bet; k++) GAME.test.fastForward(1);
     r.lost = !D.bet && D.order()[0] === 5 && P.cash === c1;
@@ -4764,7 +4764,7 @@ function withTimeout(p, ms) {
       var condo = homeLoc('condo');
       GAME.test.teleport(condo.at.x + 8, condo.at.z); GAME.test.fastForward(0.3);
       walkTo(condo.at.x, condo.at.z);
-      r.forSale = GAME.shopOpen && /BUY STRIP CONDO/.test(document.getElementById('shop-items').textContent);
+      r.forSale = GAME.shopOpen && /COMPRAR CONDO DA ORLA/.test(document.getElementById('shop-items').textContent);
       S.buy('buy');
       r.menuGone = !GAME.shopOpen;
       GAME.test.fastForward(1.2);
@@ -4776,7 +4776,7 @@ function withTimeout(p, ms) {
       var flat = goIn('dock'), fb = flat.rings[1];
       r.flatOneRoom = !fb.via;
       walkTo(fb.x, fb.z);
-      r.flatBed = GAME.shopOpen && /SLEEP IT OFF/.test(document.getElementById('shop-items').textContent);
+      r.flatBed = GAME.shopOpen && /DORMIR E RECUPERAR/.test(document.getElementById('shop-items').textContent);
       if (GAME.shopOpen) S.close();
       // the condo: straight at the bed from the door, you meet the bedroom wall
       var cr = goIn('condo'), cb = cr.rings[1];
@@ -4786,7 +4786,7 @@ function withTimeout(p, ms) {
       I.reset(); cr = goIn('condo');
       cb.via.forEach(function (p) { walkTo(p.x, p.z); });
       walkTo(cb.x, cb.z);
-      r.condoBed = GAME.shopOpen && /SLEEP IT OFF/.test(document.getElementById('shop-items').textContent);
+      r.condoBed = GAME.shopOpen && /DORMIR E RECUPERAR/.test(document.getElementById('shop-items').textContent);
       if (GAME.shopOpen) S.close();
       // the villa: up the stairs to the bed
       var v = goIn('villa'), vb = v.rings[1];
@@ -4798,9 +4798,9 @@ function withTimeout(p, ms) {
       GAME.test.fastForward(0.6);
       r.camAbove = GAME.cameraObj.position.y > v.slab.y + 0.3;
       walkTo(vb.x, vb.z);
-      r.villaBed = GAME.shopOpen && /SLEEP IT OFF/.test(document.getElementById('shop-items').textContent);
+      r.villaBed = GAME.shopOpen && /DORMIR E RECUPERAR/.test(document.getElementById('shop-items').textContent);
       if (GAME.shopOpen) S.close();
-      var vw = v.rings.filter(function (x) { return /WARDROBE/.test(x.label); })[0];
+      var vw = v.rings.filter(function (x) { return /SEU GUARDA-ROUPA/.test(x.label); })[0];
       r.wardrobeUp = vw.y > 3;
       // down again, to the kitchen under the gallery
       walkTo(vb.via[1].x, vb.via[1].z); walkTo(vb.via[0].x, vb.via[0].z);
@@ -4862,7 +4862,7 @@ function withTimeout(p, ms) {
       var a = GAME.missions.active;
       r.onRound = !!a && a.def.id === 'icecream';
       if (!r.onRound) return r;
-      r.hint = /plays the chimes/.test(GAME.missions.objectiveText());
+      r.hint = /toca os sininhos/.test(GAME.missions.objectiveText());
       for (var sp = 0; sp < 3; sp++) {
         var extra = GAME.test.spawnPed([11, -9, 7][sp], [0, 7, -10][sp]);
         if (extra) { extra.jobPed = false; extra.iceServed = false; }
@@ -7972,7 +7972,7 @@ function withTimeout(p, ms) {
     return r;
   });
   check('Gull Downs: with money down you stand at the terminal, facing the screen', gh.inside && gh.opens && gh.held && gh.facing && gh.stays, JSON.stringify(gh));
-  check('Gull Downs: the screen says it is your race, and the jump key skips ahead', /YOUR RACE/.test(gh.hint) && gh.skipped, JSON.stringify(gh));
+  check('Gull Downs: the screen says it is your race, and the jump key skips ahead', /SUA CORRIDA/.test(gh.hint) && gh.skipped, JSON.stringify(gh));
   check('Gull Downs: the result is read, and then you can walk again', gh.readResult && gh.free && gh.walks, JSON.stringify(gh));
 
   // The beach ended at the water in a sheer face, half a metre of it out of
@@ -9092,7 +9092,7 @@ function withTimeout(p, ms) {
       }
       msgs.length = 0;
       for (var t3 = 0; t3 < 70 * 60 && S.racer; t3++) { rc.controls.throttle = 0; ff(1 / 60); }
-      r.raceEnd = msgs.filter(function (m) { return /take|peters/.test(m); })[0] || '';
+      r.raceEnd = msgs.filter(function (m) { return /bandeira|sem graça|comprimento/.test(m); })[0] || '';
       // --- they crash out mid-race: the flag is still up, and yours ---
       settle();
       if (!rc.gone) GAME.vehicles.removeCar(rc);
@@ -9108,11 +9108,11 @@ function withTimeout(p, ms) {
         var rv = S.racer && S.racer.car;
         if (rv && S.racer.state === 'race') {
           GAME.vehicles.ejectDriver(rv); ff(0.3);
-          r.crashOut = { on: !!S.racer, told: msgs.some(function (m) { return /crashed out/.test(m); }) };
+          r.crashOut = { on: !!S.racer, told: msgs.some(function (m) { return /Eles bateram/.test(m); }) };
           var fin = S.racer && S.racer.fin, c6 = P.cash;
           if (fin) { rc.pos.x = fin[0]; rc.pos.z = fin[1]; rc.speed = 0; ff(0.3); }
           r.crashOut.paid = P.cash - c6;
-          r.crashOut.won = msgs.some(function (m) { return /You take the flag/.test(m); });
+          r.crashOut.won = msgs.some(function (m) { return /eles nem chegaram/.test(m); });
           r.crashOut.over = !S.racer;
         }
       }
@@ -9184,7 +9184,7 @@ function withTimeout(p, ms) {
     st.vanOn && st.armour >= 3 && st.vanHit.bags === 3 && st.vanHit.wanted >= 3 && st.vanHit.paper, JSON.stringify({ armour: st.armour, hit: st.vanHit }));
   check('street: stopped in a car, a racer pulls up alongside, revs, and the flag is marked',
     st.racerOn && st.alongside && st.alongside.state === 'rev' && st.alongside.d < 4.5 && st.alongside.flag, JSON.stringify(st.alongside));
-  check('street: floor it and it is a race, and they run it to the flag — round your car, stopped on the line', st.raceOn === 'race' && /take it|take them/.test(st.raceEnd), JSON.stringify({ on: st.raceOn, end: st.raceEnd }));
+  check('street: floor it and it is a race, and they run it to the flag — round your car, stopped on the line', st.raceOn === 'race' && /bandeira|comprimento/.test(st.raceEnd), JSON.stringify({ on: st.raceOn, end: st.raceEnd }));
   check('street: and if they crash out mid-race, you are told, and the flag is yours to take',
     st.crashOut && st.crashOut.on && st.crashOut.told && st.crashOut.paid === 300 && st.crashOut.won && st.crashOut.over, JSON.stringify(st.crashOut));
   check('papers: losing a four-star manhunt makes the front page', st.manhunt.cleared && st.manhunt.paper, JSON.stringify(st.manhunt));
@@ -9565,8 +9565,8 @@ function withTimeout(p, ms) {
       r.menu = GAME.lola.options().some(function (o) { return /BIG SCORE/.test(o); });
       GAME.lola.choose(/BIG SCORE/);
       r.board = GAME.lola.says;
-      r.boardNext = GAME.lola.options().filter(function (o) { return /CASE IT/.test(o); })[0] || null;
-      GAME.lola.choose(/CASE IT/); ff(0.2);
+      r.boardNext = GAME.lola.options().filter(function (o) { return /ESTUDAR O BANCO/.test(o); })[0] || null;
+      GAME.lola.choose(/ESTUDAR O BANCO/); ff(0.2);
       r.caseOn = H.busy && H.step === 0;
       // --- 1. CASE IT: the front from across the street; the vault from inside ---
       var rp = C.nearestRoadPoint(b.at.x, b.at.z), dl = Math.hypot(b.at.x - rp.x, b.at.z - rp.z);
@@ -9589,7 +9589,7 @@ function withTimeout(p, ms) {
       var V = rm.bank.vaultFace;
       P.pos.x = V.x; P.pos.z = V.z - 6; P.heading = 0; GAME.cam.yaw = 0; GAME.cam.pitch = 0.05; ff(0.5);
       GAME.photo.snap(); ff(0.3);
-      r.caseDone = { step: H.step, busy: H.busy, msg: last(/CASE IT/), page: /Benny/.test(pages[pages.length - 1] || '') };
+      r.caseDone = { step: H.step, busy: H.busy, msg: last(/ESTUDAR O BANCO/), page: /Benny/.test(pages[pages.length - 1] || '') };
       await developed();
       out();
       onTo(1);
@@ -9612,7 +9612,7 @@ function withTimeout(p, ms) {
       var door = C.pois.resprays[0].door;
       var sd = GAME.vehicles.spawnCar('sedan', door.x + 20, door.z + 4, 0);
       GAME.test.teleport(door.x + 22, door.z + 4); ff(0.3); GAME.test.enterNearestCar(sd); ff(1.3);
-      r.wrongCar = /Not that/.test(H.job.obj || '');
+      r.wrongCar = /Não esse/.test(H.job.obj || '');
       out(); GAME.vehicles.removeCar(sd);
       var sc = GAME.vehicles.spawnCar('sports', door.x + 20, door.z, 0);
       GAME.test.teleport(door.x + 22, door.z); ff(0.3); GAME.test.enterNearestCar(sc); ff(1.3);
@@ -9637,7 +9637,7 @@ function withTimeout(p, ms) {
       GAME.interiors.enter(b); ff(0.8);
       r.handsUp = rm.bank.tellers.every(function (f) { return f.userData.pose === 'up'; });
       GAME.interiors.leave(); ff(0.8);
-      r.walkedOut = { busy: H.busy, step: H.step, msg: last(/is off/), handsDown: rm.bank.tellers.every(function (f) { return !f.userData.pose; }) };
+      r.walkedOut = { busy: H.busy, step: H.step, msg: last(/abandonou o Benny/), handsDown: rm.bank.tellers.every(function (f) { return !f.userData.pose; }) };
       out();
       // --- and again: one try for the alarm stopped, one let go; the vault; the bags; out ---
       H.begin(); ff(0.2);
@@ -9652,7 +9652,7 @@ function withTimeout(p, ms) {
       for (var t2 = 0; t2 < 40 * 60 && H.job && H.job.phase === 'floor'; t2++) {
         var rr = H.job.reach;
         if (rr && !rr.seen) { rr.seen = true; if (!stopped) { P.pos.x = rr.x; P.pos.z = rr.z; stopped++; } else missed++; }
-        if (stopped === 1 && rr && rr.seen && !r.stopMsg) { ff(1 / 60); r.stopMsg = last(/thinks better|puts it down/); }
+        if (stopped === 1 && rr && rr.seen && !r.stopMsg) { ff(1 / 60); r.stopMsg = last(/desista|baixa a mão/); }
         ff(1 / 60);
       }
       r.floor = { phase: H.job && H.job.phase, alarm: H.job && H.job.alarm, stopped: stopped, missed: missed };
@@ -9671,7 +9671,7 @@ function withTimeout(p, ms) {
       H.reset(); H.begin(); ff(0.2);
       GAME.test.pressKey('KeyX', true); ff(1 / 60); GAME.test.pressKey('KeyX', false); ff(0.3);
       GAME.test.pressKey('KeyX', true); ff(1 / 60); GAME.test.pressKey('KeyX', false); ff(0.3);
-      r.abandoned = { busy: H.busy, step: H.step, msg: last(/walked away/) };
+      r.abandoned = { busy: H.busy, step: H.step, msg: last(/desistiu/) };
     } catch (e) {
       r.error = String((e && e.message) || e);
     } finally {
@@ -9691,21 +9691,21 @@ function withTimeout(p, ms) {
   check('heist: not before the bridges open', !hz.shut.offered && !hz.shut.began, JSON.stringify(hz.shut));
   check('heist: then Lola has THE BIG SCORE on her menu, and the first part to go and do', hz.menu && /Savings & Loan/.test(hz.board) && !!hz.boardNext && hz.caseOn, JSON.stringify({ menu: hz.menu, next: hz.boardNext, on: hz.caseOn }));
   check('heist: CASE IT — a picture of the wrong way is no use; the front, and the vault inside, are',
-    !hz.caseAway.front && hz.caseFront && hz.caseDone.step === 1 && !hz.caseDone.busy && /DONE/.test(hz.caseDone.msg) && hz.caseDone.page, JSON.stringify({ away: hz.caseAway, front: hz.caseFront, why: hz.frontWhy, done: hz.caseDone }));
+    !hz.caseAway.front && hz.caseFront && hz.caseDone.step === 1 && !hz.caseDone.busy && /FEITO/.test(hz.caseDone.msg) && hz.caseDone.page, JSON.stringify({ away: hz.caseAway, front: hz.caseFront, why: hz.frontWhy, done: hz.caseDone }));
   check('heist: THE EAR — Benny waits by the marina on Isla Verde, gets in, and is taken to the lock-up',
     hz.benny.isla && hz.benny.nearMarina && hz.benny.aboard && hz.earDone.step === 2 && !hz.earDone.busy, JSON.stringify({ benny: hz.benny, done: hz.earDone }));
-  check('heist: THE WHEELS — a sedan will not do, nor a Vulture GT nobody has painted', hz.wrongCar && hz.unpainted.step === 2 && /paint/.test(hz.unpainted.obj || ''), JSON.stringify({ wrong: hz.wrongCar, unpainted: hz.unpainted }));
+  check('heist: THE WHEELS — a sedan will not do, nor a Vulture GT nobody has painted', hz.wrongCar && hz.unpainted.step === 2 && /na repintura/.test(hz.unpainted.obj || ''), JSON.stringify({ wrong: hz.wrongCar, unpainted: hz.unpainted }));
   check('heist: the paint shop sends a car out another colour', hz.paint.changed, JSON.stringify(hz.paint));
   check('heist: and the fresh-painted GT goes under the tarp at the lock-up', hz.wheelsDone.step === 3 && hz.wheelsDone.stored && hz.wheelsDone.gone, JSON.stringify(hz.wheelsDone));
   check('heist: THE JOB — the same car waits at the lock-up, and in the bank the hands go up', hz.ride && hz.handsUp, JSON.stringify({ ride: hz.ride, up: hz.handsUp }));
-  check('heist: walking out on Benny ends the try, not the job', !hz.walkedOut.busy && hz.walkedOut.step === 3 && /is off/.test(hz.walkedOut.msg) && hz.walkedOut.handsDown, JSON.stringify(hz.walkedOut));
+  check('heist: walking out on Benny ends the try, not the job', !hz.walkedOut.busy && hz.walkedOut.step === 3 && /abandonou o Benny/.test(hz.walkedOut.msg) && hz.walkedOut.handsDown, JSON.stringify(hz.walkedOut));
   check('heist: keep the floor — reach one in time and they think better of it; miss one and the alarm goes',
-    hz.floor.stopped === 1 && hz.floor.missed >= 1 && hz.floor.alarm === true && /thinks better|puts it down/.test(hz.stopMsg || ''), JSON.stringify({ floor: hz.floor, stop: hz.stopMsg }));
+    hz.floor.stopped === 1 && hz.floor.missed >= 1 && hz.floor.alarm === true && /desista|baixa a mão/.test(hz.stopMsg || ''), JSON.stringify({ floor: hz.floor, stop: hz.stopMsg }));
   check('heist: the vault swings, the bags are yours, and outside the alarm has the street waiting — four stars',
     hz.bags.door && hz.bags.phase === 'out' && hz.street.phase === 'run' && hz.street.wanted === 4, JSON.stringify({ bags: hz.bags, street: hz.street }));
   check('heist: lose them, back to the lock-up: $25,000, the front page, a card, and it is done',
     hz.payday.paid === 25000 && hz.payday.step === 4 && !hz.payday.busy && hz.payday.paper && hz.payday.card && !hz.payday.offered && hz.payday.bank, JSON.stringify(hz.payday));
-  check('heist: X twice walks away from a part, which waits to be done again', !hz.abandoned.busy && hz.abandoned.step === 0 && /walked away/.test(hz.abandoned.msg), JSON.stringify(hz.abandoned));
+  check('heist: X twice walks away from a part, which waits to be done again', !hz.abandoned.busy && hz.abandoned.step === 0 && /desistiu/.test(hz.abandoned.msg), JSON.stringify(hz.abandoned));
 
   // ---------- 5u: businesses that pay ----------
   // Buy the barber outright at its counter, let a day's trade fill the
@@ -9730,7 +9730,7 @@ function withTimeout(p, ms) {
       r.forSale = buyRow && { price: buyRow.price, ds: buyRow.ds };
       var c0 = P.cash;
       SH.buy('biz_buy');
-      r.bought = { owns: B.owns('barber0'), paid: c0 - P.cash, till: row('biz_till') && row('biz_till').off, msg: last(/is yours/) };
+      r.bought = { owns: B.owns('barber0'), paid: c0 - P.cash, till: row('biz_till') && row('biz_till').off, msg: last(/é seu/) };
       SH.close();
       // --- a day's trade, and the till emptied ---
       B.accrue(GAME.DAY_SECONDS);
@@ -9745,7 +9745,7 @@ function withTimeout(p, ms) {
       var p0 = pages.length;
       B.accrue(GAME.DAY_SECONDS * 5);
       B.accrue(GAME.DAY_SECONDS);
-      r.full = { till: B.till('barber0'), cap: B.cap('barber0'), pages: pages.slice(p0).filter(function (t) { return /till at/.test(t); }).length };
+      r.full = { till: B.till('barber0'), cap: B.cap('barber0'), pages: pages.slice(p0).filter(function (t) { return /encheu/.test(t); }).length };
       var at = SH.locations().filter(function (l) { return l.id === 'barber0'; })[0].at;
       r.blip = (SH.blips().filter(function (b) { return Math.abs(b.x - at.x) < 0.1 && Math.abs(b.z - at.z) < 0.1; })[0] || {}).color;
       // --- a hold-up there: he runs with the till; put him down and it is on the pavement ---
@@ -9755,7 +9755,7 @@ function withTimeout(p, ms) {
       var full = B.till('barber0');
       r.robOn = S.start('robbery');
       var ev = S.event;
-      r.rob = ev && { shop: ev.shop.id, stolen: ev.stolen, till: B.till('barber0'), msg: last(/STOP, THIEF/) };
+      r.rob = ev && { shop: ev.shop.id, stolen: ev.stolen, till: B.till('barber0'), msg: last(/seu lugar/) };
       if (ev) {
         ff(2);
         GAME.peds.kill(ev.thief, 'gun', true); ff(0.3);
@@ -9783,14 +9783,14 @@ function withTimeout(p, ms) {
     return r;
   });
   check('business: the barber is for sale at its own counter, and buying it is $12,000',
-    bz.forSale && bz.forSale.price === 12000 && bz.bought.owns && bz.bought.paid === 12000 && bz.bought.till === true && /is yours/.test(bz.bought.msg), JSON.stringify({ sale: bz.forSale, bought: bz.bought }));
+    bz.forSale && bz.forSale.price === 12000 && bz.bought.owns && bz.bought.paid === 12000 && bz.bought.till === true && /é seu/.test(bz.bought.msg), JSON.stringify({ sale: bz.forSale, bought: bz.bought }));
   check('business: a day\'s trade fills the till, and THE TILL empties it into your pocket',
-    bz.day === 600 && /\$600 waiting/.test(bz.tillRow || '') && bz.took.got === 600 && bz.took.till === 0, JSON.stringify({ day: bz.day, row: bz.tillRow, took: bz.took }));
+    bz.day === 600 && /\$600 esperando/.test(bz.tillRow || '') && bz.took.got === 600 && bz.took.till === 0, JSON.stringify({ day: bz.day, row: bz.tillRow, took: bz.took }));
   check('business: left, it holds three days, and Lola says so once', bz.full.till === bz.full.cap && bz.full.cap === 1800 && bz.full.pages === 1, JSON.stringify(bz.full));
   check('business: a place of yours is green on the radar', bz.blip === '#5dff9e', String(bz.blip));
   check('business: a hold-up at yours takes the till; put the thief down and it is all in the bag',
     // (back in hand is the bag and whatever loose change he dropped beside it)
-    bz.robOn && bz.rob.shop === 'barber0' && bz.rob.stolen === 1800 && bz.rob.till === 0 && /your place/.test(bz.rob.msg) && bz.bag === 1800 && bz.backInHand >= 1800 && bz.backInHand < 1900,
+    bz.robOn && bz.rob.shop === 'barber0' && bz.rob.stolen === 1800 && bz.rob.till === 0 && /seu lugar/.test(bz.rob.msg) && bz.bag === 1800 && bz.backInHand >= 1800 && bz.backInHand < 1900,
     JSON.stringify({ rob: bz.rob, bag: bz.bag, back: bz.backInHand }));
   check('business: the bar in the Lucky Gull is for sale too', bz.bar === 45000, String(bz.bar));
   check('business: and Lola counts them, and says where the money is', /business/i.test(bz.money || '') && /Businesses: 1 of 6/.test(bz.how || ''), JSON.stringify({ money: bz.money, how: bz.how }));
@@ -9970,7 +9970,7 @@ function withTimeout(p, ms) {
       GAME.test.teleport(t.pos.x + Math.sin(side) * 2.2, t.pos.z + Math.cos(side) * 2.2);
       P.heading = Math.atan2(t.pos.x - P.pos.x, t.pos.z - P.pos.z);
       GAME.test.pressKey('KeyF', true); ff(0.05); GAME.test.pressKey('KeyF', false); ff(0.6);
-      r.rattled = { inCar: P.inCar, his: t.occupied === 'ai', active: !!M.active, msg: msgs.filter(function (m) { return /Locked/.test(m); })[0] || '' };
+      r.rattled = { inCar: P.inCar, his: t.occupied === 'ai', active: !!M.active, msg: msgs.filter(function (m) { return /Trancado/.test(m); })[0] || '' };
       // --- boxed in: a van across the road in front of him, you in it, once
       // he is going forwards again ---
       for (var gw = 0; gw < 40 && t.speed < 6; gw++) ff(0.1);
@@ -9997,7 +9997,7 @@ function withTimeout(p, ms) {
       GAME.vehicles.damageCar(t, t.hp - a.maxHp * 0.6, 'bullet', true);
       var s0 = shots.length;
       for (var k = 0; k < 40; k++) { van.pos.set(t.pos.x - Math.sin(t.heading) * 15, van.pos.y, t.pos.z - Math.cos(t.heading) * 15); van.heading = t.heading; ff(0.1); }
-      r.hurt = { said: msgs.some(function (m) { return /shooting back/.test(m); }), shots: shots.slice(s0).filter(function (x) { return x === 'perp'; }).length };
+      r.hurt = { said: msgs.some(function (m) { return /atirando pela janela/.test(m); }), shots: shots.slice(s0).filter(function (x) { return x === 'perp'; }).length };
       // --- knocked about till he gives up: on foot, with a gun, and not done ---
       GAME.vehicles.damageCar(t, t.hp - a.maxHp * 0.15, 'bullet', true);
       ff(0.3);
@@ -10071,7 +10071,7 @@ function withTimeout(p, ms) {
   check('loose ends: the bookkeeper is running from the off, flat out, and his car is locked',
     le.started === 'hit1' && le.running && le.running.locked && le.running.bolt && le.running.desired >= 20, JSON.stringify({ started: le.started, running: le.running }));
   check('loose ends: F at his window is a locked door — the car stays his and the job goes on',
-    le.rattled && !le.rattled.inCar && le.rattled.his && le.rattled.active && /Locked/.test(le.rattled.msg), JSON.stringify(le.rattled));
+    le.rattled && !le.rattled.inCar && le.rattled.his && le.rattled.active && /Trancado/.test(le.rattled.msg), JSON.stringify(le.rattled));
   check('loose ends: boxed in by a van across the road, he gets himself out of it',
     le.boxed && le.boxed.clear >= 30, JSON.stringify(le.boxed));
   check('loose ends: hurt, he shoots back out of the window',
@@ -10083,7 +10083,7 @@ function withTimeout(p, ms) {
   check('loose ends: down, the ledger is on him — still not over',
     le.ledger && le.ledger.phase === 'ledger' && le.ledger.there && !le.ledger.passed, JSON.stringify(le.ledger));
   check('loose ends: taken, it goes to Lola\'s lock-up, with time to do it',
-    le.taken && le.taken.phase === 'deliver' && le.taken.held && le.taken.time >= 80 && /lock-up/.test(le.taken.obj), JSON.stringify(le.taken));
+    le.taken && le.taken.phase === 'deliver' && le.taken.held && le.taken.time >= 80 && /depósito da Lola/.test(le.taken.obj), JSON.stringify(le.taken));
   check('loose ends: Rico\'s men come for it in a locked car, and close in',
     le.heavies && le.heavies.came && le.heavies.locked && le.heavies.closest < Math.min(60, le.heavies.d0 - 40), JSON.stringify(le.heavies));
   check('loose ends: on foot beside them, they get out with guns',
@@ -10137,7 +10137,7 @@ function withTimeout(p, ms) {
       if (!SH.current) SH.open('cabs0');
       var row = function (id) { return SH.items(cab).filter(function (q) { return q.id === id; })[0] || null; };
       var buyRow = row('biz_buy');
-      r.forSale = buyRow && { price: buyRow.price, says: /every fare you drive/.test(buyRow.ds) };
+      r.forSale = buyRow && { price: buyRow.price, says: /cada entrega que você faz/.test(buyRow.ds) };
       var c0 = P.cash;
       SH.buy('biz_buy');
       r.bought = { owns: B.owns('cabs0'), paid: c0 - P.cash, rate: B.rate('cabs0') };
@@ -12154,7 +12154,7 @@ function withTimeout(p, ms) {
     imp.back = await tpage.evaluate(function () { return { hash: location.hash, cash: GAME.player.cash }; });
   } catch (e) { imp.error = String(e).slice(0, 160); }
   check('touch: IMPORT SAVE opens a page of its own, with no city loaded behind the file picker', imp.light === true, JSON.stringify(imp));
-  check('touch: a file that is not a save is turned away there', /not a Neon Mayhem save/.test(imp.refused || ''), JSON.stringify(imp));
+  check('touch: a file that is not a save is turned away there', /não é um save de Neon Mayhem/.test(imp.refused || ''), JSON.stringify(imp));
   check('touch: and a save comes in and the game loads with it', imp.back && imp.back.hash === '' && imp.back.cash === 13579, JSON.stringify(imp));
   check('touch: zero page errors on the touch layer', touchErrors.length === 0, touchErrors[0]);
   await tctx.close();
@@ -12694,7 +12694,7 @@ function withTimeout(p, ms) {
       r.r0act = M.act && M.act.kind;
       // the part won is said out loud before what comes next, and the
       // mission's title says this is the same job going on
-      r.r0said = { won: paged.some(function (t) { return /mess/.test(t); }), next: paged.some(function (t) { return /friends/.test(t); }),
+      r.r0said = { won: paged.some(function (t) { return /bagunça/.test(t); }), next: paged.some(function (t) { return /friends/.test(t); }),
         title: document.getElementById('mission-title').textContent };
       r.r0still = !!M.active && bests.rampage0 === undefined;
       // fail it there, and the retry starts the rampage again
@@ -12745,7 +12745,7 @@ function withTimeout(p, ms) {
       var it = M.getObjectivePoint();
       if (it) { GAME.test.teleport(it[0], it[1]); GAME.test.fastForward(0.3); }
       r.h0act2 = M.act && M.act.kind;
-      r.h0lockup = /lock-up/.test(M.objectiveText());
+      r.h0lockup = /depósito da Lola/.test(M.objectiveText());
       var to = M.getObjectivePoint();
       if (to) { GAME.test.teleport(to[0], to[1]); GAME.test.fastForward(0.5); }
       r.h0done = !M.active && bests.hit0 !== undefined;
@@ -12789,9 +12789,9 @@ function withTimeout(p, ms) {
   });
   check('acts: a rampage won goes on — his friends come for you', acts.r0 && acts.r0act === 'heavies' && acts.r0still, JSON.stringify(acts));
   check('acts: the part won is said before what comes next, and the title reads PART 2',
-    acts.r0said && acts.r0said.won && acts.r0said.next && /PART 2/.test(acts.r0said.title), JSON.stringify(acts.r0said));
+    acts.r0said && acts.r0said.won && acts.r0said.next && /PARTE 2/.test(acts.r0said.title), JSON.stringify(acts.r0said));
   check('acts: with the scenes on it is a call — "now that\'s a mess" — and they come once she has said it',
-    acts.r0call && acts.r0call.scene && /mess/.test(acts.r0call.line) && acts.r0call.waiting && acts.r0call.after === 'heavies', JSON.stringify(acts.r0call));
+    acts.r0call && acts.r0call.scene && /bagunça/.test(acts.r0call.line) && acts.r0call.waiting && acts.r0call.after === 'heavies', JSON.stringify(acts.r0call));
   check('acts: failed in a later act, the retry starts the job from the top', acts.retryTop, JSON.stringify(acts));
   check('acts: and with them down, it is passed', acts.r0done, JSON.stringify(acts));
   check('acts: the warehouse foreman waits down the street with his crew', acts.r1act === 'crew' && acts.r1away > 40 && acts.r1men >= 4 && acts.r1boss, JSON.stringify(acts));
@@ -14249,7 +14249,7 @@ function withTimeout(p, ms) {
         for (var i = 0; i < 60 * 8 && !c.dead; i++) { c.pitch = 0; ff(1 / 60); maxX = Math.max(maxX, c.pos.x); }
       } finally { GAME.input.keys.KeyW = false; GAME.hud.message = m0; }
       r.channel = { maxX: Math.round(maxX), alive: !c.dead, headingWest: Math.sin(c.heading) < -0.3, stars: GAME.police.wanted,
-        told: msgs.some(function (t) { return /RESTRICTED AIRSPACE/.test(t) && /Turning you back/.test(t); }) };
+        told: msgs.some(function (t) { return /ESPAÇO AÉREO RESTRITO/.test(t) && /Fazendo você voltar/.test(t); }) };
     } finally {
       if (P.inCar) GAME.exitCar();
       if (!c.dead) GAME.vehicles.removeCar(c);
@@ -15034,8 +15034,8 @@ function withTimeout(p, ms) {
       var lastI = isl[isl.length - 1];
       St.credit(lastI.idx, 1.2, 20, 0, 'NICE JUMP!   1.2s · 20m');
       r.islaLast = { spot: !!C.tankSpot && C.tankSpot.vtype === 'tank' && C.parkedSpots.indexOf(C.tankSpot) >= 0,
-        card: shares.some(function (o) { return /EVERY STUNT JUMP/.test(o.title) && /TANK/.test(JSON.stringify(o.stats)); }),
-        said: said(/TANK waits for you at the airport/), every: St.everyJump };
+        card: shares.some(function (o) { return o.slug === 'every-stunt-jump' && /TANK/.test(JSON.stringify(o.stats)); }),
+        said: said(/um TANQUE espera você no aeroporto/), every: St.everyJump };
       // ...and there it stands, beside the monster truck, yours to drive
       var sp = C.tankSpot;
       GAME.test.teleport(sp.x + 25, sp.z); ff(0.6);
@@ -15047,17 +15047,17 @@ function withTimeout(p, ms) {
       set(main.length - 1, isl.length, false, true);
       var lastM = main[main.length - 1];
       St.credit(lastM.idx, 1.2, 20, 0, 'NICE JUMP!   1.2s · 20m');
-      r.mainLast = { spot: !!C.tankSpot, card: shares.some(function (o) { return /STUNT JUMPS/.test(o.title) && /MONSTER TRUCK · TANK/.test(JSON.stringify(o.stats)); }),
-        said: said(/a TANK beside it/) };
+      r.mainLast = { spot: !!C.tankSpot, card: shares.some(function (o) { return o.slug === 'all-stunt-jumps' && /MONSTER TRUCK · TANK/.test(JSON.stringify(o.stats)); }),
+        said: said(/um TANQUE ao lado/) };
       dropTank(); shares.length = 0;
       // --- a save that had done both already: it is there, and you are told, once
       set(main.length, isl.length, true, true);
       r.loaded = !!C.tankSpot;
       var m0 = window.__msgs.length;
       GAME.missions.checkCompletion();
-      var told = window.__msgs.slice(m0).filter(function (t) { return /TANK waits/.test(t); }).length;
+      var told = window.__msgs.slice(m0).filter(function (t) { return /um TANQUE espera você no aeroporto/.test(t); }).length;
       GAME.missions.checkCompletion();
-      r.toldOnce = told === 1 && window.__msgs.slice(m0).filter(function (t) { return /TANK waits/.test(t); }).length === 1 && GAME.prefs.tankTold === true;
+      r.toldOnce = told === 1 && window.__msgs.slice(m0).filter(function (t) { return /um TANQUE espera você no aeroporto/.test(t); }).length === 1 && GAME.prefs.tankTold === true;
       dropTank();
       // --- the mainland alone is not every jump
       set(main.length, isl.length - 1, true, false);
@@ -15562,11 +15562,11 @@ function withTimeout(p, ms) {
       if (!S.start('van')) return r;
       var ev = S.event, van = ev.van;
       r.looks = { beacon: !!(van.mesh.userData.beacon && van.mesh.userData.beacon.length === 2), label: van.label };
-      r.both = paged.some(function (t) { return /back doors/.test(t) && /lock-up/.test(t); });
+      r.both = paged.some(function (t) { return /portas traseiras/.test(t) && /depósito/.test(t); });
       // far off, nothing on the objective line; close by, what to do
       r.farObj = obj();
       GAME.test.teleport(van.pos.x + 7, van.pos.z + 7); ff(0.4);
-      r.near = { hint: said.some(function (t) { return /security van/i.test(t) && /lock-up/.test(t); }), obj: obj() };
+      r.near = { hint: said.some(function (t) { return /van de segurança|VAN DE SEGURANÇA/i.test(t) && /depósito da Lola/.test(t); }), obj: obj() };
       // hit, the doors count down and it runs, away from you
       van.byPlayer = false;
       GAME.vehicles.damageCar(van, ev.hp0 * 0.35, 'gun', true); ff(0.3);
@@ -15589,7 +15589,7 @@ function withTimeout(p, ms) {
       var cash0 = P.cash;
       GAME.police.setWanted(2);
       atDoor(); said.length = 0; ff(1.5);
-      r.hot = { paid: P.cash - cash0, still: S.event === ev && P.car === van, told: said.some(function (t) { return /Too hot/.test(t); }), obj: obj() };
+      r.hot = { paid: P.cash - cash0, still: S.event === ev && P.car === van, told: said.some(function (t) { return /Quente demais/.test(t); }), obj: obj() };
       // delivered once they're lost: to black, paid, out, the van rolled inside, back in
       GAME.police.clearWanted();
       atDoor(); ff(0.2);
@@ -15608,15 +15608,15 @@ function withTimeout(p, ms) {
     return r;
   });
   check('van: it looks the part — a SECURITY van, amber beacon and all — and Lola says both ways in',
-    sv.looks && sv.looks.beacon && sv.looks.label === 'Security Van' && sv.both, JSON.stringify({ looks: sv.looks, both: sv.both }));
+    sv.looks && sv.looks.beacon && sv.looks.label === 'Van de Segurança' && sv.both, JSON.stringify({ looks: sv.looks, both: sv.both }));
   check('van: close by, the objective line says what to do and that the doors are whole; far off, nothing',
-    sv.near && sv.near.hint && /doors are at 100%/.test(sv.near.obj) && /lock-up/.test(sv.near.obj) && sv.farObj === '', JSON.stringify({ far: sv.farObj, near: sv.near }));
+    sv.near && sv.near.hint && /estão a 100%/.test(sv.near.obj) && /depósito da Lola/.test(sv.near.obj) && sv.farObj === '', JSON.stringify({ far: sv.farObj, near: sv.near }));
   check('van: hit it and the doors count down, and it puts its foot down and runs from you',
-    sv.hit && /doors are at ([1-9]\d?)%/.test(sv.hit.obj) && !/100%/.test(sv.hit.obj) && sv.hit.desired > 9 && sv.hit.away, JSON.stringify(sv.hit));
+    sv.hit && /estão a ([1-9]\d?)%/.test(sv.hit.obj) && !/100%/.test(sv.hit.obj) && sv.hit.desired > 9 && sv.hit.away, JSON.stringify(sv.hit));
   check('van: take it, and the guard calls it in, and the lock-up is marked and on the line',
-    sv.taken && sv.taken.inIt && sv.taken.wanted >= 2 && sv.taken.marked && !sv.taken.vanRing && /lock-up/.test(sv.taken.obj), JSON.stringify(sv.taken));
+    sv.taken && sv.taken.inIt && sv.taken.wanted >= 2 && sv.taken.marked && !sv.taken.vanRing && /depósito/.test(sv.taken.obj), JSON.stringify(sv.taken));
   check('van: with the law on you Lola won\'t open up — too hot, lose them first',
-    sv.hot && sv.hot.paid === 0 && sv.hot.still && sv.hot.told && /Lose the law/.test(sv.hot.obj), JSON.stringify(sv.hot));
+    sv.hot && sv.hot.paid === 0 && sv.hot.still && sv.hot.told && /não recebe com calor/.test(sv.hot.obj), JSON.stringify(sv.hot));
   check('van: once they\'re lost it goes to black, rolls in for $1,500, and comes back up with you at the door',
     sv.black && sv.delivered && sv.delivered.paid === 1500 && sv.delivered.over && sv.delivered.out && sv.delivered.inside && sv.delivered.obj === '' && sv.delivered.lit, JSON.stringify({ black: sv.black, delivered: sv.delivered }));
 
@@ -15716,7 +15716,7 @@ function withTimeout(p, ms) {
     return r;
   });
   check('launch: walking into the bank says what the vault is for — before the bridges, and where the big score stands after',
-    /once the bridges/.test(bk.shut) && /THE BIG SCORE/.test(bk.open) && /ask her/.test(bk.open) && /next is THE WHEELS/.test(bk.mid), JSON.stringify(bk));
+    /quando as pontes/.test(bk.shut) && /THE BIG SCORE/.test(bk.open) && /pergunte a ela/.test(bk.open) && /próximo é O CARRO/.test(bk.mid), JSON.stringify(bk));
   // a RESET wiped the save and left the photos: a fresh Costa Rosa opened
   // on a full album. (The wipe itself, without the reload RESET then does.)
   var wp = null;
@@ -16441,7 +16441,7 @@ function withTimeout(p, ms) {
       Sy.step = 'afterhours'; ff(1);
       var q = lola();
       r.ah = { ped: !!(q && q.ped), blip: SG.blips().some(function (b) { return b.color === '#ff6fb8'; }), listed: SG.hours().some(function (h) { return h.id === 'lola'; }), total: SG.total,
-        onHours: SG.onHours('lola'), leftovers: GAME.missions.getBlips().some(function (b) { return b.name === 'LEFTOVERS'; }) };
+        onHours: SG.onHours('lola'), leftovers: GAME.missions.getBlips().some(function (b) { return b.name === 'OS QUE SOBRARAM'; }) };
       at(20); ff(1); r.ah.night = !!q.ped; r.ah.nightHours = SG.onHours('lola');
       GAME.timeMode = 'night'; r.ah.pinned = SG.onHours('lola'); GAME.timeMode = 'auto';
       at(14); ff(1); r.ah.back = !!q.ped;
@@ -16502,7 +16502,7 @@ function withTimeout(p, ms) {
       r.cr.p = GAME.credits.progress;
       GAME.credits.skip(); ff(3.5);
       r.free = { active: GAME.credits.active, frozen: GAME.sceneOpen, hud: document.body.classList.contains('credits-on'), seen: !!GAME.prefs.creditsSeen,
-        time: GAME.timeMode, next: Sy.next(), complete: Sy.complete, page: lastPage(), leftovers: GAME.missions.getBlips().some(function (b) { return b.name === 'LEFTOVERS'; }) };
+        time: GAME.timeMode, next: Sy.next(), complete: Sy.complete, page: lastPage(), leftovers: GAME.missions.getBlips().some(function (b) { return b.name === 'OS QUE SOBRARAM'; }) };
       L.open(); r.free.hello = L.says; L.close();
       GAME.test.teleport(ls.x + 500, ls.z); ff(1);
       at(14); GAME.test.teleport(ls.x + 25, ls.z); ff(1.5);

@@ -23,7 +23,7 @@
 // A job that goes wrong is tried again from that part, not from the camera.
 GAME.heist = (function () {
   var PAY = 25000, CRACK = 32, REACH = 4.5;
-  var STEPS = ['CASE IT', 'THE EAR', 'THE WHEELS', 'THE JOB'];
+  var STEPS = ['ESTUDAR O BANCO', 'O OUVIDO', 'O CARRO', 'O GOLPE'];
   var LOCKUP = { x: -140, z: 206 };
   var job = null, enabled = true, route = null, routeT = 0, ring = null, abandonAsk = 0;
   var bankRoom = null, bankLoc = null, shed = null, benny = null;
@@ -165,26 +165,26 @@ GAME.heist = (function () {
     if (GAME.track) GAME.track('heist-passed-' + n, 'The Big Score passed: ' + STEPS[n]);
     GAME.audio.sting('win');
     if (GAME.haptics && GAME.haptics.win) GAME.haptics.win();
-    say('THE BIG SCORE — ' + STEPS[n] + ': DONE' + (line ? '  ·  ' + line : ''), 5);
+    say('THE BIG SCORE — ' + STEPS[n] + ': FEITO' + (line ? '  ·  ' + line : ''), 5);
     GAME.save();
     tidy();
     var next = [
-      'The Señora likes the pictures. That vault is a Keller — and the man who can open a Keller is Benny "the Ear", at the marina on Isla Verde. Call me when you want him.',
-      'Benny\'s settled in at the lock-up. He says no getaway car of his is going to be a colour anybody has seen. Call me.',
-      'Under the tarp, and pretty. That\'s everything. When you\'re ready — and I mean ready — call me, and we go.'
+      'A Señora gostou das fotos. Esse cofre é um Keller — e quem abre um Keller é o Benny, “o Ouvido”, na marina em Isla Verde. Ligue quando quiser ele.',
+      'Benny já está no depósito. Diz que nenhum carro de fuga dele vai ter uma cor que alguém já viu. Ligue para mim.',
+      'Debaixo da lona, e bonito. É tudo. Quando estiver pronto — pronto mesmo — ligue, e vamos.',
     ][n];
     if (next) lola(next, 9);
   }
   function fail(reason) {
     if (GAME.track) GAME.track('heist-failed-' + job.step, 'The Big Score failed: ' + STEPS[job.step]);
     GAME.audio.sting('wasted');
-    say('THE BIG SCORE — ' + STEPS[job.step] + ' is off: ' + reason + '  ·  call Lola to go again', 4.5);
+    say('THE BIG SCORE — ' + STEPS[job.step] + ' cancelado: ' + reason + '  ·  ligue para Lola e tente de novo', 4.5);
     tidy();
   }
   function abandon() {
     if (!job) return false;
     abandonAsk = 0;
-    fail('you walked away from it');
+    fail('você desistiu');
     return true;
   }
 
@@ -192,7 +192,7 @@ GAME.heist = (function () {
   function caseBegin(j) {
     j.snap0 = GAME.photo ? GAME.photo.lastSnap : 0;
     j.front = false; j.vault = false;
-    objective('Two pictures (' + photoKey() + '): the Savings & Loan from across the street, and its vault from inside.');
+    objective('Duas fotos (' + photoKey() + '): a Savings & Loan do outro lado da rua, e o cofre lá dentro.');
     var b = bank();
     target(b.at.x, b.at.z);
   }
@@ -207,19 +207,19 @@ GAME.heist = (function () {
       var tx = v.x - cam.position.x, ty = 1.75 - cam.position.y, tz = v.z - cam.position.z, tl = Math.hypot(tx, ty, tz) || 1;
       var dot = (fwd.x * tx + fwd.y * ty + fwd.z * tz) / tl;
       if (d < 13 && dot > 0.85) {
-        if (!j.vault) { j.vault = true; say('The vault. Benny will want to see that.', 3); }
-      } else say('Not much use — the vault is the round door at the back.', 2.5);
+        if (!j.vault) { j.vault = true; say('O cofre. Benny vai querer ver isso.', 3); }
+      } else say('Não ajuda muito — o cofre é a porta redonda dos fundos.', 2.5);
     } else {
       var F = bankFront(), c = GAME.cameraObj.position, cd = dist(c, F.x, F.z), gy = GAME.city.groundY(F.x, F.z);
-      if (cd < 12) say('Too close — from across the street.', 2.5);
-      else if (cd > 95) say('Too far — she wants the bank, not the block.', 2.5);
-      else if (!GAME.inPlainView(F.x + F.nx * 0.8, gy + 5, F.z + F.nz * 0.8)) say('No bank in that one. Try again.', 2.5);
-      else if (!j.front) { j.front = true; say('The front. Doors, windows, the way out.', 3); }
+      if (cd < 12) say('Perto demais — do outro lado da rua.', 2.5);
+      else if (cd > 95) say('Longe demais — ela quer o banco, não o quarteirão.', 2.5);
+      else if (!GAME.inPlainView(F.x + F.nx * 0.8, gy + 5, F.z + F.nz * 0.8)) say('Nessa não saiu o banco. Tente de novo.', 2.5);
+      else if (!j.front) { j.front = true; say('A frente. Portas, janelas, a saída.', 3); }
     }
-    if (j.front && j.vault) done('"Nice pictures," says the Señora.');
-    else objective(j.front ? 'Now the vault, from inside (' + photoKey() + ') — walk in like a customer.'
-      : j.vault ? 'Now the front, from across the street (' + photoKey() + ').'
-        : 'Two pictures (' + photoKey() + '): the Savings & Loan from across the street, and its vault from inside.');
+    if (j.front && j.vault) done('"Belas fotos," diz a Señora.');
+    else objective(j.front ? 'Agora o cofre, lá dentro (' + photoKey() + ') — entre como cliente.'
+      : j.vault ? 'Agora a frente, do outro lado da rua (' + photoKey() + ').'
+        : 'Duas fotos (' + photoKey() + '): a Savings & Loan do outro lado da rua, e o cofre lá dentro.');
   }
 
   // ---------- 2. THE EAR ----------
@@ -228,7 +228,7 @@ GAME.heist = (function () {
     var M = GAME.city.islaPois.marina;
     j.spot = kerb(M.x + 30, M.z + 8);
     j.phase = 'find';
-    objective('Pick up Benny "the Ear" at the marina on Isla Verde — in something with four wheels.');
+    objective('Pegue o Benny, “o Ouvido”, na marina em Isla Verde — num carro de quatro rodas.');
     target(j.spot.x, j.spot.z);
   }
   function earStep(j, dt) {
@@ -236,7 +236,7 @@ GAME.heist = (function () {
     // shot on the quay: the part is off. Left alone, he lay there while the
     // part waited for a man who was never getting in (and once his body was
     // cleared, it walked a ghost to your car)
-    if (j.ped && (j.ped.dead || j.ped.gone)) { j.ped = null; return fail('Benny is dead. Nobody else can open that vault.'); }
+    if (j.ped && (j.ped.dead || j.ped.gone)) { j.ped = null; return fail('Benny morreu. Ninguém mais abre esse cofre.'); }
     if (j.phase === 'find') {
       // he is there when you are near enough to see him
       if (!j.ped && dist(f, j.spot.x, j.spot.z) < 140) {
@@ -261,7 +261,7 @@ GAME.heist = (function () {
       if (dd < 2.2) {
         GAME.peds.removePed(ped2); j.ped = null;
         j.phase = 'ride';
-        objective('Get Benny to Lola\'s lock-up by the harbour.');
+        objective('Leve Benny ao depósito da Lola, junto ao porto.');
         target(LOCKUP.x, LOCKUP.z);
         return;
       }
@@ -272,14 +272,14 @@ GAME.heist = (function () {
     }
     if (j.phase === 'ride') {
       var rc = p.inCar && p.car;
-      if (rc && dist(rc.pos, LOCKUP.x, LOCKUP.z) < 10 && Math.abs(rc.speed) < 3) done('Benny is at the lock-up.');
-      else if (!rc && dist(p.pos, LOCKUP.x, LOCKUP.z) < 6) done('Benny is at the lock-up.');
+      if (rc && dist(rc.pos, LOCKUP.x, LOCKUP.z) < 10 && Math.abs(rc.speed) < 3) done('Benny está no depósito.');
+      else if (!rc && dist(p.pos, LOCKUP.x, LOCKUP.z) < 6) done('Benny está no depósito.');
     }
   }
 
   // ---------- 3. THE WHEELS ----------
   function wheelsBegin(j) {
-    objective('A Vulture GT — the sports car — through the paint shop, then into the lock-up.');
+    objective('Um Vulture GT — o carro esporte — pela repintura, depois para o depósito.');
     target(null);
   }
   function nearestSpray(x, z) {
@@ -293,11 +293,11 @@ GAME.heist = (function () {
   function wheelsStep(j) {
     var p = P(), car = p.inCar && p.car;
     if (!car) {
-      if (j.phase !== 'foot') { j.phase = 'foot'; objective('A Vulture GT — the sports car — through the paint shop, then into the lock-up.'); target(null); }
+      if (j.phase !== 'foot') { j.phase = 'foot'; objective('Um Vulture GT — o carro esporte — pela repintura, depois para o depósito.'); target(null); }
       return;
     }
     if (car.type !== 'sports') {
-      if (j.phase !== 'wrong') { j.phase = 'wrong'; objective('Not that. A Vulture GT — the sports car.'); target(null); }
+      if (j.phase !== 'wrong') { j.phase = 'wrong'; objective('Não esse. Um Vulture GT — o carro esporte.'); target(null); }
       return;
     }
     var fresh = car.resprayT >= j.t0;
@@ -305,12 +305,12 @@ GAME.heist = (function () {
       if (j.phase !== 'paint') {
         j.phase = 'paint';
         var sp = nearestSpray(car.pos.x, car.pos.z);
-        objective('That\'ll do. Now a fresh colour on it — the paint shop.');
+        objective('Serve. Agora uma cor nova nele — na repintura.');
         if (sp) target(sp.x, sp.z);
       }
       return;
     }
-    if (j.phase !== 'home') { j.phase = 'home'; objective('Fresh paint. Into the lock-up with it.'); target(LOCKUP.x, LOCKUP.z); }
+    if (j.phase !== 'home') { j.phase = 'home'; objective('Pintura nova. Para dentro do depósito com ele.'); target(LOCKUP.x, LOCKUP.z); }
     if (dist(car.pos, LOCKUP.x, LOCKUP.z) < 9 && Math.abs(car.speed) < 2) {
       prefs().car = { type: car.type, color: car.color };
       GAME.exitCar();
@@ -318,14 +318,14 @@ GAME.heist = (function () {
       // street in front of you), till you are well off
       coverUp(car);
       GAME.vehicles.removeCar(car);
-      done('It goes under a tarp.');
+      done('Vai para baixo da lona.');
     }
   }
 
   // ---------- 4. THE JOB ----------
   function jobBegin(j) {
     j.phase = 'lockup';
-    objective('To the lock-up: the car and Benny are waiting.');
+    objective('Ao depósito: o carro e o Benny estão esperando.');
     target(LOCKUP.x, LOCKUP.z);
   }
   function spawnRide(j) {
@@ -344,19 +344,19 @@ GAME.heist = (function () {
       if (j.car && p.inCar && p.car === j.car) {
         j.phase = 'drive';
         say('BENNY: "Bags are in the back. So am I. Drive normal."', 3);
-        objective('To the Savings & Loan. Park out front.');
+        objective('À Savings & Loan. Estacione na frente.');
         target(b.at.x, b.at.z);
-      } else if (j.car && dist(f, LOCKUP.x, LOCKUP.z) < 30) objective('Get in. Benny\'s in the back.');
+      } else if (j.car && dist(f, LOCKUP.x, LOCKUP.z) < 30) objective('Entre. Benny está atrás.');
       return;
     }
-    if (j.car && (j.car.dead || j.car.gone) && (j.phase === 'drive' || j.phase === 'lockup')) return fail('the car is gone, and Benny with it.');
+    if (j.car && (j.car.dead || j.car.gone) && (j.phase === 'drive' || j.phase === 'lockup')) return fail('o carro sumiu, e Benny junto.');
     if (j.phase === 'drive' || j.phase === 'walk') {
       var c = j.car;
       // (parked out front or not, through the door is through the door)
       if (inBank()) { holdUp(j); return; }
       if (j.phase === 'drive' && p.inCar && p.car === c && dist(c.pos, b.at.x, b.at.z) < 16 && Math.abs(c.speed) < 2) {
         j.phase = 'walk';
-        objective('Out, and in through the door. Benny\'s behind you.');
+        objective('Desça e entre pela porta. Benny está atrás de você.');
       }
       return;
     }
@@ -366,14 +366,14 @@ GAME.heist = (function () {
       // out the door: the street, and what is coming down it
       j.phase = 'run';
       GAME.police.setWanted(j.alarm ? 4 : 3);
-      say(j.alarm ? 'They were waiting for you. GO!' : 'The alarm\'s ringing all down the strip. GO!', 3);
-      objective('Lose the heat, then back to the lock-up.');
+      say(j.alarm ? 'Estavam esperando por você. VÁ!' : 'O alarme está tocando em toda a orla. VÁ!', 3);
+      objective('Despiste a polícia e volte ao depósito.');
       target(LOCKUP.x, LOCKUP.z);
       return;
     }
     if (j.phase === 'run') {
       var hot = GAME.police.wanted > 0;
-      if (GAME.frame % 20 === 0) objective(hot ? 'Lose the heat, then back to the lock-up.' : 'Clean. Back to the lock-up.');
+      if (GAME.frame % 20 === 0) objective(hot ? 'Despiste a polícia e volte ao depósito.' : 'Limpo. Volte ao depósito.');
       if (!hot && dist(f, LOCKUP.x, LOCKUP.z) < 12) payday(j);
     }
   }
@@ -391,8 +391,8 @@ GAME.heist = (function () {
     benny.position.set(R.vault.x, 0, R.vault.z + 0.8);
     benny.rotation.y = 0;
     GAME.scene.add(benny);
-    say('EVERYBODY DOWN! — Benny goes for the dial. Keep the floor.', 3.5);
-    objective('Keep the floor while Benny works the dial.');
+    say('TODO MUNDO NO CHÃO! — Benny vai ao disco. Segure o salão.', 3.5);
+    objective('Segure o salão enquanto Benny mexe no disco.');
     GAME.hud.missionTimer(j.crack, false);
   }
   function handsUp(up) {
@@ -403,7 +403,7 @@ GAME.heist = (function () {
   }
   function floorStep(j, dt) {
     var R = room().bank, p = P();
-    if (!inBank()) return fail(j.phase === 'floor' ? 'you walked out on Benny.' : 'you left the bags.');
+    if (!inBank()) return fail(j.phase === 'floor' ? 'você abandonou o Benny.' : 'você deixou as sacolas.');
     if (j.phase === 'floor') {
       j.crack -= dt;
       GAME.hud.missionTimer(Math.max(0, j.crack), false);
@@ -423,7 +423,7 @@ GAME.heist = (function () {
           GAME.scene.add(m);
           j.reach = { e: e, x: sx, z: sz, t: REACH, mesh: m };
           e.fig.userData.pose = 'reach';
-          say(e.guard ? 'The guard is going for his radio — get over there!' : 'A teller is reaching for the alarm — stop her!', 2.5);
+          say(e.guard ? 'O guarda vai pegar o rádio — vá até lá!' : 'Uma atendente vai ao alarme — impeça!', 2.5);
           break;
         }
       }
@@ -432,13 +432,13 @@ GAME.heist = (function () {
         rr.t -= dt;
         rr.mesh.material.opacity = 0.5 + 0.4 * Math.abs(Math.sin(GAME.time * 8));
         if (U.dist2(p.pos.x, p.pos.z, rr.x, rr.z) < 1.4 * 1.4) {
-          say(rr.e.guard ? '"Easy, easy." He puts it down.' : 'She thinks better of it.', 2);
+          say(rr.e.guard ? '“Calma, calma.” Ele baixa a mão.' : 'Ela desiste.', 2);
           rr.e.fig.userData.pose = 'up';
           GAME.scene.remove(rr.mesh); rr.mesh.geometry.dispose(); rr.mesh.material.dispose();
           j.reach = null;
         } else if (rr.t <= 0) {
           j.alarm = true;
-          say(rr.e.guard ? 'He got a word out on the radio — they know.' : 'The silent alarm\'s gone — they\'ll be outside when you come out.', 3.5);
+          say(rr.e.guard ? 'Ele conseguiu avisar pelo rádio — já sabem.' : 'O alarme silencioso disparou — estarão lá fora quando você sair.', 3.5);
           GAME.scene.remove(rr.mesh); rr.mesh.geometry.dispose(); rr.mesh.material.dispose();
           j.reach = null;
         }
@@ -455,8 +455,8 @@ GAME.heist = (function () {
         j.bits.push({ kind: 'mesh', o: bm });
         GAME.hud.missionTimer(null);
         if (GAME.audio.ding) GAME.audio.ding();
-        say('BENNY: "And... open." — get the bags.', 3);
-        objective('The bags, on the trolley in the vault.');
+        say('BENNY: "E... abriu." — pegue as sacolas.', 3);
+        objective('As sacolas, no carrinho do cofre.');
       }
       return;
     }
@@ -467,8 +467,8 @@ GAME.heist = (function () {
     if (R.trolley.visible && j.swing > 0.85 && U.dist2(p.pos.x, p.pos.z, R.vault.x, R.vault.z) < 1.6 * 1.6) {
       R.trolley.visible = false;
       j.phase = 'out';
-      say('Bags in hand. OUT — the car is at the door.', 3);
-      objective('Out the door.');
+      say('Sacolas na mão. FORA — o carro está na porta.', 3);
+      objective('Pela porta.');
     }
   }
   // the bank put back the way it was, for the next customer
@@ -486,17 +486,17 @@ GAME.heist = (function () {
     prefs().car = null;
     GAME.audio.sting('win');
     if (GAME.haptics && GAME.haptics.win) GAME.haptics.win();
-    say('THE BIG SCORE  +$' + PAY.toLocaleString() + '  ·  Benny counts it twice.', 6);
+    say('THE BIG SCORE  +$' + PAY.toLocaleString() + '  ·  Benny conta duas vezes.', 6);
     GAME.save();
     if (GAME.herald) GAME.herald.front('heist', { alarm: j.alarm });
     if (GAME.share && GAME.share.show) {
       GAME.share.show({
-        slug: 'big-score', eyebrow: 'Costa Rosa · 1986', title: 'THE BIG SCORE', subtitle: 'The Savings & Loan, cleaned out',
+        slug: 'big-score', eyebrow: 'Costa Rosa · 1986', title: 'THE BIG SCORE', subtitle: 'A Savings & Loan, esvaziada',
         accent: '#e8c86a',
         stats: [
-          { label: 'Take', value: '$' + PAY.toLocaleString() },
-          { label: 'Alarm', value: j.alarm ? 'Tripped' : 'Quiet' },
-          { label: 'Time', value: Math.floor(took / 60) + ':' + ('0' + (took % 60)).slice(-2) }
+          { label: 'Levantado', value: '$' + PAY.toLocaleString() },
+          { label: 'Alarme', value: j.alarm ? 'Disparou' : 'Silencioso' },
+          { label: 'Tempo', value: Math.floor(took / 60) + ':' + ('0' + (took % 60)).slice(-2) }
         ]
       });
     }
@@ -540,16 +540,16 @@ GAME.heist = (function () {
     if (enabled && !nudged && offered() && !prefs().told && !(GAME.story && GAME.story.enabled) && !job && P().state === 'alive' && !(GAME.missions && GAME.missions.active) &&
         !(GAME.strangers && GAME.strangers.busy) && GAME.police.wanted === 0) {
       nudged = true; prefs().told = true; GAME.save();
-      lola('Hey, you — the Señora has something bigger than a ring on a map. Call me — THE BIG SCORE.', 8);
+      lola('Ei, você — a Señora tem algo maior que um anel no mapa. Ligue para mim — THE BIG SCORE.', 8);
     }
     if (!job) return;
     job.t += dt;
-    if (P().state !== 'alive') return fail(P().state === 'busted' ? 'you got busted.' : 'you went down.');
+    if (P().state !== 'alive') return fail(P().state === 'busted' ? 'você foi preso.' : 'você caiu.');
     // X twice walks away from it, as from a favour
     if (GAME.keyPressed('KeyX')) {
       if (GAME.time < abandonAsk) { abandon(); return; }
       abandonAsk = GAME.time + 3;
-      say((GAME.controls ? GAME.controls.label('KeyX') : 'X') + ' again to walk away from THE BIG SCORE', 3);
+      say((GAME.controls ? GAME.controls.label('KeyX') : 'X') + ' de novo para desistir de THE BIG SCORE', 3);
     }
     [caseStep, earStep, wheelsStep, jobStep][job.step](job, dt);
     stepRoute(dt);
@@ -587,19 +587,19 @@ GAME.heist = (function () {
   function bankHint() {
     if (job) return '';   // (a part under way has its own objective line)
     var n = step(), touch = GAME.isTouch;
-    var ask = touch ? '❚❚ → ASK LOLA' : GAME.controls ? GAME.controls.label('KeyL') : 'L';
-    if (n >= STEPS.length) return ' The vault\'s new door is still on order.';
-    if (!offered()) return GAME.story && GAME.story.enabled ? ' Rico banks here. The Señora knows it.'
-      : ' Lola has plans for that vault: once the bridges to Isla Verde are open, she\'ll call you about it.';
-    return ' The Señora\'s big score, and Lola runs it — ' + (n === 0 ? 'ask her (' + ask + ', THE BIG SCORE) to start it.' : 'next is ' + STEPS[n] + ' (' + ask + ', THE BIG SCORE).');
+    var ask = touch ? '❚❚ → PERGUNTAR À LOLA' :  GAME.controls ? GAME.controls.label('KeyL') : 'L';
+    if (n >= STEPS.length) return ' A porta nova do cofre ainda está encomendada.';
+    if (!offered()) return GAME.story && GAME.story.enabled ? ' Rico guarda dinheiro aqui. A Señora sabe.'
+      : ' A Lola tem planos para esse cofre: quando as pontes para Isla Verde abrirem, ela liga para você.';
+    return ' O grande golpe da Señora, e quem toca é a Lola — ' + (n === 0 ? 'pergunte a ela (' + ask + ', THE BIG SCORE) para começar.' : 'o próximo é ' + STEPS[n] + ' (' + ask + ', THE BIG SCORE).');
   }
   function board() {
     var n = step(), lines = STEPS.map(function (s, i) { return (i < n ? '✓ ' : i === n ? '▶ ' : '· ') + s; }).join('   ');
-    if (n >= STEPS.length) return { say: 'We did it. The Savings & Loan is still trying to work out how.', next: null };
-    var why = GAME.police.wanted > 0 ? ' Not with the law on you, though — lose them first.' : '';
+    if (n >= STEPS.length) return { say: 'Conseguimos. A Savings & Loan ainda está tentando entender como.', next: null };
+    var why = GAME.police.wanted > 0 ? ' Mas não com a polícia atrás de você — despiste antes.' : '';
     var say0 = n === 0
-      ? 'The Savings & Loan, on the strip — where Rico keeps the money that pays his men. The Señora wants it, done properly. First, pictures: the front from across the street, and the vault from inside. ' + lines + why
-      : 'Where we are: ' + lines + '. Next is ' + STEPS[n] + '.' + why;
+      ? 'A Savings & Loan, na orla — onde Rico guarda o dinheiro que paga os homens dele. A Señora quer, feito direito. Primeiro, fotos: a frente do outro lado da rua, e o cofre lá dentro. ' + lines + why
+      : 'Onde estamos: ' + lines + '. O próximo é ' + STEPS[n] + '.' + why;
     return { say: say0, next: GAME.police.wanted > 0 ? null : STEPS[n] };
   }
 

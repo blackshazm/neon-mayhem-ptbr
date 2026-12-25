@@ -59,7 +59,7 @@ GAME.stunts = (function () {
     GAME.city.unlockTank();
     if (GAME.prefs) GAME.prefs.tankTold = true;
     GAME.track('every-stunt-jump');
-    if (!quiet) GAME.hud.message('EVERY STUNT JUMP ON BOTH ISLANDS!  ·  a TANK waits for you at the airport, beside the monster truck', 8);
+    if (!quiet) GAME.hud.message('TODOS OS SALTOS NAS DUAS ILHAS!  ·  um TANQUE espera você no aeroporto, ao lado do monster truck', 8);
   }
   function remind() {
     if (!both() || !GAME.prefs || GAME.prefs.tankTold) return;
@@ -88,8 +88,8 @@ GAME.stunts = (function () {
     GAME.audio.sting('win');
     GAME.haptics.win();
     var left = total - n;
-    GAME.hud.message('UNIQUE STUNT JUMP  ' + n + ' / ' + total + '   ·   ' + paidLine(bonus, air, stats) +
-      (left > 0 ? '   —   ' + left + ' more for a special reward' : ''), 4.5);
+    GAME.hud.message('SALTO DE ACROBACIA ÚNICO  ' + n + ' / ' + total + '   ·   ' + paidLine(bonus, air, stats) +
+      (left > 0 ? '   —   faltam ' + left + ' para uma recompensa especial' : ''), 4.5);
     GAME.track('stunt-jump-found');
     if (GAME.lola) GAME.lola.first('stunt');
     if (n >= total && !rewarded) grantReward();
@@ -99,7 +99,7 @@ GAME.stunts = (function () {
   // keyed by the island ramp's own number, not its place in the whole list
   function paidLine(bonus, air, stats) {
     if (!air) return '+$' + bonus;
-    return '+$' + (bonus + air) + '  (' + (stats ? stats.split('   ')[0].replace(/!$/, '') : 'JUMP') + ' $' + air + ' + FIND $' + bonus + ')';
+    return '+$' + (bonus + air) + '  (' + (stats ? stats.split('   ')[0].replace(/!$/, '')  : 'SALTO') + ' $' + air + ' + ACHOU $' + bonus + ')';
   }
   function creditIsla(k, air, stats) {
     if (k === undefined || k < 0 || islaFound[k]) return 0;
@@ -110,15 +110,15 @@ GAME.stunts = (function () {
     GAME.audio.sting('win');
     GAME.haptics.win();
     var left = all - n;
-    GAME.hud.message('ISLA VERDE STUNT JUMP  ' + n + ' / ' + all + '   ·   ' + paidLine(bonus, air, stats) +
-      (left > 0 ? '   —   ' + left + ' more on the island' : ''), 4.5);
+    GAME.hud.message('SALTO EM ISLA VERDE  ' + n + ' / ' + all + '   ·   ' + paidLine(bonus, air, stats) +
+      (left > 0 ? '   —   faltam ' + left + ' na ilha' : ''), 4.5);
     GAME.track('isla-stunt-jump-found');
     if (GAME.lola) GAME.lola.first('islaJump');
     if (n >= all && !islaRewarded) {
       islaRewarded = true;
       GAME.addCash(ISLA_PRIZE);
       if (GAME.shops && GAME.shops.grantVehicle) GAME.shops.grantVehicle('buggy');
-      GAME.hud.message('ALL ' + all + ' ISLA VERDE JUMPS!  +$' + ISLA_PRIZE.toLocaleString() + '  ·  a DUNE HOPPER joins your garage', 8);
+      GAME.hud.message('TODOS OS ' + all + ' SALTOS DE ISLA VERDE!  +$' + ISLA_PRIZE.toLocaleString() + '  ·  um DUNE HOPPER entra na sua garagem', 8);
       GAME.track('all-isla-stunt-jumps');
       // the mainland's done already: that is every jump there is
       if (both()) {
@@ -126,14 +126,14 @@ GAME.stunts = (function () {
         GAME.share.show({
           slug: 'every-stunt-jump',
           eyebrow: 'Costa Rosa · 1986',
-          title: 'EVERY STUNT JUMP',
-          subtitle: 'Both islands, every ramp found and cleared',
+          title: 'TODOS OS SALTOS',
+          subtitle: 'As duas ilhas, todas as rampas achadas e vencidas',
           accent: '#9ccf5a',
           stats: [
             { label: 'Costa Rosa', value: count() + ' / ' + mainTotal() },
             { label: 'Isla Verde', value: n + ' / ' + all },
-            { label: 'Unlocked', value: 'MASTODON TANK' },
-            { label: 'Parked', value: 'AT THE AIRPORT' }
+            { label: 'Desbloqueado', value: 'MASTODON TANK' },
+            { label: 'Estacionado', value: 'NO AEROPORTO' }
           ]
         });
       }
@@ -153,19 +153,19 @@ GAME.stunts = (function () {
     // is on this card too
     var tank = both();
     if (tank) grantTank(true);
-    GAME.hud.message('ALL ' + total + ' STUNT JUMPS!  +$50,000  ·  every weapon, yours to keep, with free refills at the hardware counter  ·  MONSTER TRUCK unlocked at the airport' +
-      (tank ? '  ·  and with Isla Verde done too, a TANK beside it' : ''), 8);
+    GAME.hud.message('TODOS OS ' + total + ' SALTOS!  +$50,000  ·  todas as armas ficam suas, com reposição grátis no balcão de ferramentas  ·  MONSTER TRUCK desbloqueado no aeroporto' +
+      (tank ? '  ·  e com Isla Verde pronta também, um TANQUE ao lado' : ''), 8);
     GAME.share.show({
       slug: 'all-stunt-jumps',
       eyebrow: 'Costa Rosa · 1986',
-      title: 'ALL ' + total + ' STUNT JUMPS',
-      subtitle: 'Every ramp in the city, found and cleared',
+      title: 'TODOS OS ' + total + ' SALTOS',
+      subtitle: 'Todas as rampas da cidade, achadas e vencidas',
       accent: '#ffb03a',
       stats: [
-        { label: 'Jumps', value: total + ' / ' + total },
-        { label: 'Payout', value: '$50,000' },
-        { label: 'Unlocked', value: tank ? 'MONSTER TRUCK · TANK' : 'MONSTER TRUCK' },
-        { label: 'Arsenal', value: 'KEPT · FREE REFILLS' }
+        { label: 'Saltos', value: total + ' / ' + total },
+        { label: 'Prêmio', value: '$50,000' },
+        { label: 'Desbloqueado', value: tank ? 'MONSTER TRUCK · TANK' : 'MONSTER TRUCK' },
+        { label: 'Arsenal', value: 'FICA · REABASTECE GRÁTIS' }
       ]
     });
     // (with the story switched off, clearing every jump is the other way
@@ -197,11 +197,11 @@ GAME.missions = (function () {
       cps: [[350, -150], [350, 50], [350, 250], [250, 350], [150, 250], [150, 50]]
     },
     {
-      id: 'race1', type: 'race', name: 'HARBOUR LOOP', reward: 550, start: { x: -450, z: -100 },
+      id: 'race1', type: 'race', name: 'VOLTA DO PORTO', reward: 550, start: { x: -450, z: -100 },
       cps: [[-450, 150], [-350, 250], [-250, 350], [-150, 250], [-150, 50], [-250, -50], [-350, -50]]
     },
     {
-      id: 'race2', type: 'race', name: 'DOWNTOWN DASH', reward: 600, start: { x: 50, z: 250 },
+      id: 'race2', type: 'race', name: 'DISPARADA NO CENTRO', reward: 600, start: { x: 50, z: 250 },
       cps: [[50, 50], [150, -50], [50, -250], [-50, -350], [-150, -250], [-150, -50], [-50, 50]]
     },
     // courier drops are generated fresh each run (see rollCourierStops)
@@ -210,7 +210,7 @@ GAME.missions = (function () {
     // "competitive" means on these streets, so each clock is that drive plus
     // a fifth for traffic and corners. A flat-out clean run beats them
     // narrowly; a stroll does not finish.
-    { id: 'courier0', type: 'courier', name: 'HOT PLATES', reward: 300, time: 130, start: { x: 158.4, z: 41.6 }, drops: 4, legMin: 330, legMax: 720 },
+    { id: 'courier0', type: 'courier', name: 'PLACAS QUENTES', reward: 300, time: 130, start: { x: 158.4, z: 41.6 }, drops: 4, legMin: 330, legMax: 720 },
     { id: 'courier1', type: 'courier', name: 'NIGHT MAIL', reward: 320, time: 130, start: { x: -241.6, z: -41.6 }, drops: 4, legMin: 360, legMax: 780 },
     // (BEACH RUN is the first job Lola shows a new player, and it sat sixty
     // metres from where a new game starts: in and out of the ring before the
@@ -219,7 +219,7 @@ GAME.missions = (function () {
     { id: 'courier2', type: 'courier', name: 'BEACH RUN', reward: 340, time: 115, start: { x: 204, z: 225 }, drops: 4, legMin: 300, legMax: 660 },
     { id: 'rampage0', type: 'rampage', name: 'STRIP HAVOC', reward: 400, time: 30, target: 3000, weapon: 'smg', ammo: 160, start: { x: 241.6, z: -258.4 } },
     { id: 'rampage1', type: 'rampage', name: 'HARBOUR HAVOC', reward: 450, time: 30, target: 3500, weapon: 'shotgun', ammo: 30, start: { x: -341.6, z: 258.4 } },
-    { id: 'rampage2', type: 'rampage', name: 'UPTOWN HAVOC', reward: 400, time: 30, target: 2500, weapon: 'smg', ammo: 160, start: { x: 41.6, z: -341.6 } },
+    { id: 'rampage2', type: 'rampage', name: 'CAOS NA ZONA ALTA', reward: 400, time: 30, target: 2500, weapon: 'smg', ammo: 160, start: { x: 41.6, z: -341.6 } },
     // On the water, in the bay between the beach and the channel: both start
     // beside a mooring where a boat waits, and both are run in one.
     //   BAY REGATTA — out under both bridges (through the gaps between their
@@ -229,15 +229,15 @@ GAME.missions = (function () {
     //   coastguard came by, bobbing about the bay: fish them out and bring
     //   them in to the pier before the clock runs out. Fresh spots each run.
     {
-      id: 'boat0', type: 'race', boat: true, name: 'BAY REGATTA', reward: 700, start: { x: 515, z: 215 },
+      id: 'boat0', type: 'race', boat: true, name: 'REGATA DA BAÍA', reward: 700, start: { x: 515, z: 215 },
       cps: [[518, 150], [520, 0], [500, -180], [499, -340], [520, -440], [545, -340], [530, -180], [530, 0], [518, 150], [530, 230]]
     },
-    { id: 'boat1', type: 'courier', boat: true, name: 'CONTRABAND', reward: 520, time: 120, start: { x: 472, z: -150 }, drops: 3, legMin: 200, legMax: 380 },
+    { id: 'boat1', type: 'courier', boat: true, name: 'CONTRABANDO', reward: 520, time: 120, start: { x: 472, z: -150 }, drops: 3, legMin: 200, legMax: 380 },
     // Isla Verde's own work, and it stays over here — every checkpoint, drop
     // and target is on the island, so nothing ever asks you to cross mid-run.
     // Coordinates come from the island itself once it has registered.
     { id: 'race3', type: 'race', name: 'ALTA VERDE CLIMB', reward: 750, isla: 'climb', start: null, cps: null },
-    { id: 'race4', type: 'race', name: 'MIRADOR RUN', reward: 800, isla: 'mirador', start: null, cps: null },
+    { id: 'race4', type: 'race', name: 'CORRIDA DO MIRADOR', reward: 800, isla: 'mirador', start: null, cps: null },
     { id: 'courier3', type: 'courier', name: 'COLD CHAIN', reward: 420, time: 180, isla: 'port', start: null, drops: 4, legMin: 330, legMax: 720 },
     { id: 'rampage3', type: 'rampage', name: 'DORADO HAVOC', reward: 550, time: 30, target: 3200, weapon: 'smg', ammo: 160, isla: 'dorado', start: null },
     // Takedowns: somebody in a car, somewhere out in the traffic, who has to
@@ -266,7 +266,7 @@ GAME.missions = (function () {
     // After the story: Rico's leftovers, one at a time, still driving round
     // as if he owned the place. Side work from the lock-up, as often as you
     // like (story.js opens it with HIGH TIDE).
-    { id: 'hit3', type: 'takedown', name: 'LEFTOVERS', reward: 1500, time: 150, car: 'sedan', armor: 1.6, flee: 22, shoots: true, early: false, foot: 60, at: 'lockup', start: null, isNew: true },
+    { id: 'hit3', type: 'takedown', name: 'OS QUE SOBRARAM', reward: 1500, time: 150, car: 'sedan', armor: 1.6, flee: 22, shoots: true, early: false, foot: 60, at: 'lockup', start: null, isNew: true },
     { id: 'tide', type: 'story', name: 'THE NEON TIDE', reward: 1500, at: 'tide', start: null, isNew: true },
     { id: 'vega', type: 'story', name: 'FRIENDS IN HIGH PLACES', reward: 2500, at: 'gull', start: null, isNew: true },
     { id: 'villa', type: 'story', name: 'VILLA SALAZAR', reward: 3500, at: 'villa', start: null, isNew: true },
@@ -313,22 +313,22 @@ GAME.missions = (function () {
     hit2: ['Rico himself, in a black pickup, heading for the marina and a boat out at high tide. This ends today.',
       'It\'s over. Both islands — and you came back in one piece. Good.'],
     // side work: a job going, from whoever is offering it
-    race1: ['The harbour crews race a loop past the warehouses. Beat them on their own turf.',
-      'The harbour\'s buzzing about you.'],
-    race2: ['Downtown money bets on the street races like it\'s the stock market. Give the suits a show.',
-      'Now the suits know your face too.'],
-    courier0: ['A friend needs some plates moved before the cops run them. Every stop, against the clock.',
-      'Plates gone, friend happy, you richer.'],
-    rampage2: ['Uptown thinks it\'s above all this. Remind them.',
-      'Uptown remembers now.'],
-    boat0: ['The yacht club thinks the bay is theirs. Take a boat off the pier and show them whose it is.',
-      'Sailing types don\'t lose gracefully. Enjoy it.'],
-    boat1: ['A crew dumped a cargo of ours over the side when the coastguard came sniffing. Fish it out of the bay before it drifts.',
-      'Every package, dry enough to sell. Is there anything you can\'t drive?'],
-    race4: ['The Mirador loop: fast, blind, and a long way down. Win it.',
-      'Still in one piece? Then you won.'],
-    hit3: ['One of Rico\'s leftovers is driving round in a black sedan like he still owns the place. He shoots. Remind him who doesn\'t.',
-      'One less. There are always a few more. Be careful out there.']
+    race1: ['As turmas do porto correm uma volta passando os armazéns. Vença no território deles.',
+      'O porto está falando de você.'],
+    race2: ['O pessoal do centro aposta nas corridas como na bolsa. Dê um show para os engravatados.',
+      'Agora os engravatados conhecem seu rosto também.'],
+    courier0: ['Um amigo precisa mover umas placas antes que a polícia cheque. Cada parada, contra o relógio.',
+      'Placas sumindo, amigo feliz, você mais rico.'],
+    rampage2: ['A zona alta acha que está acima disso tudo. Lembre-os.',
+      'A zona alta lembrou agora.'],
+    boat0: ['O clube náutico acha que a baía é dele. Pegue um barco do píer e mostre de quem é.',
+      'Velejadores não perdem com elegância. Aproveite.'],
+    boat1: ['Uma turma jogou uma carga nossa ao mar quando a guarda costeira farejou. Pesque da baía antes que afaste.',
+      'Cada pacote, seco o bastante para vender. Tem algo que você não dirige?'],
+    race4: ['A volta do Mirador: rápida, cega, e uma descida longa. Vença.',
+      'Ainda inteiro? Então você venceu.'],
+    hit3: ['Um resto do Rico anda num sedã preto como se ainda fosse o dono do lugar. Ele atira. Lembre quem manda.',
+      'Um a menos. Sempre tem mais alguns. Cuidado lá fora.']
   };
   function lola(text, dur) { if (text && GAME.hud.pager) GAME.hud.pager('LOLA', text, dur); }
   function rico(text, dur) { if (text && GAME.hud.pager) GAME.hud.pager('RICO', text, dur); }
@@ -440,14 +440,14 @@ GAME.missions = (function () {
   var ACTS = {
     // BEACH RUN: the takings to the lock-up, where Lola is at her switchboard
     courier2: [{ kind: 'deliver', time: 150, say: 'The bars paid up.', sayMood: 'happy', lola: 'Bring the takings to me at the lock-up on the harbour road. All of them.',
-      obj: 'The takings to Lola\'s lock-up', late: 'Out of time — Lola counts that as stealing.' },
+      obj: 'A grana ao depósito da Lola', late: 'Tempo esgotado — a Lola conta isso como roubo.' },
       { kind: 'scene', script: { id: 'lola-meet', shots: [{ set: 'lockup', cast: ['lola', 'you'], lines: [
         ['lola', 'So you\'re the stray. I\'m Lola.', 'smug'],
         ['lola', 'Every page you get comes through me. Where something is, who somebody is, how something works — you ask me.', 'warm'],
         ['you', 'And you answer?', 'smug'],
         ['lola', 'If you\'re polite.', 'smug'],
         ['lola', 'It\'s all here. Every dollar. The Señora will hear about that.', 'happy']] }] } }],
-    rampage0: [{ kind: 'heavies', time: 150, say: 'The seller had friends, and they\'re on their way.', obj: 'His friends — put them down' },
+    rampage0: [{ kind: 'heavies', time: 150, say: 'The seller had friends, and they\'re on their way.', obj: 'Os amigos dele — derrube-os' },
       { kind: 'scene', script: { id: 'crates', shots: [
         { set: 'here', cast: ['teo', 'you'], lines: [
           ['teo', 'Look at his crates. Plum stencil on the wood — that\'s Salazar.', 'surprised'],
@@ -458,7 +458,7 @@ GAME.missions = (function () {
           ['teo', 'What do we do?', 'worried'],
           ['celeste', 'Let\'s see if he likes the answer.', 'smug']] }] } }],
     courier1: [{ kind: 'heavies', time: 150, say: 'One of those envelopes was Rico\'s. His men want it back.',
-      lola: 'Rico\'s men know which car you\'re in. Deal with them.', obj: 'Rico\'s men want their envelope' },
+      lola: 'Rico\'s men know which car you\'re in. Deal with them.', obj: 'Os homens do Rico querem o envelope deles' },
       { kind: 'scene', script: { id: 'rico-villa', shots: [
         { set: null, lines: [
           ['lola', 'Somebody told them which car you were in. Don\'t look at me — I just send you places.', 'worried'],
@@ -471,11 +471,11 @@ GAME.missions = (function () {
     // THE NEON TIDE: they come in two carloads, and the last car runs
     tide: [
       { kind: 'crew', at: PLACES.tideStreet, men: 3, hot: true, sedan: true, time: 120, say: 'Black sedans on the strip — Rico\'s men, and they\'re out of the cars!',
-        obj: 'Hold the door — Rico\'s men', lost: 'You left the door.' },
+        obj: 'Segure a porta — homens do Rico', lost: 'Você abandonou a porta.' },
       { kind: 'crew', at: PLACES.tideStreet, men: 4, hot: true, sedan: true, time: 120, say: 'Another car! Keep them off the door!',
-        obj: 'Hold the door — the second car', lost: 'You left the door.' },
+        obj: 'Segure a porta — o segundo carro', lost: 'Você abandonou a porta.' },
       { kind: 'takedown', car: 'sedan', armor: 1.3, flee: 22, shoots: true, early: true, near: true, foot: 50, time: 120,
-        say: 'The last car is running — the one that shot up the marquee. Stop it!', obj: 'Stop the last car' },
+        say: 'The last car is running — the one that shot up the marquee. Stop it!', obj: 'Pare o último carro' },
       { kind: 'scene', script: { id: 'tide-after', shots: [
         { set: null, lines: [['celeste', 'Upstairs. Now.', 'angry']] },
         { set: 'tide', cast: ['celeste', 'you', 'teo'], lines: [
@@ -496,10 +496,10 @@ GAME.missions = (function () {
     // the old jobs, and what comes after them
     rampage1: [{ kind: 'crew', at: 'start', men: 3, boss: 'foreman', bossLook: { shirt: 0xd8c070, pants: 0x3a3a44, skin: 0xb98260, hair: 'mullet', hairCol: 0x2a1a10 }, bossHp: 110,
       time: 180, say: 'Salazar\'s foreman is still in the warehouse office.', lola: 'The foreman stayed. Make him wish he hadn\'t.',
-      obj: 'The foreman and his crew', lost: 'The foreman slipped out the back.' }],
-    hit0: [{ kind: 'grab', at: 'here', color: 0x2a2a30, say: 'He dropped the collection bag.', sayMood: 'happy', obj: 'Take back the bag', got: 'The Señora\'s money — every envelope he picked up.' },
+      obj: 'O capataz e a turma dele', lost: 'O capataz fugiu pelos fundos.' }],
+    hit0: [{ kind: 'grab', at: 'here', color: 0x2a2a30, say: 'He dropped the collection bag.', sayMood: 'happy', obj: 'Recupere a sacola', got: 'O dinheiro da Señora — cada envelope que ele pegou.' },
       { kind: 'deliver', time: 150, heavies: true, heavyT: 10, lola: 'That\'s the Señora\'s money. The lock-up, before Rico sends somebody for it.',
-        obj: 'The bag to Lola\'s lock-up', late: 'Out of time — the money never made it.' }],
+        obj: 'A sacola ao depósito da Lola', late: 'Tempo esgotado — o dinheiro nunca chegou.' }],
     hit1: [{ kind: 'scene', script: { id: 'books', shots: [{ set: 'lockup', cast: ['celeste', 'you', 'lola'], lines: [
       ['lola', 'You\'re bleeding on my floor.', 'worried'],
       ['you', 'Some of it\'s his.', 'smug'],
@@ -511,9 +511,9 @@ GAME.missions = (function () {
     // FRIENDS IN HIGH PLACES: the picture, the film out, the barriers up
     vega: [
       { kind: 'photo', at: PLACES.gullMeet, who: ['manny', 'vega'], time: 240,
-        obj: 'Manny and the councilman — both in one picture', made: 'Manny saw you coming — the councilman\'s gone.' },
+        obj: 'Manny e o vereador — os dois numa foto só', made: 'Manny viu você chegando — o vereador foi embora.' },
       { kind: 'deliver', time: 180, heavies: true, heavyT: 3, say: 'Manny\'s boys saw the flash!', lola: 'They saw the camera. Get that film to me at the lock-up!',
-        obj: 'The film to Lola\'s lock-up', late: 'Out of time — Manny\'s boys got the film.' },
+        obj: 'O filme ao depósito da Lola', late: 'Tempo esgotado — os homens do Manny pegaram o filme.' },
       { kind: 'scene', script: { id: 'vega-after', shots: [{ set: 'lockup', cast: ['celeste', 'you'], lines: [
         ['celeste', 'Manny\'s envelope, going into the councilman\'s jacket. In focus, even.', 'happy'],
         ['you', 'What happens now?', 'neutral'],
@@ -522,15 +522,15 @@ GAME.missions = (function () {
     // VILLA SALAZAR: through the gate, the safe, the book home
     villa: [
       { kind: 'crew', at: PLACES.villaYard, men: 5, boss: 'guard', bossLook: { shirt: 0x1a1a22, pants: 0x1a1a22, skin: 0x8a6848, hair: 'flattop', hairCol: 0x0e0c0c }, bossHp: 140,
-        time: 240, say: 'Rico\'s men are in the gardens.', obj: 'Through Rico\'s men, in the villa gardens', lost: 'You walked away from the villa.' },
+        time: 240, say: 'Rico\'s men are in the gardens.', obj: 'Através dos homens do Rico, nos jardins da villa', lost: 'Você se afastou da villa.' },
       { kind: 'scene', script: { id: 'villa-run', shots: [{ set: 'villa', cast: ['rico', 'manny'], lines: [
         ['manny', 'They\'re in the gardens, boss!', 'scared'],
         ['rico', 'The truck. Out the back.', 'angry'],
         ['manny', 'The bridge?', 'worried'],
         ['rico', 'The bridge the kid opened for us.', 'smug']] }] } },
-      { kind: 'grab', at: PLACES.villaSteps, color: 0x3a2418, say: 'Rico\'s gone out the back — and he left his safe open.', sayMood: 'surprised', obj: 'Rico\'s book, from the open safe', got: 'Rico\'s own book.' },
+      { kind: 'grab', at: PLACES.villaSteps, color: 0x3a2418, say: 'Rico\'s gone out the back — and he left his safe open.', sayMood: 'surprised', obj: 'O livro do Rico, do cofre aberto', got: 'O próprio livro do Rico.' },
       { kind: 'deliver', time: 180, heavies: true, heavyT: 8, lola: 'He went over the bridge. Bring the book home — and yourself.',
-        obj: 'Rico\'s book to Lola\'s lock-up', late: 'Out of time — the book never made it.' },
+        obj: 'O livro do Rico ao depósito da Lola', late: 'Tempo esgotado — o livro nunca chegou.' },
       { kind: 'scene', script: { id: 'el-amigo', shots: [
         { set: 'lockup', cast: ['you', 'celeste', 'teo'], lines: [
           ['celeste', 'You opened those bridges for us. He used them first.', 'angry'],
@@ -539,16 +539,16 @@ GAME.missions = (function () {
           ['celeste', 'Paid every month, for two years. A friend. Rico has a friend in my house.', 'angry'],
           ['teo', 'Half this town calls itself somebody\'s friend, Celeste.', 'worried'],
           ['celeste', 'Then we find out which half.', 'stern']] }] } }],
-    race3: [{ kind: 'heavies', time: 150, rico: 'Told you. My boys were waiting at the top.', obj: 'Rico\'s boys, at the top of the hill' }],
-    courier3: [{ kind: 'heat', stars: 2, say: 'The port police want to see inside the van.', obj: 'Lose the port police' }],
+    race3: [{ kind: 'heavies', time: 150, rico: 'Told you. My boys were waiting at the top.', obj: 'Os homens do Rico, no topo da colina' }],
+    courier3: [{ kind: 'heat', stars: 2, say: 'The port police want to see inside the van.', obj: 'Despiste a polícia do porto' }],
     rampage3: [{ kind: 'crew', at: 'start', men: 4, boss: 'lieutenant', bossLook: { shirt: 0x8a1a2a, pants: 0x1a1a22, skin: 0x9a6a48, hair: 'pompadour', hairCol: 0x0e0c0c }, bossHp: 140,
-      time: 200, rico: 'You want Dorado, kid? My lieutenant says come and take it.', obj: 'Rico\'s lieutenant and his men', lost: 'The lieutenant got away.' }],
+      time: 200, rico: 'You want Dorado, kid? My lieutenant says come and take it.', obj: 'O tenente do Rico e os homens dele', lost: 'O tenente escapou.' }],
     // THE RAT: three lies, three places to watch, one of them answered
     rat: [
-      { kind: 'stake', at: PLACES.docks, wait: 10, time: 150, obj: 'Watch the docks — Lola\'s lie', quiet: 'Nothing at the docks. It isn\'t Lola.' },
-      { kind: 'stake', at: PLACES.filmLot, wait: 10, time: 150, obj: 'Watch the film lot — Benny\'s lie', quiet: 'Nothing at the film lot. It isn\'t Benny.' },
-      { kind: 'stake', at: PLACES.stadium, wait: 8, time: 150, obj: 'Watch the stadium — Teo\'s lie', quiet: 'A black sedan, pulling up at the stadium gate. Rico\'s men.' },
-      { kind: 'heavies', time: 150, say: 'Rico\'s men — at the stadium. They\'ve seen you.', obj: 'Rico\'s men, at the stadium' },
+      { kind: 'stake', at: PLACES.docks, wait: 10, time: 150, obj: 'Vigie as docas — a mentira da Lola', quiet: 'Nada nas docas. Não é a Lola.' },
+      { kind: 'stake', at: PLACES.filmLot, wait: 10, time: 150, obj: 'Vigie o estúdio de cinema — a mentira do Benny', quiet: 'Nada no estúdio. Não é o Benny.' },
+      { kind: 'stake', at: PLACES.stadium, wait: 8, time: 150, obj: 'Vigie o estádio — a mentira do Teo', quiet: 'Um sedã preto parando no portão do estádio. Homens do Rico.' },
+      { kind: 'heavies', time: 150, say: 'Rico\'s men — at the stadium. They\'ve seen you.', obj: 'Homens do Rico, no estádio' },
       { kind: 'scene', script: call('rat-stadium', [['celeste', 'The stadium.'], ['celeste', 'That was Teo\'s.'], ['lola', 'He\'s on the strip in the pink car. He knows. He\'s running.']]) },
       { kind: 'takedown', who: 'teo', car: 'sports', color: 0xff6fb8, armor: 1.4, flee: 24, shoots: 'hurt', early: true, foot: 70, time: 150,
         obj: 'Teo', say: 'Teo\'s running — in the pink car the Señora bought him.',
@@ -575,7 +575,7 @@ GAME.missions = (function () {
           : { id: 'hightide-run', shots: [{ set: null, lines: [['rico', 'Manny! Start the boat!', 'scared'], ['manny', 'The marina, boss — go, go!', 'scared'], ['you', 'Not on this tide.', 'angry']] }] };
       } },
       { kind: 'crew', at: marinaQuay, boss: function () { return active.ricoDead ? null : 'rico'; }, second: 'manny', men: 3, bossHp: 180,
-        time: 200, say: 'Rico\'s making his stand on the marina.', obj: 'Rico and his crew, on the marina', lost: 'Rico got out on the tide.' },
+        time: 200, say: 'Rico\'s making his stand on the marina.', obj: 'Rico e a turma dele, na marina', lost: 'Rico escapou com a maré.' },
       { kind: 'scene', script: { id: 'epilogue', shots: [
         { set: null, lines: [['lola', 'It\'s done. The Señora wants you at the Tide. So do I.', 'happy']] },
         { set: 'tide', cast: ['celeste', 'you'], lines: [
@@ -592,11 +592,11 @@ GAME.missions = (function () {
           ['celeste', 'You think I don\'t listen to my own phones?', 'smug', { you: 'shy' }]] }] } }
     ],
     // side work: the sting in the tail
-    race1: [{ kind: 'heavies', time: 150, say: 'The harbour boys don\'t lose quietly — a black sedan is coming for you.', obj: 'Wreck the sore losers', late: 'They lost you — and they\'ll tell it differently.' }],
-    race2: [{ kind: 'heat', stars: 2, say: 'Somebody downtown called it in.', lola: 'Cops at the finish — some suit lost his shirt on you. Lose them.', obj: 'Lose the cops' }],
-    courier0: [{ kind: 'heat', stars: 2, say: 'The last stop was being watched — the plates were hot.', obj: 'Lose the cops' }],
-    rampage2: [{ kind: 'heat', stars: 3, say: 'Uptown has the police on speed dial.', obj: 'Lose the cops' }],
-    boat1: [{ kind: 'heat', stars: 2, say: 'The coastguard is back — and this time they saw you.', obj: 'Lose the harbour patrol' }]
+    race1: [{ kind: 'heavies', time: 150, say: 'The harbour boys don\'t lose quietly — a black sedan is coming for you.', obj: 'Destrua os maus perdedores', late: 'Eles perderam você — e vão contar outra história.' }],
+    race2: [{ kind: 'heat', stars: 2, say: 'Somebody downtown called it in.', lola: 'Cops at the finish — some suit lost his shirt on you. Lose them.', obj: 'Despiste a polícia' }],
+    courier0: [{ kind: 'heat', stars: 2, say: 'The last stop was being watched — the plates were hot.', obj: 'Despiste a polícia' }],
+    rampage2: [{ kind: 'heat', stars: 3, say: 'Uptown has the police on speed dial.', obj: 'Despiste a polícia' }],
+    boat1: [{ kind: 'heat', stars: 2, say: 'The coastguard is back — and this time they saw you.', obj: 'Despiste a patrulha do porto' }]
   };
   DEFS.forEach(function (d) { if (ACTS[d.id]) d.then = ACTS[d.id]; });
   // Rico has his say too, by pager, the first time a job of yours costs him
@@ -743,14 +743,14 @@ GAME.missions = (function () {
     b.name = name || ''; b.done = !!done;
     blipList[blipN++] = b;
   }
-  var TYPE_LABEL = { race: 'STREET RACE', courier: 'COURIER RUN', rampage: 'RAMPAGE', takedown: 'TAKEDOWN', story: 'STORY' };
-  var BOAT_LABEL = { race: 'BOAT RACE', courier: 'SEA RUN' };
+  var TYPE_LABEL = { race: 'CORRIDA DE RUA', courier: 'ENTREGA', rampage: 'DEVASTAÇÃO', takedown: 'DERRUBAR', story: 'HISTÓRIA' };
+  var BOAT_LABEL = { race: 'CORRIDA DE BARCO', courier: 'ENTREGA PELO MAR' };
   function typeLabel(d) { return (d.boat && BOAT_LABEL[d.type]) || TYPE_LABEL[d.type]; }
   // the POI line's words for a marker (kind 1) or a respray door (kind 2),
   // made again only when what is nearest, or its note, changes
-  var HINT_NOTES = ['', '   —   lose the heat first', '   —   come back in a vehicle',
-    '   —   not in an aircraft', '   —   starting…', '   —   pull up in the ring to start',
-    '   —   leave the ring to go again', '   —   come back in a boat'];
+  var HINT_NOTES = ['', '   —   despiste a polícia primeiro', '   —   volte num veículo',
+    '   —   não de aeronave', '   —   começando…', '   —   pare no círculo para começar',
+    '   —   saia do círculo para ir de novo', '   —   volte de barco'];
   // A car mission starts when you pull up in its ring, not when you drive
   // through it: race starts sit on the road, so cruising the Strip pulled
   // people into BEACH RUN at 25 m/s with no way to say no.
@@ -765,7 +765,7 @@ GAME.missions = (function () {
     if (k !== hintK || o !== hintO || n !== hintN) {
       hintK = k; hintO = o; hintN = n;
       hintText = k === 1 ? typeLabel(o) + ' · ' + o.name + HINT_NOTES[n]
-        : 'RESPRAY · $100 — repairs your ride; fresh paint clears up to two stars' + (n ? '' : '   —   drive in');
+        : 'REPINTAR · $100 — conserta seu carro; tinta nova limpa até duas estrelas' + (n ? '' : '   —   entre');
     }
     return hintText;
   }
@@ -994,7 +994,7 @@ GAME.missions = (function () {
     GAME.track('job-started-icecream');
     clearIceServed();   // belt and braces: a fresh shift owes nobody history
     active = {
-      def: { type: 'icecream', name: 'ICE CREAM ROUND', id: 'icecream', job: true },
+      def: { type: 'icecream', name: 'VOLTA DO SORVETE', id: 'icecream', job: true },
       state: 'run', t: 0, cpIndex: 0, score: 0, racers: [],
       phase: 'sell', level: 1, sales: 0, quota: 4, jobCount: 0, earned: 0,
       targets: [], timeLeft: 60, callT: 0, routeCp: null
@@ -1002,8 +1002,8 @@ GAME.missions = (function () {
     setMarkersVisible(false);
     updateCp();
     GAME.hud.missionStart(active.def.name, objectiveText());
-    GAME.hud.message('Round 1 — sell 4 before the clock runs out. Pull up where there are people on the pavement and sound the horn (' + hornKey() +
-      '): the chimes bring them to the hatch. Leave the truck to clock off.', 6);
+    GAME.hud.message('Rodada 1 — venda 4 antes que o tempo acabe. Pare onde houver gente na calçada e buzine (' + hornKey() +
+      '): os sininhos trazem todos à janela. Saia do caminhão para encerrar o turno.', 6);
     GAME.audio.pickup();
   }
 
@@ -1070,12 +1070,12 @@ GAME.missions = (function () {
   // F at his window. The handle does not give, and he does not sit there to
   // find out what you meant by it: he backs off you and goes.
   function rattled(car) {
-    if (!active || (active.def.type !== 'takedown' && !tdAct()) || active.perp !== car) { GAME.hud.message('Locked.', 1.5); return; }
+    if (!active || (active.def.type !== 'takedown' && !tdAct()) || active.perp !== car) { GAME.hud.message('Trancado.', 1.5); return; }
     GAME.audio.horn(car.pos.x, car.pos.z, false);
     if (!active.fleeing) runFor(car, tdDef());
     if (Math.abs(car.speed) < 3) { car.reverseT = 0.9; car.unstickT = 0; }
-    GAME.hud.message(active.rattles++ ? 'Locked. Wreck it — or hurt it till he gives it up.'
-      : 'Locked — he\'s not opening up for you. He\'s going!', 2.6);
+    GAME.hud.message(active.rattles++ ? 'Trancado. Destrua — ou bata até ele desistir.'
+      : 'Trancado — ele não vai abrir para você. Está indo!', 2.6);
   }
   // Out of the car, one way or another: on his feet with a pistol, and he
   // would rather it was you than him. Whoever he was in the traffic, he is
@@ -1105,7 +1105,7 @@ GAME.missions = (function () {
       if (!active || active.foot !== ped || ped.dead || ped.gone) return;
       ped.mesh.visible = true;
       armUp(ped, d.foot || 50);
-      GAME.hud.message('He\'s out of it — and he\'s pulled a gun. Put him down.', 3);
+      GAME.hud.message('Ele desceu — e sacou uma arma. Derrube-o.', 3);
     };
     // somebody with something to say says it first, face to face
     if (d.lastWords && !active.lastSaid && GAME.scenes) {
@@ -1130,7 +1130,7 @@ GAME.missions = (function () {
     active.timeLeft -= dt;
     if (active.phase === 'foot') { updateTargetOnFoot(dt, P); return; }
     if (active.phase === 'ledger' || active.phase === 'deliver') { updateLedger(dt, P); return; }
-    if (!p || p.gone) { finish(false, 'The target got away.'); return; }
+    if (!p || p.gone) { finish(false, 'O alvo escapou.'); return; }
     // wrecked, or the driver out of it one way or another: whoever got out
     // is the job now, and one who went up with it was the end of it
     if (p.dead || p.occupied !== 'ai') {
@@ -1146,20 +1146,20 @@ GAME.missions = (function () {
       targetDown(p.pos.x, p.pos.z);
       return;
     }
-    if (active.timeLeft <= 0) { finish(false, 'Out of time — the target got away.'); return; }
+    if (active.timeLeft <= 0) { finish(false, 'Tempo esgotado — o alvo escapou.'); return; }
     var f = GAME.focus();
     var dist = Math.sqrt(U.dist2(f.x, f.z, p.pos.x, p.pos.z));
-    if (dist > TARGET_LOST_R) { finish(false, 'You lost the target.'); return; }
+    if (dist > TARGET_LOST_R) { finish(false, 'Você perdeu o alvo.'); return; }
     if (!active.fleeing && dist < TARGET_SPOT_R) {
       runFor(p, d);
-      GAME.hud.message('They have made you — they are running!', 2.5);
+      GAME.hud.message('Eles viram você — estão fugindo!', 2.5);
     }
     // the ones who shoot back do it once they are running and you are close —
     // and a frightened man once you have put a few dents in him
     var shoots = d.shoots === true || (d.shoots === 'hurt' && p.hp < active.maxHp * HURT_SHOOTS);
     if (shoots && d.shoots === 'hurt' && !active.armed) {
       active.armed = true;
-      GAME.hud.message('He\'s shooting back out of the window!', 2.5);
+      GAME.hud.message('Ele está atirando pela janela!', 2.5);
     }
     if (shoots && active.fleeing && dist < TARGET_SHOOT_R && !GAME.godMode) {
       active.shootT -= dt;
@@ -1179,11 +1179,11 @@ GAME.missions = (function () {
   // and has it out with you, for as long as it takes.
   function updateTargetOnFoot(dt, P) {
     var ped = active.foot, f = GAME.focus();
-    if (!ped || ped.gone) { finish(false, 'He got away on foot.'); return; }
+    if (!ped || ped.gone) { finish(false, 'Ele escapou a pé.'); return; }
     if (ped.dead) { targetDown(ped.pos.x, ped.pos.z); return; }
-    if (active.timeLeft <= 0) { finish(false, 'Out of time — he got away.'); return; }
+    if (active.timeLeft <= 0) { finish(false, 'Tempo esgotado — ele escapou.'); return; }
     var dist = Math.sqrt(U.dist2(f.x, f.z, ped.pos.x, ped.pos.z));
-    if (dist > FOOT_LOST_R) { finish(false, 'You lost him.'); return; }
+    if (dist > FOOT_LOST_R) { finish(false, 'Você o perdeu.'); return; }
     keepFighting(ped, dist, P);
     active.routeT = (active.routeT || 0) - dt;
     if (active.routeT <= 0) { active.routeT = 1; active.courierRoute = roadRoute(f.x, f.z, ped.pos.x, ped.pos.z); }
@@ -1205,7 +1205,7 @@ GAME.missions = (function () {
     active.phase = 'ledger';
     active.foot = null;
     dropLedger(x, z);
-    GAME.hud.message('He\'s down. The ledger\'s on him — take it.', 3);
+    GAME.hud.message('Ele caiu. O livro está com ele — pegue.', 3);
     updateCp();
     GAME.hud.missionObjective(objectiveText());
   }
@@ -1235,7 +1235,7 @@ GAME.missions = (function () {
   }
   function updateLedger(dt, P) {
     var L = active.ledger, f = GAME.focus();
-    if (active.timeLeft <= 0) { finish(false, L && L.held ? 'Out of time — the ledger never made it.' : 'Out of time — the ledger\'s gone.'); return; }
+    if (active.timeLeft <= 0) { finish(false, L && L.held ? 'Tempo esgotado — o livro nunca chegou.' : 'Tempo esgotado — o livro sumiu.'); return; }
     if (!L.held) {
       L.mesh.rotation.y += dt * 2.2;
       L.mesh.position.y = GAME.city.groundY(L.x, L.z) + 0.45 + Math.sin(GAME.time * 3) * 0.08;
@@ -1265,7 +1265,7 @@ GAME.missions = (function () {
     active.timeLeft = Math.max(active.timeLeft, 90);
     active.heavies = null; active.heavyT = 4;   // they are a few seconds behind the news
     GAME.audio.pickup();
-    GAME.hud.message('Got Rico\'s books. Get them to Lola\'s lock-up on the harbour road.', 3.5);
+    GAME.hud.message('Peguei os livros do Rico. Leve ao depósito da Lola, na estrada do porto.', 3.5);
     lola('That\'s Rico\'s book, and the Señora wants it. His boys will know you have it before you\'re round the corner — bring it to the lock-up, and don\'t stop for anybody.', 7);
     updateCp();
     GAME.hud.missionObjective(objectiveText());
@@ -1289,7 +1289,7 @@ GAME.missions = (function () {
     car.hp = car.spec.hp * 1.6;
     car.heavy = true; car.locked = true;
     active.heavies = { car: car, maxHp: car.hp, shootT: 2, men: [], out: false, bestD: 1e9, stallT: 0 };
-    GAME.hud.message('Rico\'s men are on you — a black sedan. Don\'t let them take it back.', 3.2);
+    GAME.hud.message('Os homens do Rico estão em você — um sedã preto. Não deixe pegarem de volta.', 3.2);
     GAME.audio.yelp();
     return true;
   }
@@ -1303,7 +1303,7 @@ GAME.missions = (function () {
     if (second) hv.men.push(second);
     hv.men.forEach(function (m) { armUp(m, 50); });
     car.heavy = false; car.locked = false;
-    GAME.hud.message('They\'re out and coming for you!', 2.2);
+    GAME.hud.message('Eles desceram e vêm para cima de você!', 2.2);
   }
   function updateHeavies(dt, P) {
     if (!active.heavies) {
@@ -1465,15 +1465,15 @@ GAME.missions = (function () {
   }
   // what was won, then what is coming, as a call
   var WON = {
-    race: 'First across the line! Nice driving.',
-    courier: 'That\'s every drop made. Nice work.',
-    rampage: 'Now that\'s a mess. Good.',
-    takedown: 'He\'s down. Good.'
+    race: 'Primeiro a cruzar a linha! Boa direção.',
+    courier: 'Todas as entregas feitas. Bom trabalho.',
+    rampage: 'Isso sim é bagunça. Bom.',
+    takedown: 'Ele caiu. Bom.'
   };
   function actIntro(d, a) {
     // (pleased with the job; then the news, which is seldom good — unless
     // the part says how she says it — and Rico, pleased with himself)
-    var lines = [['lola', WON[d.type] || 'Job done. Nicely.', 'happy']];
+    var lines = [['lola', WON[d.type] || 'Trabalho feito. Bom.', 'happy']];
     if (a.say) lines.push(['lola', a.say, a.sayMood || 'worried']);
     if (a.lola) lines.push(['lola', a.lola, a.lolaMood || 'stern']);
     if (a.rico) lines.push(['rico', a.rico, 'smug']);
@@ -1484,7 +1484,7 @@ GAME.missions = (function () {
   function partTitle() {
     var n = active.def.type === 'story' ? 0 : 1;
     for (var i = 0; i <= active.actIndex; i++) if (active.acts[i].kind !== 'scene') n++;
-    return n > 1 ? active.def.name + '  ·  PART ' + n : active.def.name;
+    return n > 1 ? active.def.name + '  ·  PARTE ' + n : active.def.name;
   }
   function nextAct() {
     if (!active) return;
@@ -1519,7 +1519,7 @@ GAME.missions = (function () {
     } else if (a.kind === 'takedown') {
       active.timeLeft = a.time || 150;
       active.phase = 'car'; active.lastSaid = false;
-      if (!spawnTarget(a)) { finish(false, 'The target is nowhere to be found.'); return; }
+      if (!spawnTarget(a)) { finish(false, 'O alvo não aparece em lugar nenhum.'); return; }
     } else if (a.kind === 'stake') {
       s.at = place(a.at); s.held = 0;
     } else if (a.kind === 'photo') {
@@ -1710,7 +1710,7 @@ GAME.missions = (function () {
     if (a.time) {
       active.timeLeft -= dt;
       GAME.hud.missionTimer(active.timeLeft, true);
-      if (active.timeLeft <= 0) { finish(false, a.late || 'Out of time.'); return; }
+      if (active.timeLeft <= 0) { finish(false, a.late || 'Tempo esgotado.'); return; }
     } else GAME.hud.missionTimer(null);
     if (s.kind === 'grab') {
       var it = s.item;
@@ -1744,20 +1744,20 @@ GAME.missions = (function () {
     } else if (s.kind === 'photo') {
       if (s.item && s.item.mesh) s.item.mesh.rotation.y += dt * 1.6;
       // both of them in one frame, from far enough off not to be seen
-      if (s.men.some(function (m) { return m.dead || m.hp <= 0; })) { finish(false, a.hurt || 'You were sent for a picture of them, not a body.'); return; }
+      if (s.men.some(function (m) { return m.dead || m.hp <= 0; })) { finish(false, a.hurt || 'Você veio tirar uma foto deles, não um corpo.'); return; }
       var mid = midOf(s.men);
-      if (!mid) { finish(false, a.made || 'They\'re gone.'); return; }
+      if (!mid) { finish(false, a.made || 'Eles foram embora.'); return; }
       var md0 = Math.sqrt(U.dist2(f.x, f.z, mid.x, mid.z));
-      if (md0 < (a.near || 12)) { finish(false, a.made || 'They saw you coming.'); return; }
-      if (md0 < 20 && !s.warned) { s.warned = true; GAME.hud.message('Close enough — any closer and they\'ll see you.', 3); }
+      if (md0 < (a.near || 12)) { finish(false, a.made || 'Eles viram você chegando.'); return; }
+      if (md0 < 20 && !s.warned) { s.warned = true; GAME.hud.message('Perto o bastante — mais perto e eles veem você.', 3); }
       var snap = GAME.photo ? GAME.photo.lastSnap : 0;
       if (snap !== s.snap0) {
         s.snap0 = snap;
         var cp0 = GAME.cameraObj.position, cdist = Math.sqrt(U.dist2(cp0.x, cp0.z, mid.x, mid.z));
-        if (cdist > (a.max || 85)) GAME.hud.message('Too far — they\'re specks. Closer, but not close.', 2.8);
-        else if (!GAME.inPlainView(mid.x, GAME.city.groundY(mid.x, mid.z) + 0.4, mid.z)) GAME.hud.message('Missed them. Both of them, in the frame.', 2.8);
+        if (cdist > (a.max || 85)) GAME.hud.message('Longe demais — são pontos. Mais perto, mas sem aproximar.', 2.8);
+        else if (!GAME.inPlainView(mid.x, GAME.city.groundY(mid.x, mid.z) + 0.4, mid.z)) GAME.hud.message('Errou. Os dois, no enquadramento.', 2.8);
         else {
-          GAME.hud.message(a.got || 'Got it — the envelope, going into his jacket.', 3.5);
+          GAME.hud.message(a.got || 'Pegou — o envelope indo para o bolso dele.', 3.5);
           nextAct();
           return;
         }
@@ -1779,7 +1779,7 @@ GAME.missions = (function () {
         s.left = left;
         if (!left) { nextAct(); return; }
       }
-      if (d2 > CREW_LOST_R && s.woke) { finish(false, a.lost || 'They got away.'); return; }
+      if (d2 > CREW_LOST_R && s.woke) { finish(false, a.lost || 'Eles escaparam.'); return; }
     }
     active.routeT = (active.routeT || 0) - dt;
     if (active.routeT <= 0) {
@@ -1817,27 +1817,27 @@ GAME.missions = (function () {
   function actText() {
     var s = active.stage, a = s.a || {}, f = GAME.focus(), cp = actCp();
     var m = cp ? '  ·  ' + Math.round(Math.sqrt(U.dist2(f.x, f.z, cp[0], cp[1]))) + ' m' : '';
-    if (s.kind === 'grab') return (a.obj || 'Pick it up') + m;
+    if (s.kind === 'grab') return (a.obj || 'Pegue') + m;
     if (s.kind === 'deliver') {
-      if (s.needCar) return 'Get a car';
+      if (s.needCar) return 'Pegue um carro';
       var hv = active.heavies, chased = hv && (!hv.out ? !hv.car.dead : hv.men.some(function (x) { return !x.dead && !x.gone; }));
-      return (a.obj || 'To Lola\'s lock-up') + m + (chased ? '  ·  Rico\'s men on you' : '');
+      return (a.obj || 'Ao depósito da Lola') + m + (chased ? '  ·  homens do Rico em você' : '');
     }
-    if (s.kind === 'heavies') return (a.obj || 'Deal with Rico\'s men') + m;
-    if (s.kind === 'heat') return (a.obj || 'Lose the heat') + '  ·  ' + GAME.police.wanted + '★';
-    if (s.kind === 'crew') return (a.obj || 'Take them down') + (s.spawned ? '  ·  ' + (s.left === undefined ? s.men.length : s.left) + ' left' : '') + m;
-    if (s.kind === 'stake') return (a.obj || 'Watch the place') + (s.near ? '  ·  watching ' + Math.max(0, Math.ceil((a.wait || 10) - s.held)) + ' s' : m);
+    if (s.kind === 'heavies') return (a.obj || 'Cuide dos homens do Rico') + m;
+    if (s.kind === 'heat') return (a.obj || 'Despiste a polícia') + '  ·  ' + GAME.police.wanted + '★';
+    if (s.kind === 'crew') return (a.obj || 'Derrube todos') + (s.spawned ? '  ·  faltam ' + (s.left === undefined ? s.men.length : s.left) : '') + m;
+    if (s.kind === 'stake') return (a.obj || 'Vigie o lugar') + (s.near ? '  ·  vigiando ' + Math.max(0, Math.ceil((a.wait || 10) - s.held)) + ' s' : m);
     if (s.kind === 'photo') {
       var pk = GAME.isTouch ? '📷' : GAME.controls ? GAME.controls.label('KeyC') : 'C';
       var dv = Math.round(Math.sqrt(U.dist2(f.x, f.z, s.view.x, s.view.z)));
-      return (a.obj || 'Take the picture') + ' (' + pk + ')' + (dv > 6 ? '  ·  a spot to shoot from, ' + dv + ' m' : '  ·  from here — face them and shoot') + '  ·  don\'t go near';
+      return (a.obj || 'Tire a foto') + ' (' + pk + ')' + (dv > 6 ? '  ·  um ponto para fotografar, ' + dv + ' m' : '  ·  daqui — mire neles e fotografe') + '  ·  não aproxime';
     }
     if (s.kind === 'takedown') {
-      if (active.phase === 'foot') return 'Put him down' + m;
+      if (active.phase === 'foot') return 'Derrube-o' + m;
       var tg = active.perp;
-      if (!tg) return a.obj || 'Find the target';
+      if (!tg) return a.obj || 'Ache o alvo';
       var arm = Math.max(0, Math.round(100 * (tg.hp - active.maxHp * TARGET_GIVE_UP) / (active.maxHp * (1 - TARGET_GIVE_UP))));
-      return (a.obj || 'Stop the target') + m + '  ·  ' + arm + '% left in it';
+      return (a.obj || 'Pare o alvo') + m + '  ·  restam ' + arm + '%';
     }
     return '';
   }
@@ -1851,9 +1851,9 @@ GAME.missions = (function () {
       routeCp: null, routeT: 0, courierRoute: null
     };
     setMarkersVisible(false);
-    if (!spawnPerp()) { GAME.hud.message('Dispatch has nothing for you here.', 2.5); cleanup(); return; }
+    if (!spawnPerp()) { GAME.hud.message('A central não tem nada para você aqui.', 2.5); cleanup(); return; }
     GAME.hud.missionStart(active.def.name, objectiveText());
-    GAME.hud.message('Level 1 — a suspect is marked on your radar. Run them down: wreck the car or make them give it up. Leave the cruiser to clock off.', 6);
+    GAME.hud.message('Nível 1 — um suspeito está marcado no radar. Persiga: destrua o carro ou faça desistir. Saia da viatura para encerrar.', 6);
     GAME.audio.pickup();
   }
   function spawnPerp() {
@@ -1884,27 +1884,27 @@ GAME.missions = (function () {
     if (w > 0) GAME.police.setWanted(w - 1);
     GAME.audio.sting('win');
     GAME.haptics.win();
-    GAME.hud.message('SUSPECT DOWN  +$' + pay + (w > 0 ? '  ·  one star off your own record' : '') + '  ·  next call coming in', 4);
+    GAME.hud.message('SUSPEITO DERRUBADO  +$' + pay + (w > 0 ? '  ·  uma estrela a menos na sua ficha' : '') + '  ·  próxima chamada chegando', 4);
     var p = active.perp;
     if (p && !p.gone) { p.perp = false; p.mission = false; }
     active.level++;
     active.perp = null;
-    if (!spawnPerp()) endJob('no more calls');
+    if (!spawnPerp()) endJob('sem mais chamadas');
   }
   function updateVigilante(dt, P) {
-    if (!P.inCar || !P.car || P.car.type !== 'police') { endJob('clocked off'); return; }
-    if (P.car.dead) { endJob('cruiser totalled'); return; }
+    if (!P.inCar || !P.car || P.car.type !== 'police') { endJob('encerrou o turno'); return; }
+    if (P.car.dead) { endJob('viatura destruída'); return; }
     active.timeLeft -= dt;
     var p = active.perp;
-    if (!p || p.gone) { endJob('the suspect got away'); return; }
-    if (active.timeLeft <= 0) { endJob('the suspect got away'); return; }
+    if (!p || p.gone) { endJob('o suspeito escapou'); return; }
+    if (active.timeLeft <= 0) { endJob('o suspeito escapou'); return; }
     var f = GAME.focus();
     var d = Math.sqrt(U.dist2(f.x, f.z, p.pos.x, p.pos.z));
     // they run once they have seen you coming
     if (!active.fleeing && d < PERP_SPOT_R) {
       active.fleeing = true;
       if (p.ai) p.ai.desired = 17 + Math.min(active.level, 6) * 1.5;
-      GAME.hud.message('They have made you — they are running!', 2.5);
+      GAME.hud.message('Eles viram você — estão fugindo!', 2.5);
     }
     // taken: wrecked, or knocked about until the driver gives it up and bails
     if (p.dead || p.occupied !== 'ai') { perpTaken(); return; }
@@ -1940,11 +1940,11 @@ GAME.missions = (function () {
       active.sales = 0;
       active.quota += 2;
       active.timeLeft += 30;
-      GAME.hud.message('ROUND ' + active.level + ' — +30s, sell ' + active.quota + '  ·  +$' + pay, 3.4);
+      GAME.hud.message('RODADA ' + active.level + ' — +30s, venda ' + active.quota + '  ·  +$' + pay, 3.4);
       GAME.audio.sting('win');
       GAME.haptics.win();
     } else {
-      GAME.hud.message('Sold — +$' + pay + '  ·  ' + active.sales + ' / ' + active.quota, 2);
+      GAME.hud.message('Vendido — +$' + pay + '  ·  ' + active.sales + ' / ' + active.quota, 2);
     }
     GAME.hud.missionObjective(objectiveText());
     active.routeCp = null;
@@ -1961,10 +1961,10 @@ GAME.missions = (function () {
     active.walkUpT = Math.min(active.walkUpT || 0, 0.4);
   }
   function updateIceCream(dt, P) {
-    if (!P.inCar || !P.car || P.car.type !== 'icecream') { endJob('clocked off'); return; }
-    if (P.car.dead) { endJob('truck totalled'); return; }
+    if (!P.inCar || !P.car || P.car.type !== 'icecream') { endJob('encerrou o turno'); return; }
+    if (P.car.dead) { endJob('caminhão destruído'); return; }
     active.timeLeft -= dt;
-    if (active.timeLeft <= 0) { endJob('out of time'); return; }
+    if (active.timeLeft <= 0) { endJob('tempo esgotado'); return; }
     var f = GAME.focus();
     // No marker, no route, no "crowd" pin — you roam, and you play the
     // chimes where there are people. The map pointing at a spot made it a
@@ -2006,7 +2006,7 @@ GAME.missions = (function () {
     if (kind === 'vigilante') { startVigilante(); return; }
     GAME.track('job-started-' + kind);
     active = {
-      def: { type: kind, name: kind === 'ambulance' ? 'PARAMEDIC' : 'TAXI DRIVER', id: kind, job: true },
+      def: { type: kind, name: kind === 'ambulance' ? 'PARAMÉDICO' : 'TAXISTA', id: kind, job: true },
       state: 'run', t: 0, cpIndex: 0, score: 0, racers: [],
       phase: 'pickup', pickup: null, dropoff: null,
       // an ambulance fills up before running to the hospital; a cab takes one fare
@@ -2027,8 +2027,8 @@ GAME.missions = (function () {
     updateCp();
     GAME.hud.missionStart(active.def.name, objectiveText());
     GAME.hud.message(kind === 'ambulance'
-      ? 'Level 1 — collect the patient and run them to a hospital. Each level adds more patients, further out. Leave the ambulance to clock off.'
-      : 'Level 1 — pick up your fare and drive them to the drop-off. Fares get further out each level. Leave the cab to clock off.', 5);
+      ? 'Nível 1 — pegue o paciente e leve ao hospital. Cada nível traz mais pacientes, mais longe. Saia da ambulância para encerrar.'
+      : 'Nível 1 — pegue o passageiro e leve ao destino. As corridas ficam mais longe a cada nível. Saia do táxi para encerrar.', 5);
     GAME.audio.pickup();
   }
 
@@ -2249,8 +2249,8 @@ GAME.missions = (function () {
       active.routeCp = null;
       updateCp();
       GAME.hud.message(kind === 'ambulance'
-        ? 'You lost that patient — a new call is marked.'
-        : 'That fare is gone — a new pickup is marked.', 3);
+        ? 'Você perdeu aquele paciente — nova chamada marcada.'
+        : 'Aquele passageiro sumiu — nova coleta marcada.', 3);
     }
   }
 
@@ -2373,18 +2373,18 @@ GAME.missions = (function () {
     GAME.audio.pickup();
     GAME.haptics.pickup();
     var kind = active.def.id;
-    var who = kind === 'ambulance' ? 'Patient' : 'Fare';
+    var who = kind === 'ambulance' ? 'Paciente' : 'Passageiro';
     // head for the drop-off once we're full or there's nobody else left
     if (active.aboard >= active.capacity || !active.targets.length) {
       active.phase = 'dropoff';
       var db = dropBand();
       active.dropoff = kind === 'ambulance' ? hospitalDropoff(GAME.focus())
         : randomRoadPoint(GAME.focus().x, GAME.focus().z, db[0], db[1]);
-      GAME.hud.message(who + ' aboard (' + active.aboard + '/' + active.capacity + ') — ' +
-        (kind === 'ambulance' ? 'get to the hospital!' : 'to the drop-off!'), 2.6);
+      GAME.hud.message(who + ' a bordo (' + active.aboard + '/' + active.capacity + ') — ' +
+        (kind === 'ambulance' ? 'vá ao hospital!' : 'ao destino!'), 2.6);
     } else {
-      GAME.hud.message(who + ' aboard (' + active.aboard + '/' + active.capacity + ') — ' +
-        active.targets.length + ' more waiting', 2.6);
+      GAME.hud.message(who + ' a bordo (' + active.aboard + '/' + active.capacity + ') — ' +
+        'faltam ' + active.targets.length + ' esperando', 2.6);
     }
     active.routeCp = null;
     updateCp();
@@ -2414,7 +2414,7 @@ GAME.missions = (function () {
       else { out.state = 'flee'; out.fleeT = 3.5; out.fleeX = f.x; out.fleeZ = f.z; }
     }
     active.aboard = 0;
-    var word = kind === 'ambulance' ? (n > 1 ? n + ' patients delivered' : 'Patient delivered') : 'Fare dropped';
+    var word = kind === 'ambulance' ? (n > 1 ? n + ' pacientes entregues' : 'Paciente entregue') : 'Passageiro entregue';
     var msg = word + '! +$' + fare;
     // Each fare buys the next call and loose change at best — measured, not
     // guessed: a fare's legs route 0.8-1.4 km, 40-60 s at the pace the race
@@ -2428,22 +2428,22 @@ GAME.missions = (function () {
     if (active.targets.length) {
       // still people waiting on this level — go back out for them
       active.phase = 'pickup';
-      GAME.hud.message(msg + '  ·  ' + active.targets.length + ' still waiting — go back', 3.4);
+      GAME.hud.message(msg + '  ·  ' + active.targets.length + ' ainda esperando — volte', 3.4);
     } else {
       active.level++;
       var bonus = 100 * (active.level - 1);
       GAME.addCash(bonus); active.earned += bonus;
-      msg += '   —   LEVEL ' + active.level + '!  bonus +$' + bonus;
+      msg += '   —   NÍVEL ' + active.level + '!  bônus +$' + bonus;
       if (active.level % 5 === 0) {
         var streak = 250 * (active.level / 5);
         GAME.addCash(streak); active.earned += streak;
-        msg += '  ·  STREAK +$' + streak;
+        msg += '  ·  SEQUÊNCIA +$' + streak;
       }
       // any stars at all and dispatch holds the next round: the drop you just
       // made was the last call until you're clean (the shift stays alive)
       if (GAME.police.wanted > 0) {
         active.holdHeat = true;
-        msg += '   —   dispatch holds the next ' + (kind === 'ambulance' ? 'patients' : 'fares') + ' until the heat is off';
+        msg += '   —   a central segura os próximos ' + (kind === 'ambulance' ? 'pacientes' : 'passageiros') + ' até o procurado baixar';
         GAME.hud.message(msg, 4.5);
       } else {
         GAME.hud.message(msg, 4);
@@ -2468,7 +2468,7 @@ GAME.missions = (function () {
   function endJob(reason) {
     if (active.def.id === 'icecream') clearIceServed();
     var count = active.jobCount, earned = active.earned, lv = active.level;
-    var unit = active.def.id === 'ambulance' ? 'patient' : active.def.id === 'icecream' ? 'sale' : active.def.id === 'vigilante' ? 'suspect' : 'fare';
+    var unit = active.def.id === 'ambulance' ? 'paciente' : active.def.id === 'icecream' ? 'venda' : active.def.id === 'vigilante' ? 'suspeito' : 'passageiro';
     // send any waiting people home with the shift. Someone who only wandered
     // over for an ice cream was an ordinary passer-by a minute ago, so they get
     // to carry on being one rather than vanishing off the pavement.
@@ -2482,27 +2482,27 @@ GAME.missions = (function () {
     if (count > 0) {
       GAME.audio.sting('win');
       GAME.haptics.win();
-      GAME.hud.message('SHIFT OVER — level ' + lv + ', ' + count + ' ' + unit + (count === 1 ? '' : 's') +
-        ', $' + earned + ' earned' + (reason ? '  (' + reason + ')' : ''), 4.5);
+      GAME.hud.message('TURNO ENCERRADO — nível ' + lv + ', ' + count + ' ' + unit + (count === 1 ? '' : 's') +
+        ', $' + earned + ' ganhos' + (reason ? '  (' + reason + ')' : ''), 4.5);
       var id = active.def.id;
       var CARD = {
-        ambulance: { slug: 'paramedic-shift', eyebrow: 'PARAMEDIC', sub: 'Costa Rosa General — patients delivered', accent: '#ff4d6a', unit: 'Patients' },
-        taxifare: { slug: 'taxi-shift', eyebrow: 'TAXI DRIVER', sub: 'Costa Rosa cabs — fares run', accent: '#f0c020', unit: 'Fares' },
-        icecream: { slug: 'icecream-round', eyebrow: 'ICE CREAM ROUND', sub: 'Isla Verde — the chimes did their work', accent: '#ffd7e4', unit: 'Sales' },
-        vigilante: { slug: 'vigilante-shift', eyebrow: 'VIGILANTE', sub: 'Costa Rosa — suspects taken off the street', accent: '#5aa0ff', unit: 'Suspects' }
-      }[id] || { slug: id, eyebrow: 'SHIFT', sub: '', accent: '#38e8ff', unit: 'Jobs' };
+        ambulance: { slug: 'paramedic-shift', eyebrow: 'PARAMÉDICO', sub: 'Hospital Geral Costa Rosa — pacientes entregues', accent: '#ff4d6a', unit: 'Pacientes' },
+        taxifare: { slug: 'taxi-shift', eyebrow: 'TAXISTA', sub: 'Táxis Costa Rosa — corridas feitas', accent: '#f0c020', unit: 'Corridas' },
+        icecream: { slug: 'icecream-round', eyebrow: 'VOLTA DO SORVETE', sub: 'Isla Verde — os sininhos fizeram o trabalho', accent: '#ffd7e4', unit: 'Vendas' },
+        vigilante: { slug: 'vigilante-shift', eyebrow: 'VIGILANTE', sub: 'Costa Rosa — suspeitos tirados da rua', accent: '#5aa0ff', unit: 'Suspeitos' }
+      }[id] || { slug: id, eyebrow: 'TURNO', sub: '', accent: '#38e8ff', unit: 'Trabalhos' };
       GAME.track('job-completed-' + id);
       GAME.share.show({
-        slug: CARD.slug, eyebrow: CARD.eyebrow, title: 'SHIFT OVER', subtitle: CARD.sub,
+        slug: CARD.slug, eyebrow: CARD.eyebrow, title: 'TURNO ENCERRADO', subtitle: CARD.sub,
         accent: CARD.accent,
         stats: [
-          { label: 'Level', value: String(lv) },
+          { label: 'Nível', value: String(lv) },
           { label: CARD.unit, value: String(count) },
-          { label: 'Earned', value: '$' + earned }
+          { label: 'Ganhos', value: '$' + earned }
         ]
       });
     } else {
-      GAME.hud.message('Shift over.' + (reason ? ' ' + reason.charAt(0).toUpperCase() + reason.slice(1) + '.' : ''), 2.5);
+      GAME.hud.message('Turno encerrado.' + (reason ? ' ' + reason.charAt(0).toUpperCase() + reason.slice(1) + '.' : ''), 2.5);
     }
     cleanup();
   }
@@ -2561,7 +2561,7 @@ GAME.missions = (function () {
     var d = DEFS.filter(function (x) { return x.id === id; })[0], P = GAME.player;
     if (!d || !d.start || active || GAME.onJob() || !storyRing(d) || !GAME.story.passed(id)) return false;
     if (d.isla && !(GAME.isla && GAME.isla.isOpen())) return false;
-    if (GAME.police.wanted > 0) { GAME.hud.message('Lose the stars first — nobody starts a run with the heat on you.', 2.5); return false; }
+    if (GAME.police.wanted > 0) { GAME.hud.message('Perca as estrelas primeiro — ninguém começa com a polícia atrás.', 2.5); return false; }
     relaunch({ def: d, carType: P.inCar && P.car && !P.car.spec.heli && !P.car.spec.plane ? P.car.type : null, replay: true });
     return !!active;
   }
@@ -2611,7 +2611,7 @@ GAME.missions = (function () {
       if (def.type === 'race' && (!P.inCar || !P.car)) {
         // stepped out of the car during the blackout: scratch the start
         cleanup();
-        GAME.hud.message('Race scratched — you left your ride.', 2.5);
+        GAME.hud.message('Corrida cancelada — você saiu do carro.', 2.5);
         return;
       }
       if (first) faceToward(first[0], first[1]);
@@ -2659,15 +2659,15 @@ GAME.missions = (function () {
           GAME.combat.giveWeapon(def.weapon, def.ammo);
           active.topupT = 0;
           spawnRampageTargets(14, 6);
-          GAME.hud.message('Cause $' + def.target + ' of mayhem! Wreck cars and crowds.', 3.5);
+          GAME.hud.message('Cause $' + def.target + ' de devastação! Destrua carros e multidões.', 3.5);
         };
       } else if (def.type === 'takedown') {
         active.goSetup = function () {
-          if (!spawnTarget(def)) { finish(false, 'The target is nowhere to be found.'); return; }
-          GAME.hud.message(def.early ? 'The target is running — catch and wreck them!' : 'The target is marked. Wreck the car — or make the driver give it up.', 3.5);
+          if (!spawnTarget(def)) { finish(false, 'O alvo não aparece em lugar nenhum.'); return; }
+          GAME.hud.message(def.early ? 'O alvo está fugindo — pegue e destrua!' : 'O alvo está marcado. Destrua o carro — ou faça o motorista desistir.', 3.5);
         };
       } else {
-        active.goSetup = function () { GAME.hud.message(def.boat ? 'First package is marked — it\'s floating out in the bay.' : 'First delivery is marked.', 3); };
+        active.goSetup = function () { GAME.hud.message(def.boat ? 'Primeiro pacote marcado — boiando na baía.' : 'Primeira entrega marcada.', 3); };
       }
       active.state = 'countdown';
       GAME.hud.missionObjective(objectiveText());
@@ -2706,7 +2706,7 @@ GAME.missions = (function () {
     }
     return place;
   }
-  function ordinal(n) { return n + (n === 1 ? 'st' : n === 2 ? 'nd' : n === 3 ? 'rd' : 'th'); }
+  function ordinal(n) { return n + 'º'; }
 
   function objectiveText() {
     if (!active) return '';
@@ -2714,45 +2714,45 @@ GAME.missions = (function () {
     if (active.stage) return actText();
     if (d.type === 'race') {
       var field = 1 + active.racers.filter(inRace).length;
-      return ordinal(racePosition()) + ' / ' + field + '   ·   Checkpoint ' + (active.cpIndex + 1) + ' / ' + d.cps.length;
+      return ordinal(racePosition()) + ' / ' + field + '   ·   Ponto ' + (active.cpIndex + 1) + ' / ' + d.cps.length;
     }
     if (d.type === 'courier' && d.boat) {
       var pk = active.stops.length - 1;
-      return active.cpIndex < pk ? 'Package ' + (active.cpIndex + 1) + ' / ' + pk : 'Bring them in to the pier';
+      return active.cpIndex < pk ? 'Pacote ' + (active.cpIndex + 1) + ' / ' + pk : 'Traga ao píer';
     }
-    if (d.type === 'courier') return 'Delivery ' + (active.cpIndex + 1) + ' / ' + active.stops.length;
+    if (d.type === 'courier') return 'Entrega ' + (active.cpIndex + 1) + ' / ' + active.stops.length;
     if (d.type === 'icecream') {
-      return 'Round ' + active.level + '  ·  sold ' + active.sales + ' / ' + active.quota +
-        '  ·  $' + active.earned + ' taken' + (active.callT > 0 ? '' : '  ·  ' + hornKey() + ' plays the chimes');
+      return 'Rodada ' + active.level + '  ·  vendidos ' + active.sales + ' / ' + active.quota +
+        '  ·  $' + active.earned + ' ganhos' + (active.callT > 0 ? '' : '  ·  ' + hornKey() + ' toca os sininhos');
     }
     if (d.type === 'vigilante') {
       var pp = active.perp, ff = GAME.focus();
       var dm = pp && !pp.gone ? Math.round(Math.sqrt(U.dist2(ff.x, ff.z, pp.pos.x, pp.pos.z))) : 0;
-      return 'Lv ' + active.level + '  ·  ' + (active.fleeing ? 'Stop the suspect' : 'Find the suspect') +
-        '  ·  ' + dm + ' m  ·  ' + active.jobCount + ' down';
+      return 'Nív. ' + active.level + '  ·  ' + (active.fleeing ? 'Pare o suspeito' : 'Ache o suspeito') +
+        '  ·  ' + dm + ' m  ·  ' + active.jobCount + ' derrubados';
     }
     if (d.type === 'takedown' && active.phase && active.phase !== 'car') {
       var pt = currentCp(), pf = GAME.focus();
       var pm = pt ? Math.round(Math.sqrt(U.dist2(pf.x, pf.z, pt[0], pt[1]))) : 0;
-      if (active.phase === 'foot') return 'Put him down  ·  ' + pm + ' m';
-      if (active.phase === 'ledger') return 'Take Rico\'s books off him  ·  ' + pm + ' m';
+      if (active.phase === 'foot') return 'Derrube-o  ·  ' + pm + ' m';
+      if (active.phase === 'ledger') return 'Pegue os livros do Rico dele  ·  ' + pm + ' m';
       var hv = active.heavies, chased = hv && !hv.out ? !hv.car.dead : hv && hv.men.some(function (m) { return !m.dead && !m.gone; });
-      return 'Rico\'s books to Lola\'s lock-up  ·  ' + pm + ' m' + (chased ? '  ·  Rico\'s men on you' : '');
+      return 'Livros do Rico ao depósito da Lola  ·  ' + pm + ' m' + (chased ? '  ·  homens do Rico em você' : '');
     }
     if (d.type === 'takedown') {
       var tg = active.perp, tf = GAME.focus();
-      if (!tg) return 'Find the target';
+      if (!tg) return 'Ache o alvo';
       var tm = Math.round(Math.sqrt(U.dist2(tf.x, tf.z, tg.pos.x, tg.pos.z)));
       var arm = Math.max(0, Math.round(100 * (tg.hp - active.maxHp * TARGET_GIVE_UP) / (active.maxHp * (1 - TARGET_GIVE_UP))));
-      return (active.fleeing ? 'Stop the target' : 'Find the target') + '  ·  ' + tm + ' m  ·  ' + arm + '% left in it';
+      return (active.fleeing ? 'Pare o alvo' : 'Ache o alvo') + '  ·  ' + tm + ' m  ·  restam ' + arm + '%';
     }
     if (d.type === 'taxifare' || d.type === 'ambulance') {
       var amb = d.type === 'ambulance';
       var head = active.phase === 'pickup'
-        ? (amb ? 'Collect patient' : 'Pick up the fare') + (active.targets.length > 1 ? ' (' + active.targets.length + ' waiting)' : '')
-        : (amb ? 'To the hospital' : 'To the drop-off');
-      var load = active.capacity > 1 ? '  ·  aboard ' + active.aboard + '/' + active.capacity : '';
-      return 'Lv ' + active.level + '  ·  ' + head + load + '  ·  ' + active.jobCount + ' done';
+        ? (amb ? 'Pegue o paciente' : 'Pegue o passageiro') + (active.targets.length > 1 ? ' (' + active.targets.length + ' esperando)' : '')
+        : (amb ? 'Ao hospital' : 'Ao destino');
+      var load = active.capacity > 1 ? '  ·  a bordo ' + active.aboard + '/' + active.capacity : '';
+      return 'Nív. ' + active.level + '  ·  ' + head + load + '  ·  ' + active.jobCount + ' feitos';
     }
     return '$' + Math.floor(active.score) + ' / $' + d.target;
   }
@@ -2813,18 +2813,18 @@ GAME.missions = (function () {
       // and the Señora's key is the end of the story: Rico's villa is yours
       if (d.id === 'hit2' && moved && GAME.shops && GAME.shops.deed && GAME.shops.deed('salazar')) {
         GAME.track('villa-salazar');
-        GAME.hud.message('VILLA SALAZAR is yours — the key to Rico\'s house in Las Colinas. Step on the mat at the portico to go in.', 6);
+        GAME.hud.message('VILLA SALAZAR é sua — a chave da casa do Rico em Las Colinas. Pise no tapete do pórtico para entrar.', 6);
       }
       GAME.addCash(reward);
       // the story getting far enough is what opens the channel
       var opened = GAME.isla && GAME.isla.checkUnlock();
       GAME.audio.sting('win');
       GAME.haptics.win();
-      var head = d.job ? 'JOB DONE! +$' : 'MISSION PASSED! +$';
+      var head = d.job ? 'TRABALHO FEITO! +$' : 'MISSÃO CUMPRIDA! +$';
       // races report the finishing place and time alongside the payout
       if (d.type === 'race') {
         var field = active.field || 1 + active.racers.length;
-        head = 'RACE WON — 1st / ' + field + '  ·  ' + value.toFixed(1) + 's  ·  +$';
+        head = 'CORRIDA VENCIDA — 1º / ' + field + '  ·  ' + value.toFixed(1) + 's  ·  +$';
       }
       // A rampage won is paid for with the heat it raised: twenty bodies
       // walked you up to four stars, and the pass took the gun straight back
@@ -2832,21 +2832,21 @@ GAME.missions = (function () {
       // the job up makes the worst of it go away; two stars is still yours.
       var cooled = d.type === 'rampage' && GAME.police.wanted > RAMPAGE_HEAT_LEFT;
       if (cooled) GAME.police.setWanted(RAMPAGE_HEAT_LEFT);
-      GAME.hud.message(head + reward + (isBest ? '  ·  NEW BEST!' : '') +
-        (cooled ? '  ·  your people cooled it down to two stars' : ''), 4.5);
+      GAME.hud.message(head + reward + (isBest ? '  ·  NOVO RECORDE!' : '') +
+        (cooled ? '  ·  seu pessoal baixou para duas estrelas' : ''), 4.5);
       GAME.track('mission-completed-' + d.type);
       if (!story) countJob(d, 'passed');   // (the story's own: story.js advance)
       // a finished run is worth showing off — the card carries the numbers
-      var cardStats = [{ label: 'Reward', value: '$' + reward }];
+      var cardStats = [{ label: 'Prêmio', value: '$' + reward }];
       if (d.type === 'race') {
-        cardStats.unshift({ label: 'Place', value: '1st / ' + (active.field || 1 + active.racers.length) });
-        cardStats.push({ label: 'Time', value: value.toFixed(1) + 's' });
+        cardStats.unshift({ label: 'Posição', value: '1º / ' + (active.field || 1 + active.racers.length) });
+        cardStats.push({ label: 'Tempo', value: value.toFixed(1) + 's' });
       } else if (d.type === 'rampage') {
-        cardStats.push({ label: 'Mayhem', value: '$' + value });
+        cardStats.push({ label: 'Devastação', value: '$' + value });
       } else {
-        cardStats.push({ label: 'Time', value: value.toFixed(1) + 's' });
+        cardStats.push({ label: 'Tempo', value: value.toFixed(1) + 's' });
       }
-      if (isBest) cardStats.push({ label: 'Result', value: 'NEW BEST' });
+      if (isBest) cardStats.push({ label: 'Resultado', value: 'NOVO RECORDE' });
       // Lola's word on it, the first time — and the next chapter when the
       // bridges open, or the last when there is no work of hers left
       if (prev === undefined && LOLA[d.id] && !opened && !active.replay) lola(LOLA[d.id][1]);
@@ -2856,8 +2856,8 @@ GAME.missions = (function () {
       if (opened) return cleanup();     // the bridges card takes the screen
       GAME.share.show({
         slug: d.id,
-        eyebrow: story ? (active.replay ? 'STORY REPLAY · ' : 'STORY · ') + 'ACT ' + ['I', 'II', 'III'][GAME.story.actOf(d.id)] + ' · ' + GAME.story.actName(d.id) : typeLabel(d) || 'COSTA ROSA · 1986',
-        title: d.type === 'race' && !story ? 'RACE WON' : 'MISSION PASSED',
+        eyebrow: story ? (active.replay ? 'REPLAY DA HISTÓRIA · ' : 'HISTÓRIA · ') + 'ATO ' + ['I', 'II', 'III'][GAME.story.actOf(d.id)] + ' · ' + GAME.story.actName(d.id) : typeLabel(d) || 'COSTA ROSA · 1986',
+        title: d.type === 'race' && !story ? 'CORRIDA VENCIDA' : 'MISSÃO CUMPRIDA',
         subtitle: d.name,
         accent: story ? '#ffc21a' : d.type === 'race' ? '#ff8a3d' : d.type === 'rampage' ? '#ff4fa3' : d.type === 'takedown' ? '#ff3b3b' : '#38e8ff',
         stats: cardStats
@@ -2870,13 +2870,13 @@ GAME.missions = (function () {
         var f2 = 1 + active.racers.length;
         // abandoning the car is a DNF — don't credit a position you walked away from
         tail = (GAME.player.inCar && GAME.player.car && !GAME.player.car.dead)
-          ? '  ·  finished ' + ordinal(racePosition()) + ' / ' + f2
+          ? '  ·  terminou em ' + ordinal(racePosition()) + ' / ' + f2
           : '  ·  DNF';
       }
       // a death or an arrest offers it once you are back on your feet
       var down = GAME.player.state !== 'alive';
       if (!d.job) retry = { def: d, carType: active.carType, until: GAME.time + RETRY_WINDOW, waitRespawn: down, replay: active.replay };
-      GAME.hud.message((quit ? 'MISSION ABANDONED' : 'MISSION FAILED — ' + reason) + tail + (retry && !down ? '  ·  ' + retryHint() : ''), 4);
+      GAME.hud.message((quit ? 'MISSÃO ABANDONADA' : 'MISSÃO FALHOU — ' + reason) + tail + (retry && !down ? '  ·  ' + retryHint() : ''), 4);
     }
     cleanup();
   }
@@ -2888,7 +2888,7 @@ GAME.missions = (function () {
   // heat still closes every start line, this one included.
   var RETRY_WINDOW = 12;
   // the retry key as it is bound, or the pad's button while on the pad
-  function retryHint() { return (GAME.controls ? GAME.controls.label('KeyY') : 'Y') + ' to retry'; }
+  function retryHint() { return (GAME.controls ? GAME.controls.label('KeyY') : 'Y') + ' para tentar de novo'; }
   var retry = null;
   function stepRetry(dt, P, hot) {
     if (retry.fadeT !== undefined) {
@@ -2905,7 +2905,7 @@ GAME.missions = (function () {
     if (GAME.keyPressed('KeyY') || GAME.input.touch.retry) {
       GAME.input.touch.retry = false;
       if (hot) {
-        GAME.hud.message('Lose the stars first — nobody starts a run with the heat on you.', 2.5);
+        GAME.hud.message('Perca as estrelas primeiro — ninguém começa com a polícia atrás.', 2.5);
         return true;
       }
       retry.fadeT = 0.45;
@@ -2996,7 +2996,7 @@ GAME.missions = (function () {
     abandonAsk = 0;
     if (!active) return (GAME.strangers && GAME.strangers.abandon()) || (GAME.heist && GAME.heist.abandon()) || (GAME.prologue ? GAME.prologue.abandon() : false) || (GAME.guide && GAME.guide.abandon ? GAME.guide.abandon() : false);
     GAME.track('mission-abandoned');
-    if (active.def.job) endJob('clocked off');
+    if (active.def.job) endJob('encerrou o turno');
     else finish(false, ABANDONED);
     return true;
   }
@@ -3201,7 +3201,7 @@ GAME.missions = (function () {
           return;
         }
         if (jobHot) {
-          GAME.hud.message('Nobody rides with the heat on you — lose the stars first.', 2.5);
+          GAME.hud.message('Ninguém pega carona com a polícia atrás — perca as estrelas primeiro.', 2.5);
           return;
         }
         startJob(jobKind);
@@ -3274,7 +3274,7 @@ GAME.missions = (function () {
     // J (or the JOB button) again clocks off an ongoing shift
     if (active.def.job && (GAME.keyPressed('KeyJ') || GAME.input.touch.job)) {
       GAME.input.touch.job = false;
-      endJob('clocked off');
+      endJob('encerrou o turno');
       return;
     }
     // X walks away from it. There was no way out of a run you had gone off
@@ -3285,7 +3285,7 @@ GAME.missions = (function () {
       if (GAME.time < abandonAsk) { abandon(); return; }
       abandonAsk = GAME.time + ABANDON_CONFIRM;
       var xk = GAME.controls ? GAME.controls.label('KeyX') : 'X';
-      GAME.hud.message(xk + ' again to ' + (active.def.job ? 'clock off' : 'abandon ' + active.def.name), ABANDON_CONFIRM);
+      GAME.hud.message(xk + ' de novo para ' + (active.def.job ? 'encerrar o turno' : 'abandonar ' + active.def.name), ABANDON_CONFIRM);
     }
 
     // active mission
@@ -3308,7 +3308,7 @@ GAME.missions = (function () {
         active.countdown -= dt;
         if (active.countdown <= 0) {
           active.state = 'run'; active.t = 0;
-          GAME.hud.bigCount('GO!');
+          GAME.hud.bigCount('VÁ!');
           GAME.audio.pickup();
           GAME.haptics.checkpoint();
           if (active.goSetup) { active.goSetup(); active.goSetup = null; }
@@ -3317,8 +3317,8 @@ GAME.missions = (function () {
             GAME.prefs.abandonTold = true;
             GAME.save();
             var padNow = GAME.controls && GAME.controls.usingPad();
-            GAME.hud.message(GAME.isTouch || padNow ? 'Changed your mind? Pause' + (padNow ? ' (START)' : '') + ' → ABANDON MISSION walks away from a run.'
-              : 'Changed your mind? ' + (GAME.controls ? GAME.controls.label('KeyX') : 'X') + ' twice walks away from a run.', 4);
+            GAME.hud.message(GAME.isTouch || padNow ? 'Mudou de ideia? Pause' + (padNow ? ' (START)' : '') + ' → ABANDONAR MISSÃO sai da corrida.'
+              : 'Mudou de ideia? ' + (GAME.controls ? GAME.controls.label('KeyX') : 'X') + ' duas vezes sai da corrida.', 4);
           }
         } else {
           var num = Math.max(1, Math.ceil(active.countdown));
@@ -3332,12 +3332,12 @@ GAME.missions = (function () {
     if (active.stage) {
       updateAct(dt, P);
     } else if (d2.type === 'race') {
-      if (!P.inCar || !P.car || P.car.dead) { finish(false, 'You lost your ride.'); return; }
+      if (!P.inCar || !P.car || P.car.dead) { finish(false, 'Você perdeu seu carro.'); return; }
       for (var r = 0; r < active.racers.length; r++) {
         var rc = active.racers[r];
         if (!inRace(rc)) continue;
         var ctl = racerControls(rc, dt);
-        if (ctl === null) { finish(false, 'A rival finished first.'); return; }
+        if (ctl === null) { finish(false, 'Um rival chegou primeiro.'); return; }
         rc.controls = ctl;
       }
       var cp = currentCp();
@@ -3376,7 +3376,7 @@ GAME.missions = (function () {
       GAME.hud.missionTimer(active.t, false);
     } else if (d2.type === 'courier') {
       active.timeLeft -= dt;
-      if (active.timeLeft <= 0) { finish(false, 'Out of time.'); return; }
+      if (active.timeLeft <= 0) { finish(false, 'Tempo esgotado.'); return; }
       var px2 = P.inCar ? P.car.pos.x : P.pos.x, pz2 = P.inCar ? P.car.pos.z : P.pos.z;
       var stop = currentCp();
       bobCrate();
@@ -3385,9 +3385,9 @@ GAME.missions = (function () {
         GAME.audio.pickup();
         GAME.haptics.checkpoint();
         if (active.cpIndex >= active.stops.length) { finish(true); return; }
-        GAME.hud.message(!d2.boat ? 'Delivered! Next stop is marked.'
-          : active.cpIndex < active.stops.length - 1 ? 'Package aboard! The next one is marked.'
-            : 'Got them all — bring them in to the pier!', 2);
+        GAME.hud.message(!d2.boat ? 'Entregue! Próxima parada marcada.'
+          : active.cpIndex < active.stops.length - 1 ? 'Pacote a bordo! O próximo está marcado.'
+            : 'Pegou todos — traga ao píer!', 2);
         GAME.hud.missionObjective(objectiveText());
         active.routeCp = -1; // force route recompute for the new stop
         updateCp();
@@ -3416,7 +3416,7 @@ GAME.missions = (function () {
         if (near < 8) spawnRampageTargets(9, 3);
       }
       if (active.score >= d2.target) { finish(true); return; }
-      if (active.timeLeft <= 0) { finish(false, 'Time up — $' + Math.floor(active.score) + ' of $' + d2.target); return; }
+      if (active.timeLeft <= 0) { finish(false, 'Tempo esgotado — $' + Math.floor(active.score) + ' de $' + d2.target); return; }
     } else if (d2.type === 'icecream') {
       updateIceCream(dt, P);
     } else if (d2.type === 'vigilante') {
@@ -3425,10 +3425,10 @@ GAME.missions = (function () {
       updateTakedown(dt, P);
     } else if (d2.type === 'taxifare' || d2.type === 'ambulance') {
       // clock off simply by leaving the vehicle; the shift also ends if it's totalled
-      if (!P.inCar || !P.car) { endJob('clocked off'); return; }
-      if (P.car.dead) { endJob('vehicle totalled'); return; }
+      if (!P.inCar || !P.car) { endJob('encerrou o turno'); return; }
+      if (P.car.dead) { endJob('veículo destruído'); return; }
       active.timeLeft -= dt;
-      if (active.timeLeft <= 0) { endJob('out of time'); return; }
+      if (active.timeLeft <= 0) { endJob('tempo esgotado'); return; }
       var f = GAME.focus(), tgt = currentCp();
       var amb = d2.type === 'ambulance';
       // --- the heat ladder for shifts. One or two stars: the run in progress
@@ -3436,7 +3436,7 @@ GAME.missions = (function () {
       // at the kerb — the shift itself survives. Four or five: nobody works
       // through a war zone; the shift ends on the spot, earnings kept.
       var w = GAME.police.wanted;
-      if (w >= 4) { endJob('dispatch cut you off — too hot'); return; }
+      if (w >= 4) { endJob('a central cortou — quente demais'); return; }
       if (w >= 3 && active.aboard > 0) {
         var nb = active.aboard;
         for (var bi = 0; bi < nb; bi++) {
@@ -3450,8 +3450,8 @@ GAME.missions = (function () {
         if (!active.targets.length) active.holdHeat = true;
         updateCp();
         GAME.hud.message(amb
-          ? 'Your patients scramble out — three stars is no stretcher run.'
-          : 'Your fare bails out — nobody rides through three stars.', 3.5);
+          ? 'Seus pacientes pulam fora — três estrelas não é corrida de maca.'
+          : 'Seu passageiro pula fora — ninguém anda com três estrelas.', 3.5);
         GAME.hud.missionObjective(objectiveText());
       }
       // dispatch resumes the moment the heat is gone
@@ -3460,7 +3460,7 @@ GAME.missions = (function () {
         startRound();
         active.routeCp = null;
         updateCp();
-        GAME.hud.message('Heat’s off — dispatch calls in new ' + (amb ? 'patients' : 'fares') + '.', 3);
+        GAME.hud.message('Procurado zerado — a central chama novos ' + (amb ? 'pacientes' : 'passageiros') + '.', 3);
         GAME.hud.missionObjective(objectiveText());
       }
       if (active.phase === 'pickup') {
@@ -3473,11 +3473,11 @@ GAME.missions = (function () {
             active.noBoardHintT = (active.noBoardHintT || 0) - dt;
             if (active.noBoardHintT <= 0) {
               active.noBoardHintT = 5;
-              GAME.hud.message('Nobody gets in with three stars on you — lose the heat.', 2.5);
+              GAME.hud.message('Ninguém entra com três estrelas em você — despiste a polícia.', 2.5);
             }
           } else {
             near.boarding = true;
-            GAME.hud.message(amb ? 'Patient is coming — hold still.' : 'Your fare is coming over.', 2);
+            GAME.hud.message(amb ? 'O paciente está vindo — fique parado.' : 'Seu passageiro está vindo.', 2);
           }
         }
         stepBoarding(dt, f, P);
@@ -3555,9 +3555,9 @@ GAME.missions = (function () {
     GAME.audio.sting('win');
     GAME.haptics.win();
     GAME.hud.dialog({
-      title: 'COSTA ROSA, COMPLETE',
-      body: 'Every mission, every race, every jump, every lost tape — both islands.\nThe TALON is warming up on the mainland helipad (guns live, rockets loaded), the showroom will sell you spares, every gun you carry will never run dry again, and there is a million dollars in your pocket that was not there this morning.',
-      ok: 'CARRY ON', cancel: false
+      title: 'COSTA ROSA COMPLETA',
+      body: 'Toda missão, toda corrida, todo salto, toda fita perdida — as duas ilhas.\nO TALON está esquentando no heliponto do continente (armas ativas, foguetes carregados), o showroom vende peças, toda arma sua nunca mais acaba, e há um milhão de dólares no seu bolso que não estava lá esta manhã.',
+      ok: 'CONTINUAR', cancel: false
     });
     return true;
   }
@@ -3579,7 +3579,7 @@ GAME.missions = (function () {
     }
     if (!near) return;
     if (P.cash < 100) {
-      GAME.hud.message('Respray costs $100 — you\'re short.', 2.5);
+      GAME.hud.message('Repintar custa $100 — falta grana.', 2.5);
       resprayCooldown = 4;
       return;
     }
@@ -3614,8 +3614,8 @@ GAME.missions = (function () {
     GAME.fx.flash(car.pos.x, 1.5, car.pos.z, 4);
     GAME.audio.pickup();
     GAME.hud.message(w >= 3
-      ? 'Resprayed & fully repaired — but three stars is past paint. They know your face.'
-      : 'Resprayed & fully repaired — the heat is off.', 3);
+      ? 'Repintado e consertado — mas três estrelas é mais que tinta. Eles conhecem seu rosto.'
+      : 'Repintado e consertado — procurado zerado.', 3);
     GAME.track('respray-used');
     resprayCooldown = 8;
   }

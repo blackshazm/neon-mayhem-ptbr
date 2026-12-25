@@ -26,8 +26,8 @@ GAME.aircraft = (function () {
     if (GAME.time - warnT > 30) warnCount = 0;   // stayed clear: the log is wiped
     warnT = GAME.time;
     warnCount++;
-    if (warnCount === 1) GAME.hud.message('RESTRICTED AIRSPACE — turn back.', 2.5);
-    else if (warnCount === 2) GAME.hud.message('RESTRICTED AIRSPACE — FINAL WARNING. Turn back NOW.', 2.5);
+    if (warnCount === 1) GAME.hud.message('ESPAÇO AÉREO RESTRITO — volte.', 2.5);
+    else if (warnCount === 2) GAME.hud.message('ESPAÇO AÉREO RESTRITO — ÚLTIMO AVISO. Volte AGORA.', 2.5);
     else if (GAME.police.airspaceStrike) GAME.police.airspaceStrike();
   }
   // The restriction starts at SEA LEVEL, not at altitude. The barrier gate
@@ -56,8 +56,8 @@ GAME.aircraft = (function () {
     if (pos.z > lim.maxZ) { pos.z = lim.maxZ; held = true; }
     if (held && !quiet && GAME.time - seaToldT > 6) {
       seaToldT = GAME.time;
-      GAME.hud.message(channel ? 'The channel is closed until the bridges open — turn back.'
-        : 'Nothing out there but open sea — turn back.', 2.5);
+      GAME.hud.message(channel ? 'O canal está fechado até as pontes abrirem — volte.'
+        : 'Fora daí só mar aberto — volte.', 2.5);
     }
     return held;
   }
@@ -95,8 +95,8 @@ GAME.aircraft = (function () {
     car.heading = U.angleLerp(car.heading, home, Math.min(1, pull * dt));
     if (GAME.time - edgeToldT > 8) {
       edgeToldT = GAME.time;
-      GAME.hud.message(channel && d === east ? 'RESTRICTED AIRSPACE — Isla Verde is closed until the bridges open. Turning you back.'
-        : 'Edge of the map — bringing you round.', 3);
+      GAME.hud.message(channel && d === east ? 'ESPAÇO AÉREO RESTRITO — Isla Verde está fechada até as pontes abrirem. Fazendo você voltar.'
+        : 'Limite do mapa — fazendo a volta.', 3);
     }
     return true;
   }
@@ -109,7 +109,7 @@ GAME.aircraft = (function () {
   function ceilingTold() {
     if (GAME.time - ceilToldT > 10) {
       ceilToldT = GAME.time;
-      GAME.hud.message('The air is too thin up here — she won’t climb any higher.', 3);
+      GAME.hud.message('O ar aqui em cima é rarefeito demais — ela não sobe mais.', 3);
     }
   }
 
@@ -121,12 +121,12 @@ GAME.aircraft = (function () {
     var f = car.hp / car.spec.hp;
     if (f <= 0.2 && car.airframeWarn !== 2) {
       car.airframeWarn = 2;
-      GAME.hud.message('The airframe is coming apart — one more knock ends it.', 3.5);
+      GAME.hud.message('A fuselagem está se desmontando — mais um toque e acaba.', 3.5);
       GAME.audio.sting('busted');
       GAME.haptics.onFire();
     } else if (f <= 0.45 && f > 0.2 && car.airframeWarn !== 1) {
       car.airframeWarn = 1;
-      GAME.hud.message('The airframe is damaged — land gently.', 3);
+      GAME.hud.message('A fuselagem está danificada — pouse com cuidado.', 3);
       GAME.haptics.smoking();
     }
   }
@@ -192,7 +192,7 @@ GAME.aircraft = (function () {
       car.pos.y = minY;
       // no floats on this airframe: set down on open water and it goes under
       if (GAME.city.isInWater(car.pos.x, car.pos.z, car.pos.y)) {
-        GAME.hud.message('The sea took it.', 3);
+        GAME.hud.message('O mar a levou.', 3);
         GAME.vehicles.sinkCar(car);
         return;
       }
@@ -340,10 +340,10 @@ GAME.aircraft = (function () {
     if (onGround && GAME.city.isInWater(car.pos.x, car.pos.z, car.pos.y)) {
       if (car.speed > 20) {
         GAME.cameraShake = 1;
-        GAME.hud.message('You ditched it in the sea.', 3);
+        GAME.hud.message('Você caiu no mar.', 3);
         GAME.vehicles.explodeCar(car, 'water');
       } else {
-        GAME.hud.message('The sea took it.', 3);
+        GAME.hud.message('O mar a levou.', 3);
         GAME.vehicles.sinkCar(car);
       }
       return;
@@ -426,7 +426,7 @@ GAME.aircraft = (function () {
     if (car.pos.y < GAME.city.surfaceY(nx, nz) - 0.8) {
       if (car.speed > 18) {
         GAME.cameraShake = 1;
-        GAME.hud.message('You flew it into a building.', 3);
+        GAME.hud.message('Você voou contra um prédio.', 3);
         GAME.vehicles.explodeCar(car, 'wall');
         return;
       }
@@ -446,10 +446,10 @@ GAME.aircraft = (function () {
       if (GAME.city.isInWater(car.pos.x, car.pos.z, car.pos.y)) {
         if (car.speed > 20 || vy < -12) {
           GAME.cameraShake = 1;
-          GAME.hud.message('You ditched it in the sea.', 3);
+          GAME.hud.message('Você caiu no mar.', 3);
           GAME.vehicles.explodeCar(car, 'water');
         } else {
-          GAME.hud.message('The sea took it.', 3);
+          GAME.hud.message('O mar a levou.', 3);
           GAME.vehicles.sinkCar(car);
         }
         return;
@@ -458,7 +458,7 @@ GAME.aircraft = (function () {
       var inverted = Math.abs(U.wrapPI(car.roll || 0)) > 1.1 || Math.abs(U.wrapPI(car.pitch)) > 1.2;
       if (vy < -18 || (vy < -6 && inverted)) {
         GAME.cameraShake = 1;
-        GAME.hud.message('Crash landing.', 3);
+        GAME.hud.message('Pouso forçado.', 3);
         GAME.vehicles.explodeCar(car, 'wall');
         return;
       }
@@ -509,7 +509,7 @@ GAME.aircraft = (function () {
     if (rig) rig.visible = true;
     GAME.audio.engineState(false, 0);
     GAME.haptics.chuteOpen();
-    GAME.hud.message('Parachute out — ' + (GAME.controls && GAME.controls.usingPad() ? 'the stick' : 'WASD') + ' to steer, glide to the ground', 3.5);
+    GAME.hud.message('Paraquedas aberto — ' + (GAME.controls && GAME.controls.usingPad() ? 'o analógico' : 'WASD') + ' para guiar, planeje até o chão', 3.5);
   }
 
   function updateParachute(dt) {
@@ -569,7 +569,7 @@ GAME.aircraft = (function () {
       // touchdown, not the other two ways out of a canopy: land() is also what
       // drowning and dying call, and neither of those is a landing
       GAME.haptics.chuteLand();
-      GAME.hud.message('Feet dry.', 1.5);
+      GAME.hud.message('Pés secos.', 1.5);
     }
   }
 

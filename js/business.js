@@ -49,16 +49,16 @@ GAME.business = (function () {
     var d = loc && DEFS[loc.id];
     if (!d) return [];
     if (!owns(loc.id)) {
-      return [{ id: 'biz_buy', name: 'BUY THE BUSINESS', price: d.price,
+      return [{ id: 'biz_buy', name: 'COMPRAR O NEGÓCIO', price: d.price,
         ds: d.perFare
-          ? 'Yours outright. It takes about $' + d.day.toLocaleString() + ' a day to start with, and every fare you drive puts $' + d.perFare +
-            ' a day more on the board, up to $' + (d.day + d.perFare * d.fares).toLocaleString() + ' — come by and empty the till (it holds three days).'
-          : 'Yours outright. It takes about $' + d.day.toLocaleString() + ' a day into the till — come by and empty it (it holds three days).' }];
+          ? 'Seu de vez. Rende cerca de $' + d.day.toLocaleString() + ' por dia no começo, e cada entrega que você faz põe $' + d.perFare +
+            ' por dia a mais no placar, até $' + (d.day + d.perFare * d.fares).toLocaleString() + ' — passe lá e esvazie o caixa (cabe três dias).'
+          : 'Seu de vez. Rende cerca de $' + d.day.toLocaleString() + ' por dia no caixa — passe lá e esvazie (cabe três dias).' }];
     }
     var t = till(loc.id);
-    var board = d.perFare ? '  Fares on the board: ' + Math.min(d.fares, prefs().fares) + ' of ' + d.fares + ' — $' + rate(loc.id).toLocaleString() + ' a day.' : '';
-    return [{ id: 'biz_till', name: 'THE TILL', price: 0, noPrice: true, chip: 'TAKE', off: t < 1,
-      ds: (t < 1 ? 'Empty. It fills through the day.' : '$' + t.toLocaleString() + ' waiting' + (t >= cap(loc.id) ? ' — full.' : '.')) + board }];
+    var board = d.perFare ? '  Entregas no placar: ' + Math.min(d.fares, prefs().fares) + ' de ' + d.fares + ' — $' + rate(loc.id).toLocaleString() + ' por dia.' : '';
+    return [{ id: 'biz_till', name: 'O CAIXA', price: 0, noPrice: true, chip: 'PEGAR', off: t < 1,
+      ds: (t < 1 ? 'Vazio. Enche ao longo do dia.' : '$' + t.toLocaleString() + ' esperando' + (t >= cap(loc.id) ? ' — cheio.' : '.')) + board }];
   }
   // what a row does (shops.js has already taken the price)
   function act(loc, id) {
@@ -66,7 +66,7 @@ GAME.business = (function () {
     if (id === 'biz_buy') {
       s.owned[loc.id] = true;
       s.till[loc.id] = 0;
-      GAME.hud.message(nameOf(loc.id) + ' is yours. The till fills through the day — come by and empty it.', 4);
+      GAME.hud.message(nameOf(loc.id) + ' é seu. O caixa enche ao longo do dia — passe lá e esvazie.', 4);
       if (GAME.track) GAME.track('business-bought');
       if (GAME.lola) GAME.lola.first('business');
     } else if (id === 'biz_till') {
@@ -75,7 +75,7 @@ GAME.business = (function () {
       GAME.addCash(t);
       s.till[loc.id] = 0;
       s.told[loc.id] = false;
-      GAME.hud.message('The takings: +$' + t.toLocaleString(), 3);
+      GAME.hud.message('A grana: +$' + t.toLocaleString(), 3);
     }
     GAME.save();
     return true;
@@ -93,7 +93,7 @@ GAME.business = (function () {
       s.till[id] = Math.min(c, was + rate(id) * dt / dayLen());
       if (s.till[id] >= c && was < c && !s.told[id]) {
         s.told[id] = true;
-        GAME.hud.pager('LOLA', 'The till at ' + nameOf(id) + ' is full. Money sat on a counter is money somebody else is looking at.', 7);
+        GAME.hud.pager('LOLA', 'O caixa de ' + nameOf(id) + ' encheu. Dinheiro parado no balcão é dinheiro que outro alguém está de olho.', 7);
       }
     }
     // (kept, a few times a minute, rather than every tick)
@@ -106,7 +106,7 @@ GAME.business = (function () {
     if (!owns('cabs0')) return;
     var s = prefs(), was = s.fares, top = DEFS.cabs0.fares;
     s.fares = was + (n || 1);
-    if (was < top && s.fares >= top) GAME.hud.message('VERDE CABS is the busiest firm on the island — $' + rate('cabs0').toLocaleString() + ' a day.', 4);
+    if (was < top && s.fares >= top) GAME.hud.message('A VERDE CABS é a empresa mais movimentada da ilha — $' + rate('cabs0').toLocaleString() + ' por dia.', 4);
   }
 
   // a thief at one of yours runs with the till (streetlife.js)

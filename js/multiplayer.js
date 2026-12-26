@@ -660,6 +660,7 @@ GAME.mp = (function () {
         e.preventDefault();
         if (document.activeElement === codeEl) connect(codeEl ? codeEl.value : '');
         else if (document.activeElement === nameEl && roomCode) connect(roomCode);
+        else if (document.activeElement === $('mp-server')) saveServer();
       }
     }, true);
     var create = $('mp-create'), join = $('mp-join');
@@ -676,6 +677,24 @@ GAME.mp = (function () {
     if (nameEl) nameEl.addEventListener('change', function () {
       try { localStorage.setItem('nm_mp_name', cleanName(nameEl.value)); } catch (err) { }
     });
+    // servidor da sala (no APK não há como editar a URL: o endereço do PC na
+    // LAN vai aqui e fica em nm_mp_server; vazio volta ao padrão)
+    var serverEl = $('mp-server');
+    function saveServer() {
+      var v = serverEl ? serverEl.value.trim().replace(/\/+$/, '') : '';
+      try {
+        if (!v) localStorage.removeItem('nm_mp_server');
+        else if (/^wss?:\/\//i.test(v)) localStorage.setItem('nm_mp_server', v);
+        else { setStatus('Servidor precisa começar com ws:// ou wss:// (ex.: ws://192.168.0.10:8787).', true); return; }
+      } catch (err) { }
+      setStatus(v ? 'Servidor salvo: ' + v + ' — crie ou entre na sala.' : 'Servidor limpo: usando o padrão (PC local / mesmo host).');
+    }
+    var serverBtn = $('mp-server-save');
+    if (serverBtn) serverBtn.addEventListener('click', function (e) { e.stopPropagation(); saveServer(); });
+    try {
+      var savedServer = localStorage.getItem('nm_mp_server');
+      if (savedServer && serverEl) serverEl.value = savedServer;
+    } catch (err) { }
     window.addEventListener('keydown', chatKeys, true);
   }
 

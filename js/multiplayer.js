@@ -15,6 +15,12 @@ GAME.mp = (function () {
   var ws = null, myId = null, mySlot = 0, seedVal = 0, roomCode = '', myName = '';
   var active = false, connecting = false, sendT = 0, connectTimer = 0;
   var lastSentKey = '';
+  // M1: reconexão automática (backoff) depois de uma queda pós-welcome
+  var manualClose = false, hadWelcome = false, retryTimer = 0, retryStep = 0;
+  var RETRY_DELAYS = [1000, 2000, 4000, 8000];
+  // M1: chat rápido (frases prontas, tecla Y) — nada de texto livre no M1
+  var PHRASES = ['Oi!', 'Bora!', 'Me siga', 'Espera aí', 'Boa!', 'Valeu!'];
+  var lastChatRec = null, chatBar = null, chatOpen = false, lastShotRec = null;
   var peers = {};        // id -> avatar {name, slot, snaps[], ped, carObj, carMesh, carType, carColor, label, walkPhase}
   var INTERP_DELAY = 0.12, SNAP_CAP = 24;
   var SHIRTS = [0xff2f7a, 0x38e8ff, 0xffe14f, 0xb040ff, 0x6ae8a0, 0xff8a3d];
@@ -69,20 +75,39 @@ GAME.mp = (function () {
   }
 
   // ---------- servidor ----------
-  function disconnect() {
+  function closeSocket() {
     if (connectTimer) { clearTimeout(connectTimer); connectTimer = 0; }
     if (ws) { try { ws.onclose = null; ws.close(); } catch (e) { } ws = null; }
     connecting = false;
   }
-  function connect(code) {
+  function disconnect() {
+    manualClose = true;
+    if (retryTimer) { clearTimeout(retryTimer); retryTimer = 0; }
+    closeSocket();
+    active = false;
+  }
+  function scheduleRetry() {
+    if (manualClose || retryTimer) return;
+    var delay = RETRY_DELAYS[Math.min(retryStep, RETRY_DELAYS.length - 1)];
+    retryStep++;
+    retryTimer = setTimeout(function () {
+      retryTimer = 0;
+      if (!manualClose && roomCode) connect(roomCode, true);
+    }, delay);
+  }
+  function connect(code, isRetry) {
     var nameEl = $('mp-name'), name = cleanName(nameEl ? nameEl.value : '');
     code = cleanCode(code);
     if (!/^[A-Z0-9]{4,8}$/.test(code)) { setStatus('Código inválido: use 4 a 8 letras/números, como ABCD12.', true); return false; }
-    myName = name;
-    try { localStorage.setItem('nm_mp_name', name); } catch (e) { }
-    disconnect();
-    var url = serverBase() + '/room/' + encodeURIComponent(code) + '?name=' + encodeURIComponent(name);
-    setStatus('Conectando à sala ' + code + '…');
+    myName = isRetry && myName ? myName : name;
+    try { localStorage.setItem('nm_mp_name', myName); } catch (e) { }
+    manualClose = false;
+    if (retryTimer) { clearTimeout(retryTimer); retryTimer = 0; }
+    closeSocket();
+    active = false;
+    roomCode = code;
+    var url = serverBase() + '/room/' + encodeURIComponent(code) + '?name=' + encodeURIComponent(myName);
+    if (!isRetry) setStatus('Conectando à sala ' + code + '…');
     connecting = true;
     try { ws = new WebSocket(url); } catch (e) {
       connecting = false;
@@ -91,6 +116,7 @@ GAME.mp = (function () {
     }
     connectTimer = setTimeout(function () {
       if (connecting && !active) {
+        if (hadWelcome && GAME.started) { closeSocket(); scheduleRetry(); return; }
         setStatus('Sem resposta do servidor de sala. Para testar no PC/rede local: node server/local.js — ou jogue o single-player (aperte Enter).', true);
         disconnect();
       }
@@ -103,8 +129,11 @@ GAME.mp = (function () {
       var was = active;
       active = false; connecting = false; myId = null;
       if (connectTimer) { clearTimeout(connectTimer); connectTimer = 0; }
-      if (was && GAME.started && GAME.hud) GAME.hud.message('A conexão da sala caiu — você continua jogando local. Reconectar chega no próximo marco.', 5);
-      if (!was && GAME.started !== true) setStatus('A conexão com a sala fechou antes de entrar.', true);
+      if (manualClose) return;
+      if (hadWelcome && GAME.started) {
+        if (GAME.hud) GAME.hud.message('A conexão da sala caiu — reconectando…', 4);
+        scheduleRetry();
+      } else if (!was && GAME.started !== true) setStatus('A conexão com a sala fechou antes de entrar.', true);
     };
     return true;
   }
@@ -115,9 +144,18 @@ GAME.mp = (function () {
     if (!msg || !msg.t) return;
     if (msg.t === 'welcome') {
       if (connectTimer) { clearTimeout(connectTimer); connectTimer = 0; }
-      connecting = false; active = true;
-      myId = msg.id; mySlot = msg.slot | 0; seedVal = msg.seed >>> 0; roomCode = msg.code || roomCode;
-      (msg.peers || []).forEach(function (p) { addPeer(p.id, p.name, p.slot | 0); });
+      var reconnected = hadWelcome && GAME.started;
+      connecting = false; active = true; hadWelcome = true; retryStep = 0;
+      myId = msg.id; seedVal = msg.seed >>> 0; roomCode = msg.code || roomCode;
+      if (!reconnected) mySlot = msg.slot | 0;
+      var seen = {};
+      (msg.peers || []).forEach(function (p) { seen[p.id] = true; addPeer(p.id, p.name, p.slot | 0); });
+      if (reconnected) {
+        // quem saiu enquanto a gente estava fora some da tela
+        Object.keys(peers).forEach(function (id) { if (!seen[id]) removePeer(id); });
+        if (GAME.hud) GAME.hud.message('Reconectado à sala ' + roomCode + '.', 4);
+        sendNow(true);
+      }
       setStatus('Sala ' + roomCode + ' — entre você e seus amigos com este código.');
       if (!GAME.started && GAME.startGame) {
         GAME.startGame();
@@ -142,10 +180,171 @@ GAME.mp = (function () {
       av.snaps.push({
         rt: performance.now(), x: num(msg.x, 0), y: num(msg.y, 0), z: num(msg.z, 0),
         h: num(msg.h, 0), sp: num(msg.sp, 0), car: msg.car === true,
-        ct: typeof msg.ct === 'string' ? msg.ct : null, cc: num(msg.cc, 0)
+        ct: typeof msg.ct === 'string' ? msg.ct : null, cc: num(msg.cc, 0),
+        st: (msg.st === 'wasted' || msg.st === 'busted') ? msg.st : 'alive'
       });
       while (av.snaps.length > SNAP_CAP) av.snaps.shift();
       if (!av.label && av.name && av.name !== 'Jogador') av.label = makeLabel(av.name);
+      return;
+    }
+    if (msg.t === 'ev' && msg.id && msg.id !== myId) onEvent(peers[msg.id], msg);
+  }
+
+  // ---------- M1: eventos (tiro/punch/chat) ----------
+  // A autoridade é de quem RECEBE o dano: o atirador manda o raio e o dano, e
+  // cada cliente testa contra o próprio corpo/carro e aplica em si.
+  function sendEv(obj) {
+    if (!ws || ws.readyState !== 1) return false;
+    try { ws.send(JSON.stringify(Object.assign({ t: 'ev' }, obj))); return true; } catch (e) { return false; }
+  }
+  function rayCircle(ox, oz, dx, dz, cx, cz, r) {
+    var mx = ox - cx, mz = oz - cz;
+    var b = mx * dx + mz * dz;
+    var c = mx * mx + mz * mz - r * r;
+    if (c > 0 && b > 0) return -1;
+    var disc = b * b - c;
+    if (disc < 0) return -1;
+    var t = -b - Math.sqrt(disc);
+    return t < 0 ? 0 : t;
+  }
+  function numOr(v, d) { var n = Number(v); return isFinite(n) ? n : d; }
+  function applyShot(av, msg) {
+    var P = GAME.player;
+    var ox = numOr(msg.x, 0), oy = numOr(msg.y, 0), oz = numOr(msg.z, 0);
+    var dx = numOr(msg.dx, 0), dz = numOr(msg.dz, 0);
+    var len = Math.sqrt(dx * dx + dz * dz);
+    if (len < 0.001) return;
+    dx /= len; dz /= len;
+    var amt = Math.max(0, Math.min(250, numOr(msg.amt, 0)));
+    var range = Math.max(1, Math.min(300, numOr(msg.range, 60)));
+    var inCar = !!(P.inCar && P.car);
+    var onBike = inCar && P.onBike;
+    var hitT = -1, hitKind = null, tx = 0, tz = 0;
+    if (inCar) {
+      if (onBike) {
+        // piloto exposto: o corpo conta antes da carenagem
+        var tr = rayCircle(ox, oz, dx, dz, P.car.pos.x, P.car.pos.z, 0.5);
+        if (tr >= 0 && Math.abs(oy - (P.pos.y + 1.1)) < 1.6) { hitT = tr; hitKind = 'player'; tx = P.car.pos.x; tz = P.car.pos.z; }
+      }
+      if (!hitKind) {
+        var tc = rayCircle(ox, oz, dx, dz, P.car.pos.x, P.car.pos.z, P.car.radius * 0.9);
+        if (tc >= 0 && Math.abs(oy - (P.car.pos.y + 0.8)) < 2.2) { hitT = tc; hitKind = 'car'; tx = P.car.pos.x; tz = P.car.pos.z; }
+      }
+    } else {
+      var tp = rayCircle(ox, oz, dx, dz, P.pos.x, P.pos.z, 0.55);
+      if (tp >= 0 && Math.abs(oy - (P.pos.y + 1.1)) < 1.6) { hitT = tp; hitKind = 'player'; tx = P.pos.x; tz = P.pos.z; }
+    }
+    // Occlusão é do mundo do ATIRADOR (o raycast dele já bateu em parede/
+    // carro/ped e manda a distância em blk): o mundo local do receptor pode
+    // divergir em props, e um LOS daqui daria falso-negativo. Sem anti-cheat
+    // neste marco, como no plano.
+    var blk = Math.max(0, Math.min(300, numOr(msg.blk, 0)));
+    var los = !hitKind || !(blk > 0 && blk < hitT - 0.3);
+    lastShotRec = { fromId: msg.id, hitKind: hitKind, los: los, hitT: hitT, blk: blk, amt: amt, ox: ox, oy: oy, oz: oz, dx: dx, dz: dz };
+    var endT = hitKind && los ? hitT : Math.min(range, 70);
+    try { GAME.fx.tracer(ox, oy, oz, ox + dx * endT, oy, oz + dz * endT); } catch (e) { }
+    try { GAME.fx.flash(ox, oy, oz, 0.8); } catch (e) { }
+    var dOwn = Math.sqrt(U.dist2(ox, oz, GAME.focus().x, GAME.focus().z));
+    if (dOwn < 70 && GAME.audio && GAME.audio.gunshot) { try { GAME.audio.gunshot(msg.wpn || 'pistol'); } catch (e) { } }
+    if (!hitKind || !los || amt <= 0 || P.state !== 'alive' || !GAME.started) return;
+    if (hitKind === 'player') {
+      GAME.playerDamage(amt, 'shot', ox, oz);
+    } else if (hitKind === 'car' && GAME.vehicles && GAME.vehicles.damageCar) {
+      GAME.vehicles.damageCar(P.car, amt * 0.8, 'remote-mp', false);
+      try { GAME.fx.spawn(ox + dx * hitT, oy, oz + dz * hitT, { count: 3, color: 0xffe0a0, spread: 2, life: 0.3 }); } catch (e) { }
+    }
+  }
+  function applyPunch(av, msg) {
+    var P = GAME.player;
+    if (P.state !== 'alive' || !GAME.started) return;
+    if (P.inCar && !P.onBike) return; // dentro do carro fechado, soco não pega
+    var amt = Math.max(0, Math.min(250, numOr(msg.amt, 0)));
+    if (amt <= 0) return;
+    var f = GAME.focus();
+    if (U.dist2(f.x, f.z, numOr(msg.x, 0), numOr(msg.z, 0)) < 2.4 * 2.4) {
+      GAME.playerDamage(amt, 'fist', numOr(msg.x, 0), numOr(msg.z, 0));
+    }
+  }
+  function onEvent(av, msg) {
+    if (msg.k === 'shot') applyShot(av, msg);
+    else if (msg.k === 'punch') applyPunch(av, msg);
+    else if (msg.k === 'chat') {
+      var text = String(msg.text || '').replace(/[\u0000-\u001F\u007F]/g, ' ').trim().slice(0, 60);
+      if (!text) return;
+      lastChatRec = { fromId: msg.id, name: av ? av.name : 'Jogador', text: text, at: Date.now() };
+      if (GAME.hud) GAME.hud.message(lastChatRec.name + ': ' + text, 3.5);
+    }
+  }
+  function sendChat(text) {
+    var clean = String(text || '').replace(/[\u0000-\u001F\u007F]/g, ' ').trim().slice(0, 60);
+    if (!clean) return false;
+    if (!sendEv({ k: 'chat', text: clean })) return false;
+    lastChatRec = { fromId: myId, name: myName, text: clean, at: Date.now() };
+    if (GAME.hud) GAME.hud.message(myName + ': ' + clean, 2.5);
+    return true;
+  }
+  // chamados de combat.js (fireGun/punch): o tiro local já resolveu contra o
+  // mundo local; aqui só repassamos o raio para quem estiver na sala
+  function emitShot(x, y, z, dx, dz, amt, wpn, range, blk) {
+    if (!active) return;
+    sendEv({ k: 'shot', x: x, y: y, z: z, dx: dx, dz: dz, amt: amt, wpn: wpn || '', range: range || 60, blk: blk || 0 });
+  }
+  function emitPunch(x, z, amt, wpn) {
+    if (!active) return;
+    sendEv({ k: 'punch', x: x, z: z, amt: amt, wpn: wpn || 'fist' });
+  }
+
+  // ---------- M1: barra de chat rápido ----------
+  function buildChatBar() {
+    if (chatBar || !document.body) return;
+    chatBar = document.createElement('div');
+    chatBar.id = 'mp-chat';
+    chatBar.style.display = 'none';
+    PHRASES.forEach(function (phrase, i) {
+      var b = document.createElement('span');
+      b.className = 'mbtn';
+      b.textContent = (i + 1) + ' · ' + phrase;
+      b.addEventListener('click', function (e) {
+        e.stopPropagation(); e.preventDefault();
+        sendChat(phrase);
+        setChatOpen(false);
+      });
+      chatBar.appendChild(b);
+    });
+    document.body.appendChild(chatBar);
+  }
+  function setChatOpen(on) {
+    if (on === chatOpen) return;
+    if (on && (!active || !GAME.started || GAME.paused)) return;
+    chatOpen = on;
+    buildChatBar();
+    if (chatBar) chatBar.style.display = on ? 'flex' : 'none';
+    if (on) { if (GAME.releasePointer) GAME.releasePointer(); }
+    else if (GAME.regainPointer) GAME.regainPointer();
+  }
+  function chatKeys(e) {
+    // captura: enquanto a barra está aberta, 1-6 mandam a frase e nada disso
+    // pode vazar para as teclas do jogo (arma, pausa...)
+    if (chatOpen) {
+      var m = /^Digit([1-6])$/.exec(e.code || '');
+      if (m) {
+        e.stopPropagation(); e.preventDefault();
+        sendChat(PHRASES[Number(m[1]) - 1]);
+        setChatOpen(false);
+        return;
+      }
+      if (e.code === 'Escape' || e.code === 'KeyY') {
+        e.stopPropagation(); e.preventDefault();
+        setChatOpen(false);
+        return;
+      }
+      e.stopPropagation();
+      return;
+    }
+    if (e.code === 'KeyY' && active && GAME.started && !GAME.paused && !GAME.shopOpen && !GAME.mapOpen &&
+        !GAME.lolaOpen && !GAME.shareOpen && !(GAME.credits && GAME.credits.active)) {
+      e.stopPropagation(); e.preventDefault();
+      setChatOpen(true);
     }
   }
 
@@ -174,7 +373,8 @@ GAME.mp = (function () {
       sp: Math.round((inCar ? (P.car.speed || 0) : (P.moveSpeed || 0)) * 100) / 100,
       car: inCar,
       ct: inCar ? P.car.type : null,
-      cc: inCar ? (P.car.color >>> 0) : 0
+      cc: inCar ? (P.car.color >>> 0) : 0,
+      st: P.state || 'alive'
     };
   }
   function sendNow(force) {
@@ -283,7 +483,7 @@ GAME.mp = (function () {
         var k = b.rt > a.rt ? (when - a.rt) / (b.rt - a.rt) : 1;
         return {
           x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * k, z: a.z + (b.z - a.z) * k,
-          h: U.angleLerp(a.h, b.h, k), sp: b.sp, car: b.car, ct: b.ct, cc: b.cc
+          h: U.angleLerp(a.h, b.h, k), sp: b.sp, car: b.car, ct: b.ct, cc: b.cc, st: b.st || a.st || 'alive'
         };
       }
     }
@@ -317,11 +517,16 @@ GAME.mp = (function () {
         if (av.carMesh) av.carMesh.visible = false;
         if (av.ped) {
           av.ped.visible = true;
-          av.ped.position.set(s.x, s.y, s.z);
+          var fallen = !!(s.st && s.st !== 'alive');   // morto/preso: o corpo cai
+          av.ped.position.set(s.x, s.y + (fallen ? 0.35 : 0), s.z);
           av.ped.rotation.y = s.h;
-          av.walkPhase += dt * Math.abs(s.sp) * 2.2;
+          av.ped.rotation.x = fallen ? Math.PI / 2 : 0;
           var j = av.ped.userData.joints;
-          if (j) {
+          if (j && fallen) {
+            j.legL.rotation.x = j.legR.rotation.x = j.armL.rotation.x = j.armR.rotation.x = 0;
+          }
+          if (j && !fallen) {
+            av.walkPhase += dt * Math.abs(s.sp) * 2.2;
             var swing = Math.sin(av.walkPhase) * Math.min(1, Math.abs(s.sp) / 4) * 0.65;
             j.legL.rotation.x = swing; j.legR.rotation.x = -swing;
             j.armL.rotation.x = -swing * 0.8; j.armR.rotation.x = swing * 0.8;
@@ -383,6 +588,7 @@ GAME.mp = (function () {
     if (nameEl) nameEl.addEventListener('change', function () {
       try { localStorage.setItem('nm_mp_name', cleanName(nameEl.value)); } catch (err) { }
     });
+    window.addEventListener('keydown', chatKeys, true);
   }
 
   return {
@@ -390,6 +596,22 @@ GAME.mp = (function () {
     update: update,
     connect: connect,
     disconnect: disconnect,
+    shot: emitShot,
+    punch: emitPunch,
+    sendChat: sendChat,
+    lastChat: function () { return lastChatRec; },
+    lastShot: function () { return lastShotRec; },
+    phrases: PHRASES.slice(),
+    // teste/reconexão manual: derruba o socket e já tenta de novo (o caminho
+    // de produção é o mesmo, disparado pelo onclose com backoff)
+    reconnectNow: function () {
+      if (!roomCode || manualClose) return false;
+      retryStep = 0;
+      closeSocket();
+      active = false;
+      connect(roomCode, true);
+      return true;
+    },
     get active() { return active; },
     get id() { return myId; },
     get slot() { return mySlot; },
@@ -404,6 +626,7 @@ GAME.mp = (function () {
         return {
           id: id, name: av.name, slot: av.slot,
           x: s ? s.x : null, z: s ? s.z : null, inCar: s ? s.car : false,
+          st: s ? (s.st || 'alive') : 'alive',
           carType: s ? s.ct : null, hasPed: !!av.ped, hasCar: !!av.carMesh
         };
       });

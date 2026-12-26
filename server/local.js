@@ -107,6 +107,31 @@ function createRelay() {
     var str = JSON.stringify(obj);
     room.forEach(function (c, id) { if (id !== fromId) c.send(str); });
   }
+  function relayEvent(id, room, msg) {
+    // eventos esparsos do M1 (tiro/punch/chat): campos validados, resto cai fora
+    function num(v, d) { var n = Number(v); return isFinite(n) ? n : d; }
+    if (msg.k === 'shot') {
+      broadcast(room, id, {
+        t: 'ev', id: id, k: 'shot',
+        x: num(msg.x, 0), y: num(msg.y, 0), z: num(msg.z, 0),
+        dx: num(msg.dx, 0), dz: num(msg.dz, 0),
+        amt: U_clamp(num(msg.amt, 0), 0, 250), range: U_clamp(num(msg.range, 60), 1, 300),
+        blk: U_clamp(num(msg.blk, 0), 0, 300),
+        wpn: typeof msg.wpn === 'string' ? msg.wpn.slice(0, 16) : ''
+      });
+    } else if (msg.k === 'punch') {
+      broadcast(room, id, {
+        t: 'ev', id: id, k: 'punch', x: num(msg.x, 0), z: num(msg.z, 0),
+        amt: U_clamp(num(msg.amt, 0), 0, 250),
+        wpn: typeof msg.wpn === 'string' ? msg.wpn.slice(0, 16) : ''
+      });
+    } else if (msg.k === 'chat') {
+      var text = String(msg.text || '').replace(/[\u0000-\u001F\u007F]/g, ' ').trim().slice(0, 60);
+      if (text) broadcast(room, id, { t: 'ev', id: id, k: 'chat', text: text });
+    }
+  }
+  function U_clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
+
   function relayState(id, room, msg) {
     function num(v, d) { var n = Number(v); return isFinite(n) ? n : d; }
     broadcast(room, id, {
@@ -114,7 +139,8 @@ function createRelay() {
       x: num(msg.x, 0), y: num(msg.y, 0), z: num(msg.z, 0), h: num(msg.h, 0),
       sp: num(msg.sp, 0), car: msg.car === true,
       ct: typeof msg.ct === 'string' ? msg.ct.slice(0, 24) : null,
-      cc: num(msg.cc, 0)
+      cc: num(msg.cc, 0),
+      st: (msg.st === 'wasted' || msg.st === 'busted') ? msg.st : 'alive'
     });
   }
 
@@ -143,6 +169,7 @@ function createRelay() {
       var msg;
       try { msg = JSON.parse(text); } catch (e) { return; }
       if (msg && msg.t === 's') relayState(id, room, msg);
+      else if (msg && msg.t === 'ev') relayEvent(id, room, msg);
     }, function () {
       if (room.get(id) === conn) room.delete(id);
       broadcast(room, id, { t: 'leave', id: id });

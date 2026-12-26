@@ -83,18 +83,40 @@ export class Room {
   async webSocketMessage(ws, raw) {
     var msg;
     try { msg = JSON.parse(typeof raw === 'string' ? raw : String(raw)); } catch (e) { return; }
-    if (!msg || msg.t !== 's') return;
+    if (!msg) return;
     var a = {};
     try { a = ws.deserializeAttachment() || {}; } catch (e) { }
     if (!a.id) return;
     function num(v, d) { var n = Number(v); return isFinite(n) ? n : d; }
-    this.broadcast(ws, {
-      t: 's', id: a.id,
-      x: num(msg.x, 0), y: num(msg.y, 0), z: num(msg.z, 0), h: num(msg.h, 0),
-      sp: num(msg.sp, 0), car: msg.car === true,
-      ct: typeof msg.ct === 'string' ? msg.ct.slice(0, 24) : null,
-      cc: num(msg.cc, 0)
-    });
+    function clamp(v, lo, hi) { return v < lo ? lo : (v > hi ? hi : v); }
+    if (msg.t === 's') {
+      this.broadcast(ws, {
+        t: 's', id: a.id,
+        x: num(msg.x, 0), y: num(msg.y, 0), z: num(msg.z, 0), h: num(msg.h, 0),
+        sp: num(msg.sp, 0), car: msg.car === true,
+        ct: typeof msg.ct === 'string' ? msg.ct.slice(0, 24) : null,
+        cc: num(msg.cc, 0),
+        st: (msg.st === 'wasted' || msg.st === 'busted') ? msg.st : 'alive'
+      });
+    } else if (msg.t === 'ev' && msg.k === 'shot') {
+      this.broadcast(ws, {
+        t: 'ev', id: a.id, k: 'shot',
+        x: num(msg.x, 0), y: num(msg.y, 0), z: num(msg.z, 0),
+        dx: num(msg.dx, 0), dz: num(msg.dz, 0),
+        amt: clamp(num(msg.amt, 0), 0, 250), range: clamp(num(msg.range, 60), 1, 300),
+        blk: clamp(num(msg.blk, 0), 0, 300),
+        wpn: typeof msg.wpn === 'string' ? msg.wpn.slice(0, 16) : ''
+      });
+    } else if (msg.t === 'ev' && msg.k === 'punch') {
+      this.broadcast(ws, {
+        t: 'ev', id: a.id, k: 'punch', x: num(msg.x, 0), z: num(msg.z, 0),
+        amt: clamp(num(msg.amt, 0), 0, 250),
+        wpn: typeof msg.wpn === 'string' ? msg.wpn.slice(0, 16) : ''
+      });
+    } else if (msg.t === 'ev' && msg.k === 'chat') {
+      var text = String(msg.text || '').replace(/[\u0000-\u001F\u007F]/g, ' ').trim().slice(0, 60);
+      if (text) this.broadcast(ws, { t: 'ev', id: a.id, k: 'chat', text: text });
+    }
   }
 
   async webSocketClose(ws) {

@@ -298,6 +298,11 @@
   #mp-lobby .mbtn { margin:2px 0; padding:7px 16px; font-size:13px; }
   #mp-status { color:#9fd8ff; margin-top:6px; line-height:1.45; }
   #mp-status.bad { color:#ff9a9a; }
+  /* quick-chat bar (multiplayer.js, key Y): phrases on buttons / keys 1-6 */
+  #mp-chat { position:fixed; left:50%; bottom:15%; transform:translateX(-50%); z-index:45;
+    display:none; flex-wrap:wrap; justify-content:center; gap:2px; max-width:94vw;
+    background:rgba(10,4,20,.78); border:1px solid rgba(255,105,180,.6); border-radius:12px; padding:8px 10px; }
+  #mp-chat .mbtn { margin:3px 2px; padding:7px 13px; font-size:13px; }
   @media (max-height:560px) { #mp-lobby { margin-top:8px; margin-bottom:30px; padding:7px 10px; } #mp-status { font-size:11px; } #title-footer { font-size:9px; bottom:2px; }
     #title-screen { justify-content:flex-start; overflow-y:auto; padding-top:6px; } }
 

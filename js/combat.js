@@ -272,6 +272,9 @@ GAME.combat = (function () {
       var t = res.t;
       var ey = m.y + (lockTarget && !isDriveBy ? (lockTarget.pos.y + 1.1 - m.y) * Math.min(1, t / Math.max(1, U.dist(m.x, m.z, lockTarget.pos.x, lockTarget.pos.z))) : 0);
       GAME.fx.tracer(m.x, m.y, m.z, m.x + dx * t, ey, m.z + dz * t);
+      // multiplayer (multiplayer.js): the room sees this round the same way —
+      // the receiver tests it against their own body/car and applies damage
+      if (GAME.mp && GAME.mp.shot) GAME.mp.shot(m.x, m.y, m.z, dx, dz, wd.damage, w, wd.range, res.hit ? t : 0);
       if (res.hit) {
         var hx = m.x + dx * t, hz = m.z + dz * t;
         if (res.hit.kind === 'ped') {
@@ -335,6 +338,7 @@ GAME.combat = (function () {
     if (wd.swing) GAME.audio.swing(wd.swing); else GAME.audio.punch();
     var fx = Math.sin(P.heading), fz = Math.cos(P.heading);
     var px = P.pos.x + fx * (reach - 0.1), pz = P.pos.z + fz * (reach - 0.1);
+    if (GAME.mp && GAME.mp.punch) GAME.mp.punch(px, pz, wd.damage, w || 'fist');
     var hitR2 = 1.7 * (reach / 1.3);
     var peds = GAME.world.peds;
     for (var i = 0; i < peds.length; i++) {

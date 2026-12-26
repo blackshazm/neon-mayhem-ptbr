@@ -86,6 +86,24 @@ function connect(port, code, name) {
     await new Promise(function (r) { setTimeout(r, 300); });
     check('room: sender does not receive own state back', !gotOwn);
 
+    // M1 events: shot/chat relayed with sender id; unknown kinds dropped
+    a.send(JSON.stringify({ t: 'ev', k: 'shot', x: 356, y: 1.4, z: 40, dx: 1, dz: 0, amt: 26, wpn: 'pistol', range: 60 }));
+    var evShot = await waitMsg(b, function (m) { return m.t === 'ev' && m.k === 'shot'; });
+    check('room(M1): shot event relayed with sender id and fields',
+      evShot.id === wA.id && evShot.amt === 26 && evShot.wpn === 'pistol' && evShot.dx === 1);
+    b.send(JSON.stringify({ t: 'ev', k: 'chat', text: 'Bora!' }));
+    var evChat = await waitMsg(a, function (m) { return m.t === 'ev' && m.k === 'chat'; });
+    check('room(M1): quick chat relayed', evChat.id === wB.id && evChat.text === 'Bora!');
+    var bogusSeen = false;
+    var bogusH = function (ev) { try { var m = JSON.parse(ev.data); if (m.k === 'bogus') bogusSeen = true; } catch (e) { } };
+    b.addEventListener('message', bogusH);
+    a.send(JSON.stringify({ t: 'ev', k: 'bogus', text: 'oi' }));
+    a.send(JSON.stringify({ t: 'ev', k: 'chat', text: 'depois' }));
+    await waitMsg(b, function (m) { return m.t === 'ev' && m.k === 'chat' && m.text === 'depois'; });
+    await new Promise(function (r) { setTimeout(r, 250); });
+    b.removeEventListener('message', bogusH);
+    check('room(M1): unknown event kind is dropped, known ones still flow', !bogusSeen);
+
     // different code = different room
     var c = await connect(port, 'WXYZ99', 'Cida'); clients.push(c);
     var wC = await waitMsg(c, function (m) { return m.t === 'welcome'; });

@@ -96,6 +96,7 @@ export class Room {
         sp: num(msg.sp, 0), car: msg.car === true,
         ct: typeof msg.ct === 'string' ? msg.ct.slice(0, 24) : null,
         cc: num(msg.cc, 0),
+        wn: clamp(Math.round(num(msg.wn, 0)), 0, 6),
         st: (msg.st === 'wasted' || msg.st === 'busted') ? msg.st : 'alive'
       });
     } else if (msg.t === 'ev' && msg.k === 'shot') {
@@ -113,6 +114,10 @@ export class Room {
         amt: clamp(num(msg.amt, 0), 0, 250),
         wpn: typeof msg.wpn === 'string' ? msg.wpn.slice(0, 16) : ''
       });
+    } else if (msg.t === 'ev' && msg.k === 'mission') {
+      var mid = typeof msg.id === 'string' ? msg.id.slice(0, 32) : '';
+      if (!mid || (msg.phase !== 'start' && msg.phase !== 'end')) return;
+      this.broadcast(ws, { t: 'ev', id: a.id, k: 'mission', phase: msg.phase, mid: mid, win: msg.win === true });
     } else if (msg.t === 'ev' && msg.k === 'chat') {
       var text = String(msg.text || '').replace(/[\u0000-\u001F\u007F]/g, ' ').trim().slice(0, 60);
       if (text) this.broadcast(ws, { t: 'ev', id: a.id, k: 'chat', text: text });

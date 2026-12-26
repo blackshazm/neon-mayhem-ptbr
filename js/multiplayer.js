@@ -21,6 +21,9 @@ GAME.mp = (function () {
   // M1: chat rápido (frases prontas, tecla Y) — nada de texto livre no M1
   var PHRASES = ['Oi!', 'Bora!', 'Me siga', 'Espera aí', 'Boa!', 'Valeu!'];
   var lastChatRec = null, chatBar = null, chatOpen = false, lastShotRec = null;
+  // M2 coop: missão compartilhada (poll de início + gancho de fim) e calor do grupo
+  var lastMissionId = null, coopSuppressId = null, suppressEcho = 0, lastMissionRec = null;
+  var heatT = 0;
   var peers = {};        // id -> avatar {name, slot, snaps[], ped, carObj, carMesh, carType, carColor, label, walkPhase}
   var INTERP_DELAY = 0.12, SNAP_CAP = 24;
   var SHIRTS = [0xff2f7a, 0x38e8ff, 0xffe14f, 0xb040ff, 0x6ae8a0, 0xff8a3d];
@@ -181,6 +184,7 @@ GAME.mp = (function () {
         rt: performance.now(), x: num(msg.x, 0), y: num(msg.y, 0), z: num(msg.z, 0),
         h: num(msg.h, 0), sp: num(msg.sp, 0), car: msg.car === true,
         ct: typeof msg.ct === 'string' ? msg.ct : null, cc: num(msg.cc, 0),
+        wn: Math.max(0, Math.min(6, Math.round(num(msg.wn, 0)))),
         st: (msg.st === 'wasted' || msg.st === 'busted') ? msg.st : 'alive'
       });
       while (av.snaps.length > SNAP_CAP) av.snaps.shift();
@@ -268,6 +272,7 @@ GAME.mp = (function () {
   function onEvent(av, msg) {
     if (msg.k === 'shot') applyShot(av, msg);
     else if (msg.k === 'punch') applyPunch(av, msg);
+    else if (msg.k === 'mission') onMissionEvent(av, msg);
     else if (msg.k === 'chat') {
       var text = String(msg.text || '').replace(/[\u0000-\u001F\u007F]/g, ' ').trim().slice(0, 60);
       if (!text) return;
@@ -292,6 +297,85 @@ GAME.mp = (function () {
   function emitPunch(x, z, amt, wpn) {
     if (!active) return;
     sendEv({ k: 'punch', x: x, z: z, amt: amt, wpn: wpn || 'fist' });
+  }
+
+  // ---------- M2: missão compartilhada + polícia do grupo ----------
+  function defName(id) {
+    var defs = GAME.missions && GAME.missions.DEFS;
+    if (!defs) return id;
+    for (var i = 0; i < defs.length; i++) if (defs[i].id === id) return defs[i].name || id;
+    return id;
+  }
+  // chamado por missions.finish(): o fim real (ganho ou perdido) da nossa cópia
+  function missionEnded(id, win) {
+    lastMissionId = null;
+    if (suppressEcho > 0) { suppressEcho--; return; }
+    if (!active) return;
+    lastMissionRec = { phase: 'end', id: id, win: !!win, at: Date.now() };
+    sendEv({ k: 'mission', phase: 'end', id: id, win: !!win });
+  }
+  function pollMission() {
+    var M = GAME.missions;
+    var cur = (M && M.active && M.active.def) ? M.active.def.id : null;
+    if (cur && cur !== lastMissionId) {
+      lastMissionId = cur;
+      if (coopSuppressId === cur) { coopSuppressId = null; return; }   // veio da sala: não ecoa
+      if (active) {
+        lastMissionRec = { phase: 'start', id: cur, at: Date.now() };
+        sendEv({ k: 'mission', phase: 'start', id: cur });
+      }
+    } else if (!cur && lastMissionId) {
+      // sumiu sem passar pelo finish() (cleanup direto): fim perdido do grupo
+      var ended = lastMissionId;
+      lastMissionId = null;
+      if (active && suppressEcho === 0) {
+        lastMissionRec = { phase: 'end', id: ended, win: false, at: Date.now() };
+        sendEv({ k: 'mission', phase: 'end', id: ended, win: false });
+      } else if (suppressEcho > 0) suppressEcho--;
+    }
+  }
+  function applyGroupHeat() {
+    if (!active || !GAME.started || !GAME.police || !GAME.police.setWanted) return;
+    var own = GAME.police.wanted | 0;
+    var f = GAME.focus();
+    var maxWn = 0;
+    for (var id in peers) {
+      var av = peers[id];
+      if (!av.snaps.length) continue;
+      var s = av.snaps[av.snaps.length - 1];
+      if (s.wn > maxWn && U.dist2(f.x, f.z, s.x, s.z) < 300 * 300) maxWn = s.wn;
+    }
+    if (maxWn > own) {
+      GAME.police.setWanted(maxWn);
+      if (GAME.hud) GAME.hud.message('A polícia pegou o rastro do grupo — ' + maxWn + ' estrela(s).', 3.5);
+    }
+  }
+  function onMissionEvent(av, msg) {
+    var from = av ? av.name : 'Jogador';
+    var id = typeof msg.mid === 'string' ? msg.mid.slice(0, 32) : '';
+    if (!id) return;
+    var name = defName(id);
+    if (msg.phase === 'start') {
+      lastMissionRec = { phase: 'start', id: id, from: from, at: Date.now() };
+      var M = GAME.missions;
+      if (!M || M.active) {
+        if (GAME.hud) GAME.hud.message(from + ' começou: ' + name + ' (você está em outra missão)', 4);
+        return;
+      }
+      coopSuppressId = id;
+      var ok = M.coopStart && M.coopStart(id);
+      if (GAME.hud) GAME.hud.message(ok ? 'Missão compartilhada: ' + name + ' — vamos juntos!' : from + ' começou: ' + name, 4.5);
+    } else if (msg.phase === 'end') {
+      lastMissionRec = { phase: 'end', id: id, win: msg.win === true, from: from, at: Date.now() };
+      var M2 = GAME.missions;
+      if (M2 && M2.active && M2.active.def && M2.active.def.id === id && M2.coopEnd) {
+        suppressEcho++;
+        M2.coopEnd(id, msg.win === true);
+        if (GAME.hud) GAME.hud.message((msg.win === true ? 'Missão cumprida pelo grupo: ' : 'Missão encerrada: ') + name, 4);
+      } else if (GAME.hud) {
+        GAME.hud.message(from + (msg.win === true ? ' concluiu: ' : ' encerrou: ') + name, 4);
+      }
+    }
   }
 
   // ---------- M1: barra de chat rápido ----------
@@ -374,7 +458,8 @@ GAME.mp = (function () {
       car: inCar,
       ct: inCar ? P.car.type : null,
       cc: inCar ? (P.car.color >>> 0) : 0,
-      st: P.state || 'alive'
+      st: P.state || 'alive',
+      wn: (GAME.police ? (GAME.police.wanted | 0) : 0)
     };
   }
   function sendNow(force) {
@@ -483,7 +568,7 @@ GAME.mp = (function () {
         var k = b.rt > a.rt ? (when - a.rt) / (b.rt - a.rt) : 1;
         return {
           x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * k, z: a.z + (b.z - a.z) * k,
-          h: U.angleLerp(a.h, b.h, k), sp: b.sp, car: b.car, ct: b.ct, cc: b.cc, st: b.st || a.st || 'alive'
+          h: U.angleLerp(a.h, b.h, k), sp: b.sp, car: b.car, ct: b.ct, cc: b.cc, wn: b.wn || 0, st: b.st || a.st || 'alive'
         };
       }
     }
@@ -542,6 +627,9 @@ GAME.mp = (function () {
 
   function update(dt) {
     updateRemotes(dt);
+    pollMission();
+    heatT -= dt;
+    if (heatT <= 0) { heatT = 0.5; applyGroupHeat(); }
     if (!active || !ws || ws.readyState !== 1 || !GAME.started) return;
     sendT -= dt;
     if (sendT <= 0) { sendNow(false); sendT = 0.1; }
@@ -598,6 +686,8 @@ GAME.mp = (function () {
     disconnect: disconnect,
     shot: emitShot,
     punch: emitPunch,
+    missionEnded: missionEnded,
+    lastMission: function () { return lastMissionRec; },
     sendChat: sendChat,
     lastChat: function () { return lastChatRec; },
     lastShot: function () { return lastShotRec; },
@@ -626,7 +716,7 @@ GAME.mp = (function () {
         return {
           id: id, name: av.name, slot: av.slot,
           x: s ? s.x : null, z: s ? s.z : null, inCar: s ? s.car : false,
-          st: s ? (s.st || 'alive') : 'alive',
+          st: s ? (s.st || 'alive') : 'alive', wn: s ? (s.wn || 0) : 0,
           carType: s ? s.ct : null, hasPed: !!av.ped, hasCar: !!av.carMesh
         };
       });

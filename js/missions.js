@@ -2795,6 +2795,8 @@ GAME.missions = (function () {
     var d = active.def;
     // the job's own part won, with more of the story still to play
     if (win && hasActs(d) && !active.stage) { beginActs(); return; }
+    // multiplayer coop (multiplayer.js): the room hears how this run ended
+    if (GAME.mp && GAME.mp.missionEnded) GAME.mp.missionEnded(d.id, !!win);
     if (GAME.guide) GAME.guide.finished(d, win, reason === ABANDONED);
     if (d.id === 'icecream') clearIceServed();   // the wasted/failed path skips endJob
     // (a replay of a story job pays in best times, not money)
@@ -3648,6 +3650,21 @@ GAME.missions = (function () {
     init: init,
     update: update,
     failActive: failActive,
+    // multiplayer coop (multiplayer.js): start/end the same marked job a
+    // roommate started, through the same start/finish as the ring/retry paths
+    coopStart: function (id) {
+      var d = null;
+      for (var i = 0; i < DEFS.length; i++) if (DEFS[i].id === id) { d = DEFS[i]; break; }
+      if (!d || active || GAME.onJob() || !defAvailable(d)) return false;
+      if (d.type === 'race' && !(GAME.player.inCar && GAME.player.car)) return false;
+      start(d, true);
+      return !!active;
+    },
+    coopEnd: function (id, win) {
+      if (!active || active.def.id !== id) return false;
+      finish(!!win, win ? undefined : 'encerrada pelo grupo');
+      return !active;
+    },
     abandon: abandon,
     notifyChaos: notifyChaos,
     chimed: chimed,

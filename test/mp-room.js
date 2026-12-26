@@ -75,10 +75,11 @@ function connect(port, code, name) {
     a.addEventListener('message', function (ev) {
       try { var m = JSON.parse(ev.data); if (m.t === 's' && m.id === wA.id) gotOwn = true; } catch (e) { }
     });
-    a.send(JSON.stringify({ t: 's', x: 123.5, y: 1, z: -40, h: 3.1, sp: 4.2, car: false, ct: null, cc: 0 }));
+    a.send(JSON.stringify({ t: 's', x: 123.5, y: 1, z: -40, h: 3.1, sp: 4.2, car: false, ct: null, cc: 0, wn: 3, st: 'alive' }));
     var st = await waitMsg(b, function (m) { return m.t === 's'; });
     check('room: state relayed to the other player with sender id', st.id === wA.id && st.x === 123.5 && st.z === -40 && st.car === false,
       JSON.stringify(st));
+    check('room(M2): wanted level relayed in state (clamped 0-6)', st.wn === 3);
 
     b.send(JSON.stringify({ t: 's', x: 357, y: 0.2, z: 44, h: 0.5, sp: 29, car: true, ct: 'sports', cc: 16711680 }));
     var st2 = await waitMsg(a, function (m) { return m.t === 's'; });
@@ -103,6 +104,9 @@ function connect(port, code, name) {
     await new Promise(function (r) { setTimeout(r, 250); });
     b.removeEventListener('message', bogusH);
     check('room(M1): unknown event kind is dropped, known ones still flow', !bogusSeen);
+    a.send(JSON.stringify({ t: 'ev', k: 'mission', phase: 'start', id: 'courier0' }));
+    var evMis = await waitMsg(b, function (m) { return m.t === 'ev' && m.k === 'mission'; });
+    check('room(M2): mission event relayed (sender id + mid separate)', evMis.id === wA.id && evMis.mid === 'courier0' && evMis.phase === 'start');
 
     // different code = different room
     var c = await connect(port, 'WXYZ99', 'Cida'); clients.push(c);

@@ -1,0 +1,10 @@
+{
+  "name": "neon-mayhem-mp-server",
+  "private": true,
+  "type": "module",
+  "description": "Servidor de sala multiplayer (Worker Cloudflare + relay local de dev)",
+  "scripts": {
+    "dev": "node local.js 8787",
+    "test": "node ../test/mp-room.js"
+  }
+}

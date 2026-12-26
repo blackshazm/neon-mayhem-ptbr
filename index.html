@@ -287,6 +287,19 @@
   #controls-card b { color:#9df3ff; }
   #title-footer { position:absolute; bottom:10px; width:100%; text-align:center; color:rgba(210,220,255,.55); font-size:11.5px; padding:0 12px; }
   #title-best { margin-top:10px; color:#ffe08a; font-size:14px; text-shadow:0 0 8px rgba(255,190,60,.6); }
+  /* multiplayer lobby (multiplayer.js): inside the title screen, own clicks */
+  #mp-lobby { margin-top:14px; color:#d8ecff; font-size:12.5px; background:rgba(8,4,20,.62);
+    border:1px solid rgba(120,220,255,.4); border-radius:10px; padding:10px 14px; max-width:min(94vw,560px); }
+  #mp-title { color:#9df3ff; font-weight:900; letter-spacing:2px; font-size:13px; margin-bottom:6px; text-shadow:0 0 8px rgba(60,220,255,.7); }
+  #mp-lobby .mrow { display:flex; gap:6px; align-items:center; justify-content:center; flex-wrap:wrap; margin:4px 0; }
+  #mp-lobby input { font:inherit; font-weight:700; color:#ffe8f6; background:rgba(16,6,30,.9);
+    border:1px solid rgba(255,150,210,.55); border-radius:8px; padding:7px 10px; min-width:0; }
+  #mp-name { width:170px; } #mp-code { width:120px; text-transform:uppercase; letter-spacing:2px; text-align:center; }
+  #mp-lobby .mbtn { margin:2px 0; padding:7px 16px; font-size:13px; }
+  #mp-status { color:#9fd8ff; margin-top:6px; line-height:1.45; }
+  #mp-status.bad { color:#ff9a9a; }
+  @media (max-height:560px) { #mp-lobby { margin-top:8px; margin-bottom:30px; padding:7px 10px; } #mp-status { font-size:11px; } #title-footer { font-size:9px; bottom:2px; }
+    #title-screen { justify-content:flex-start; overflow-y:auto; padding-top:6px; } }
 
   /* overlay screens center their content, but when a short screen makes it
      overflow, `safe center` + overflow-y lets it scroll instead of clipping
@@ -768,6 +781,12 @@
     <b>Q / E</b> trocar alvo · atirar do carro · rolamento no avião &nbsp;·&nbsp; <b>Space</b> pular / freio de mão &nbsp;·&nbsp; <b>F</b> entrar / sair do carro &nbsp;·&nbsp; <b>Shift</b> correr<br>
     <b>1–9</b> armas &nbsp;·&nbsp; <b>, / .</b> rádio &nbsp;·&nbsp; <b>J</b> trabalho de táxi / ambulância / sorveteria &nbsp;·&nbsp; <b>P</b> mapa &nbsp;·&nbsp; <b>M</b> mudo &nbsp;·&nbsp; <b>T</b> CRT &nbsp;·&nbsp; <b>H</b> ocultar ajuda &nbsp;·&nbsp; <b>Esc</b> pausa
   </div>
+  <div id="mp-lobby">
+    <div id="mp-title">👥 MULTIJOGADOR — SALA DE 2 A 4</div>
+    <div class="mrow"><input id="mp-name" maxlength="20" placeholder="Seu nome" autocomplete="off"><span class="mbtn" id="mp-create">CRIAR SALA</span></div>
+    <div class="mrow"><input id="mp-code" maxlength="8" placeholder="CÓDIGO" autocomplete="off"><span class="mbtn" id="mp-join">ENTRAR</span></div>
+    <div id="mp-status">Crie uma sala e passe o código, ou entre na de um amigo. O single-player continua offline, do mesmo jeito.</div>
+  </div>
   <div id="title-footer">Homenagem feita por fãs. Sem afiliação com Rockstar Games ou Take-Two Interactive. Nenhum asset do jogo original usado.
     &nbsp;·&nbsp; <!-- the whole title screen is a start button, so the link must
       stop its events short of it — same pattern as the pause screen's link -->
@@ -896,6 +915,7 @@ window.addEventListener('load', function () {
 <script src="js/credits.js"></script>
 <script src="js/touch.js"></script>
 <script src="js/controls.js"></script>
+<script src="js/multiplayer.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>

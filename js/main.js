@@ -86,6 +86,7 @@
     GAME.tapes.init(scene);
     GAME.stunts.load();
     GAME.hud.init();
+    if (GAME.mp) GAME.mp.init();
     GAME.controls.init();
     GAME.photo.init();
     GAME.herald.init();
@@ -447,7 +448,7 @@
   GAME.startGame = function () {
     if (GAME.started) return;
     GAME.started = true;
-    GAME.track(GAME.isTouch ? 'started-touch' : 'started-desktop');
+    if (GAME.track) GAME.track(GAME.isTouch ? 'started-touch' : 'started-desktop');
     GAME.audio.init();
     GAME.audio.resume();   // (made at load, it may be waiting on a press)
     GAME.audio.titleMusic(false);
@@ -483,8 +484,13 @@
     GAME.regainPointer();
     // (a brand new story opens on the plane in, from black, before a frame of
     // the strip is drawn: prologue.js says its own hello)
-    if (GAME.prologue && GAME.prologue.pending && GAME.prologue.cue) GAME.prologue.cue();
-    if (!(GAME.prologue && GAME.prologue.pending)) GAME.hud.message(home ? 'De volta a ' + home.name + '.' : 'Bem-vindo a Costa Rosa. Roube um carro e explore a cidade.', 4);
+    // multiplayer (multiplayer.js): a room starts on the strip with your
+    // friends — the plane-in is single-player's first scene, not the lobby's.
+    // The story itself is untouched: 'arrival' stays pending for a solo run.
+    var mpRoom = !!(GAME.mp && GAME.mp.active);
+    if (!mpRoom && GAME.prologue && GAME.prologue.pending && GAME.prologue.cue) GAME.prologue.cue();
+    if (mpRoom) GAME.hud.message('Na sala — ande ou dirija até o outro jogador.', 4);
+    else if (!(GAME.prologue && GAME.prologue.pending)) GAME.hud.message(home ? 'De volta a ' + home.name + '.' : 'Bem-vindo a Costa Rosa. Roube um carro e explore a cidade.', 4);
   };
 
   // attract mode: the live city plays behind the title with spectator cuts.
@@ -708,6 +714,9 @@
     updateHeadlight();
     GAME.touch.update();
     GAME.hud.update(dt);
+    // multiplayer ghost (multiplayer.js): sends our state at 10 Hz and moves
+    // remote avatars; a no-op in single-player
+    if (GAME.mp) GAME.mp.update(dt);
     // every press since the last tick has now been offered to everyone who
     // wanted it; anything unclaimed was for a mode that is not running and
     // must not survive into one that is

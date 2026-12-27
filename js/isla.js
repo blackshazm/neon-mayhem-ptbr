@@ -763,7 +763,7 @@ GAME.isla = (function () {
     if (open) return false;
     if (!earned()) return false;
     setOpen(true);
-    GAME.hud.message('AS PONTES ABRIRAM — Isla Verde fica a leste, do outro lado do canal.', 6);
+    GAME.hud.message('THE BRIDGES ARE OPEN — Isla Verde is east across the channel.', 6);
     GAME.audio.sting('win');
     GAME.track('isla-unlocked');
     GAME.haptics.win();
@@ -772,12 +772,12 @@ GAME.isla = (function () {
     if (!GAME.shareOpen) GAME.share.show({
       slug: 'isla-open',
       eyebrow: 'COSTA ROSA · 1986',
-      title: 'PONTES ABERTAS',
-      subtitle: 'Isla Verde é sua para explorar',
+      title: 'BRIDGES OPEN',
+      subtitle: 'Isla Verde is yours to explore',
       accent: '#8de8b0',
-      stats: [{ label: 'Inspeção', value: 'Concluída' },
-        { label: 'Pontes', value: '2' },
-        { label: 'A seguir', value: 'Siga para o leste' }]
+      stats: [{ label: 'Inspection', value: 'Finished' },
+        { label: 'Bridges', value: '2' },
+        { label: 'Next', value: 'Head east' }]
     });
     return true;
   }
@@ -816,8 +816,8 @@ GAME.isla = (function () {
       pts: [[352, 150], [sB[0], sB[1]]],
       half: 7, h: 9, flatIn: 40, rampIn: 78, rampOut: 130
     });
-    north.id = 'north'; north.name = 'Ponte Norte';
-    south.id = 'south'; south.name = 'Ponte Sul';
+    north.id = 'north'; north.name = 'North Bridge';
+    south.id = 'south'; south.name = 'South Bridge';
 
     for (var i = 0; i < NET.length; i++) prep(NET[i]);
     buildIndex();
@@ -2227,7 +2227,7 @@ GAME.isla = (function () {
     var py = P.inCar && P.car ? P.car.pos.y : P.pos.y;
     if (!arrived && contains(px, pz)) {
       arrived = true;
-      GAME.hud.message('ISLA VERDE — estradas de morro, um porto ativo e uma fábrica de sorvete.', 5);
+      GAME.hud.message('ISLA VERDE — hill roads, a working port, and a factory that makes ice cream.', 5);
       GAME.track('isla-first-arrival');
     }
     if (open || !gates.length) return;
@@ -2263,11 +2263,11 @@ GAME.isla = (function () {
     var p = unlockProgress();
     var left = p.need - p.done;
     if (GAME.story && GAME.story.enabled) {
-      GAME.hud.message('PONTE FECHADA PARA INSPEÇÃO — por ordem da prefeitura. Alguém na câmara está sendo pago pra manter assim; a história da Señora vai te levar do outro lado.', 5);
+      GAME.hud.message('BRIDGE CLOSED FOR INSPECTION — by order of City Hall. Somebody on the council is being paid to keep it that way; the Señora\'s story will get you across.', 5);
       return;
     }
-    GAME.hud.message('PONTE FECHADA — termine mais ' + left + ' missão' + (left === 1 ? '' : 'ões') + ' marcada' + (left === 1 ? '' : 's') +
-      ' em Costa Rosa (corridas, devastações, entregas — cada uma conta uma vez; turnos de táxi não), ou ache todos os saltos de acrobacia.', 4.5);
+    GAME.hud.message('BRIDGE CLOSED — finish ' + left + ' more marked mission' + (left === 1 ? '' : 's') +
+      ' in Costa Rosa (races, rampages, deliveries — each counts once; taxi-style shifts don’t), or find every stunt jump.', 4.5);
   }
 
   // the island's own district names, so the HUD reads the same over here

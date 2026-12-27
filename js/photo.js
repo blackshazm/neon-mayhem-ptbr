@@ -233,8 +233,8 @@ GAME.photo = (function () {
     // how to see it full size: tap the print; on a keyboard the mouse is
     // aiming, so a key; on a pad, the album
     var pad = GAME.controls && GAME.controls.usingPad && GAME.controls.usingPad();
-    var see = GAME.isTouch ? 'Toque para ver' : pad ? 'START → FOTOS' : (GAME.controls ? GAME.controls.label('KeyV') : 'V') + ' para ver';
-    el.toastText.textContent = (prefs().photoAuto ? 'Salvo em Downloads' : 'No álbum') + ' · ' + see;
+    var see = GAME.isTouch ? 'Tap to view' : pad ? 'START → PHOTOS' : (GAME.controls ? GAME.controls.label('KeyV') : 'V') + ' to view';
+    el.toastText.textContent = (prefs().photoAuto ? 'Saved to your downloads' : 'In your album') + ' · ' + see;
     el.toast.classList.add('on');
     toastT = 3.2;
   }
@@ -278,15 +278,15 @@ GAME.photo = (function () {
     el.viewImg.src = viewing.url || viewing.thumb;
     el.viewImg.alt = viewing.name;
     var d = new Date(viewing.t);
-    el.viewName.textContent = viewing.name + '  ·  ' + pad(d.getHours()) + ':' + pad(d.getMinutes()) + (i >= 0 ? '  ·  ' + (n - i) + ' de ' + n : '');
+    el.viewName.textContent = viewing.name + '  ·  ' + pad(d.getHours()) + ':' + pad(d.getMinutes()) + (i >= 0 ? '  ·  ' + (n - i) + ' of ' + n : '');
     el.viewPrev.style.visibility = i >= 0 && i < n - 1 ? '' : 'hidden';
     el.viewNext.style.visibility = i > 0 ? '' : 'hidden';
   }
   function paintButton() {
-    if (el.btn) el.btn.textContent = 'FOTOS' + (album.length ? ' (' + album.length + ')' : '');
+    if (el.btn) el.btn.textContent = 'PHOTOS' + (album.length ? ' (' + album.length + ')' : '');
   }
   function paintAuto() {
-    if (el.auto) el.auto.textContent = 'DOWNLOAD AUTOMÁTICO: ' + (prefs().photoAuto ? 'LIGADO' : 'DESLIGADO');
+    if (el.auto) el.auto.textContent = 'AUTO-DOWNLOAD: ' + (prefs().photoAuto ? 'ON' : 'OFF');
   }
   function renderAlbum() {
     if (!el.grid) return;
@@ -295,8 +295,8 @@ GAME.photo = (function () {
     // and how to take one, in whatever you are playing with
     var how = el.empty.querySelector('.pe-sub');
     if (how && !album.length) {
-      how.textContent = GAME.isTouch ? 'Toque em 📷 enquanto joga.'
-        : 'Aperte ' + (GAME.controls ? GAME.controls.label('KeyC') : 'C') + ' enquanto joga' + (GAME.controls && GAME.controls.usingPad && GAME.controls.usingPad() ? '.' : ' — ou 📷 numa tela de toque.');
+      how.textContent = GAME.isTouch ? 'Tap 📷 while you play.'
+        : 'Press ' + (GAME.controls ? GAME.controls.label('KeyC') : 'C') + ' while you play' + (GAME.controls && GAME.controls.usingPad && GAME.controls.usingPad() ? '.' : ' — or 📷 on a touchscreen.');
     }
     for (var i = album.length - 1; i >= 0; i--) (function (shot) {
       var card = document.createElement('div');
@@ -308,7 +308,7 @@ GAME.photo = (function () {
       var dt = new Date(shot.t);
       when.textContent = pad(dt.getHours()) + ':' + pad(dt.getMinutes());
       var save = document.createElement('span');
-      save.className = 'mbtn ph-save'; save.textContent = '⤓ SALVAR';
+      save.className = 'mbtn ph-save'; save.textContent = '⤓ SAVE';
       var del = document.createElement('span');
       del.className = 'mbtn ph-del'; del.textContent = '✕';
       tap(save, function () { download(shot); });

@@ -132,15 +132,15 @@ GAME.fx = (function () {
 var VEHICLES = {
   sports: { label: 'Vulture GT', maxSpeed: 40, accel: 17, grip: 3.6, turn: 2.7, hp: 210, l: 4.3, w: 1.95, cabinH: 0.5, bodyH: 0.5, colors: [0xff2f7a, 0x38e8ff, 0xffe14f, 0xffffff, 0xb040ff] },
   sedan: { label: 'Cadenza', maxSpeed: 29, accel: 10, grip: 5.2, turn: 2.1, hp: 245, l: 4.5, w: 1.9, cabinH: 0.62, bodyH: 0.55, colors: [0x9fb4c8, 0xc0a0d8, 0x88c8a8, 0xd8d0c0, 0x8090b0] },
-  taxi: { label: 'Táxi', maxSpeed: 30, accel: 10.5, grip: 5.2, turn: 2.2, hp: 245, l: 4.5, w: 1.9, cabinH: 0.62, bodyH: 0.55, colors: [0xf0c020], cab: true },
+  taxi: { label: 'Taxi', maxSpeed: 30, accel: 10.5, grip: 5.2, turn: 2.2, hp: 245, l: 4.5, w: 1.9, cabinH: 0.62, bodyH: 0.55, colors: [0xf0c020], cab: true },
   // VERDE CABS' own (shops.js): cab yellow in black tiger
   // stripes. A little quicker, surer and tougher than the fleet's, never in
   // traffic — it is in the middle bay of the firm's garage once the firm is
   // yours, and it takes fares like any cab
   tiger: { label: 'Tiger Cab', maxSpeed: 35, accel: 13, grip: 5.6, turn: 2.4, hp: 300, l: 4.5, w: 1.9, cabinH: 0.62, bodyH: 0.55, colors: [0xf2c21a], cab: true },
-  van: { label: 'Van de Carga', maxSpeed: 23, accel: 7, grip: 6, turn: 1.7, hp: 360, l: 5.1, w: 2.1, cabinH: 1.0, bodyH: 0.9, colors: [0x9a8a78, 0x7888a0, 0xa87868] },
-  police: { label: 'Viatura', maxSpeed: 35, accel: 13.5, grip: 5.0, turn: 2.4, hp: 280, l: 4.6, w: 1.95, cabinH: 0.6, bodyH: 0.55, colors: [0xe8ecf2] },
-  ambulance: { label: 'Ambulância', maxSpeed: 27, accel: 8.5, grip: 5.6, turn: 1.8, hp: 335, l: 5.3, w: 2.15, cabinH: 1.15, bodyH: 1.0, colors: [0xf2f2f6] },
+  van: { label: 'Cargo Van', maxSpeed: 23, accel: 7, grip: 6, turn: 1.7, hp: 360, l: 5.1, w: 2.1, cabinH: 1.0, bodyH: 0.9, colors: [0x9a8a78, 0x7888a0, 0xa87868] },
+  police: { label: 'Cruiser', maxSpeed: 35, accel: 13.5, grip: 5.0, turn: 2.4, hp: 280, l: 4.6, w: 1.95, cabinH: 0.6, bodyH: 0.55, colors: [0xe8ecf2] },
+  ambulance: { label: 'Ambulance', maxSpeed: 27, accel: 8.5, grip: 5.6, turn: 1.8, hp: 335, l: 5.3, w: 2.15, cabinH: 1.15, bodyH: 1.0, colors: [0xf2f2f6] },
   motorcycle: { label: 'Neon Streak', maxSpeed: 46, accel: 22, grip: 2.9, turn: 3.1, hp: 180, l: 2.2, w: 0.7, cabinH: 0.0, bodyH: 0.45, colors: [0xff2f7a, 0x38e8ff, 0x20242e, 0xffe14f], bike: true },
   // showroom exclusive: never in traffic, never parked on a verge — the only
   // way onto one is to pay GRAN ROSA MOTORS for it
@@ -179,7 +179,7 @@ var VEHICLES = {
   rc: { label: 'Mini Mayhem', maxSpeed: 15, accel: 20, grip: 6.5, turn: 3.6, hp: 45, l: 0.72, w: 0.42, cabinH: 0, bodyH: 0.12, colors: [0x38e8ff], rc: true },
   tank: { label: 'Mastodon', maxSpeed: 17, accel: 7, grip: 7.5, turn: 1.45, hp: 4200, l: 6.6, w: 3.3, cabinH: 0, bodyH: 1.0, colors: [0x4a5a36], tank: true, army: true },
   armytruck: { label: 'Quartermaster', maxSpeed: 26, accel: 8, grip: 5.8, turn: 1.6, hp: 650, l: 6.4, w: 2.5, cabinH: 0.9, bodyH: 0.9, colors: [0x55603e], army: true },
-  policeboat: { label: 'Patrulha do Porto', maxSpeed: 32, accel: 12.5, grip: 1.8, turn: 1.6, hp: 340, l: 6.6, w: 2.2, cabinH: 0, bodyH: 0.7, colors: [0xf2f4f8], boat: true, police: true }
+  policeboat: { label: 'Harbour Patrol', maxSpeed: 32, accel: 12.5, grip: 1.8, turn: 1.6, hp: 340, l: 6.6, w: 2.2, cabinH: 0, bodyH: 0.7, colors: [0xf2f4f8], boat: true, police: true }
 };
 
 // Merged bodies are keyed by everything that shapes their vertices — type
@@ -658,7 +658,7 @@ function securityPanel() {
     x.fillStyle = '#16306e'; x.fillRect(0, 0, 256, 48);
     x.fillStyle = '#e8b830'; x.fillRect(0, 0, 256, 4); x.fillRect(0, 44, 256, 4);
     x.fillStyle = '#f4f4f8'; x.font = 'bold 30px sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
-    x.fillText('SEGURANÇA', 128, 25);
+    x.fillText('SECURITY', 128, 25);
     var tex = new THREE.CanvasTexture(cv);
     securityPanelMat = new THREE.MeshLambertMaterial({ map: tex });
     securityPanelMat.userData.shared = true;
@@ -685,7 +685,7 @@ function armourVan(car) {
     p.position.set(side * (cabHW + 0.012), 0.42 + s.bodyH / 2 + 0.52, -0.5);
     g.add(p);
   });
-  car.label = 'Van de Segurança';
+  car.label = 'Security Van';
   var a = new THREE.Mesh(sharedBoxGeo(0.28, 0.16, 0.28), sharedBasic(0xffa020));
   var b2 = new THREE.Mesh(sharedBoxGeo(0.28, 0.16, 0.28), sharedBasic(0xffa020));
   a.position.set(0.18, roof + 0.18, hl - 1.0); b2.position.set(-0.18, roof + 0.18, hl - 1.0);
@@ -1212,8 +1212,8 @@ GAME.vehicles = (function () {
     if (isPlayer && !flown && airT > 0.45 && dist > 7 && !GAME.firstDay()) {
       var spins = Math.floor(Math.abs(car.jumpSpin || 0) / (Math.PI * 2));
       var cash = Math.round(airT * 120 + dist * 6 + spins * 400);
-      var label = spins > 0 ? (spins > 1 ? spins + 'x GIRO!' : 'GIRO 360!')
-        : airT > 1.6 ? 'SALTO INSANO!' : airT > 1.0 ? 'VOO ALTO!' : 'BOM SALTO!';
+      var label = spins > 0 ? (spins > 1 ? spins + 'x SPIN!' : '360 SPIN!')
+        : airT > 1.6 ? 'INSANE JUMP!' : airT > 1.0 ? 'BIG AIR!' : 'NICE JUMP!';
       var stats = label + '   ' + airT.toFixed(1) + 's · ' + Math.round(dist) + 'm';
       // The same jump pays once per cooldown. Every repeat used to pay in
       // full, so going round one ramp again and again out-earned all thirteen
@@ -1234,7 +1234,7 @@ GAME.vehicles = (function () {
       // The air bonus used to land as its own message under the find's, so
       // the cash went up by more than the line you read said.
       var found = earned ? GAME.stunts.credit(car.jumpRamp, airT, dist, paid, stats) : 0;
-      if (!found) GAME.hud.message(paid ? stats + ' · +$' + paid : stats + ' · pago — de novo em ' + clockText(wait), 3);
+      if (!found) GAME.hud.message(paid ? stats + ' · +$' + paid : stats + ' · paid out — again in ' + clockText(wait), 3);
     }
     car.jumpSpin = 0; car.jumpRamp = null;
     // hard landings still hurt
@@ -1926,12 +1926,12 @@ GAME.vehicles = (function () {
       // stepping out was a death nobody saw coming.
       if (car.stage >= 2 && car.stageWarn !== 2) {
         car.stageWarn = 2;
-        GAME.hud.message('SEU CARRO ESTÁ PEGANDO FOGO — saia antes que exploda!', 4);
+        GAME.hud.message('YOUR RIDE IS ON FIRE — get out before it blows!', 4);
         GAME.audio.sting('busted');
         GAME.haptics.onFire();
       } else if (car.stage === 1 && !car.stageWarn && !car.spec.heli && !car.spec.plane) {
         car.stageWarn = 1;
-        GAME.hud.message('Seu carro está fumegando — não aguenta muito mais.', 3);
+        GAME.hud.message('Your ride is smoking — it won\'t take much more.', 3);
         GAME.haptics.smoking();
       }
     }
@@ -1947,7 +1947,7 @@ GAME.vehicles = (function () {
         car.stage = 2;
         if (car.stageWarn !== 2) {
           car.stageWarn = 2;
-          GAME.hud.message('SEU CARRO ESTÁ PEGANDO FOGO — saia antes que exploda!', 4);
+          GAME.hud.message('YOUR RIDE IS ON FIRE — get out before it blows!', 4);
           GAME.audio.sting('busted');
           GAME.haptics.onFire();
         }

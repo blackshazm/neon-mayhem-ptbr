@@ -23,40 +23,40 @@ GAME.shops = (function () {
 
   // ---------- wardrobe ----------
   var SHIRTS = [
-    { id: 'white', name: 'Branco do Clube', hex: 0xf0f0f8 },
-    { id: 'flamingo', name: 'Rosa Flamingo', hex: 0xf78ab8 },
-    { id: 'mint', name: 'Brisa de Menta', hex: 0x9fe8d8 },
-    { id: 'banana', name: 'Creme de Banana', hex: 0xf9d99a },
-    { id: 'skyline', name: 'Azul do Horizonte', hex: 0x8fd0f0 },
-    { id: 'violet', name: 'Hora Violeta', hex: 0x8a6ae8 },
-    { id: 'ember', name: 'Vermelho Brasa', hex: 0xe86a5a },
-    { id: 'noir', name: 'Noir da Meia-Noite', hex: 0x23242e }
+    { id: 'white', name: 'Club White', hex: 0xf0f0f8 },
+    { id: 'flamingo', name: 'Flamingo Pink', hex: 0xf78ab8 },
+    { id: 'mint', name: 'Mint Breeze', hex: 0x9fe8d8 },
+    { id: 'banana', name: 'Banana Cream', hex: 0xf9d99a },
+    { id: 'skyline', name: 'Skyline Blue', hex: 0x8fd0f0 },
+    { id: 'violet', name: 'Violet Hour', hex: 0x8a6ae8 },
+    { id: 'ember', name: 'Ember Red', hex: 0xe86a5a },
+    { id: 'noir', name: 'Midnight Noir', hex: 0x23242e }
   ];
   var PANTS = [
-    { id: 'teal', name: 'Verde-azulado Clássico', hex: 0x38b8c8 },
-    { id: 'navy', name: 'Calça Marinha', hex: 0x3a4a68 },
-    { id: 'sand', name: 'Chino Areia', hex: 0xd8c8a8 },
-    { id: 'brick', name: 'Cotelê Tijolo', hex: 0x8a4a4a },
-    { id: 'charcoal', name: 'Carvão', hex: 0x2a2a34 },
-    { id: 'lilac', name: 'Boca de Sino Lilás', hex: 0xb090d8 }
+    { id: 'teal', name: 'Teal Classics', hex: 0x38b8c8 },
+    { id: 'navy', name: 'Navy Slacks', hex: 0x3a4a68 },
+    { id: 'sand', name: 'Sand Chinos', hex: 0xd8c8a8 },
+    { id: 'brick', name: 'Brick Cords', hex: 0x8a4a4a },
+    { id: 'charcoal', name: 'Charcoal', hex: 0x2a2a34 },
+    { id: 'lilac', name: 'Lilac Flares', hex: 0xb090d8 }
   ];
   var HAIRSTYLES = [
-    { id: 'crew', name: 'Corte Curto' },
-    { id: 'flattop', name: 'Corte Chato' },
+    { id: 'crew', name: 'Crew Cut' },
+    { id: 'flattop', name: 'Flattop' },
     { id: 'pompadour', name: 'Pompadour' },
     { id: 'mullet', name: 'Mullet' },
     { id: 'afro', name: 'Afro' },
-    { id: 'ponytail', name: 'Rabo de Cavalo' },
-    { id: 'mohawk', name: 'Moicano' },
-    { id: 'buzz', name: 'Raspado (careca de novo)' }
+    { id: 'ponytail', name: 'Ponytail' },
+    { id: 'mohawk', name: 'Mohawk' },
+    { id: 'buzz', name: 'Shaved (back to bald)' }
   ];
   var HAIRCOLORS = [
-    { id: 'black', name: 'Preto', hex: 0x1c1a18 },
-    { id: 'brown', name: 'Castanho', hex: 0x5a3c22 },
-    { id: 'blond', name: 'Loiro', hex: 0xd8b86a },
-    { id: 'red', name: 'Vermelho Acobreado', hex: 0xa8482a },
-    { id: 'pink', name: 'Rosa Choque', hex: 0xf050a0 },
-    { id: 'cyan', name: 'Ciano Elétrico', hex: 0x38c8e8 }
+    { id: 'black', name: 'Black', hex: 0x1c1a18 },
+    { id: 'brown', name: 'Brown', hex: 0x5a3c22 },
+    { id: 'blond', name: 'Blond', hex: 0xd8b86a },
+    { id: 'red', name: 'Copper Red', hex: 0xa8482a },
+    { id: 'pink', name: 'Hot Pink', hex: 0xf050a0 },
+    { id: 'cyan', name: 'Electric Cyan', hex: 0x38c8e8 }
   ];
 
   // The same skin palette the crowd draws from, named for the barber's
@@ -65,11 +65,11 @@ GAME.shops = (function () {
   // "my character changes between machines". A tone bought at the barber
   // (skinPicked) is a choice, and choices stick.
   var SKINTONES = [
-    { id: 'fair', name: 'Claro', hex: 0xeac8a8 },
-    { id: 'porcelain', name: 'Porcelana', hex: 0xf0d8c0 },
-    { id: 'tan', name: 'Bronzeado', hex: 0xc89878 },
+    { id: 'fair', name: 'Fair', hex: 0xeac8a8 },
+    { id: 'porcelain', name: 'Porcelain', hex: 0xf0d8c0 },
+    { id: 'tan', name: 'Tan', hex: 0xc89878 },
     { id: 'bronze', name: 'Bronze', hex: 0x8a6848 },
-    { id: 'deep', name: 'Escuro', hex: 0x6a4c34 }
+    { id: 'deep', name: 'Deep', hex: 0x6a4c34 }
   ];
   var DEFAULT_SKIN = 0xeac8a8;
   function outfit() {
@@ -108,14 +108,14 @@ GAME.shops = (function () {
 
   // ---------- safehouses ----------
   var SAFEHOUSES = [
-    { id: 'dock', name: 'APARTAMENTO DO PORTO', price: 6000, at: { x: -404, z: 64 }, tag: 'Uma cama junto ao porto. Já conta.' },
-    { id: 'condo', name: 'CONDO DA ORLA', price: 18000, at: { x: 337, z: 208 }, tag: 'Neon em toda janela.' },
-    { id: 'villa', name: 'VILLA DA MARINA', price: 45000, at: null, isla: true, tag: 'A vida boa, do outro lado do canal.' },
+    { id: 'dock', name: 'DOCKSIDE FLAT', price: 6000, at: { x: -404, z: 64 }, tag: 'A cot over the harbor. It counts.' },
+    { id: 'condo', name: 'STRIP CONDO', price: 18000, at: { x: 337, z: 208 }, tag: 'Neon out every window.' },
+    { id: 'villa', name: 'MARINA VILLA', price: 45000, at: null, isla: true, tag: 'The good life, across the channel.' },
     // Rico's, up in Las Colinas, and not for sale: the Señora hands you its
     // key when the story is over (story.js, HIGH TIDE). Its door is the
     // landmark's own portico (landmarks.js); until it is yours there is no
     // mat, no light and no name on the map.
-    { id: 'salazar', name: 'VILLA SALAZAR', price: 0, at: null, deed: true, tag: 'Foi do Rico.' }
+    { id: 'salazar', name: 'VILLA SALAZAR', price: 0, at: null, deed: true, tag: 'Rico\'s, once.' }
   ];
   // a home that is not yours to buy, until it is yours; and every door in
   // town on the first day, until BEACH RUN is in (story.js)
@@ -226,30 +226,30 @@ GAME.shops = (function () {
       var have = P.weapons[id] && P.weapons[id].have;
       // every jump in the city found: the counter refills your arsenal for
       // nothing; everything finished, there is nothing to refill
-      if (GAME.unlimitedAmmo && have) return { id: id, name: name + '  ·  ∞', ds: 'Nunca acaba agora.', price: 0, off: true };
-      if (GAME.jumpArsenal && have) return { id: id, name: name + '  ·  munição +' + ammo, ds: 'Por conta da casa — você achou todos os saltos da cidade.', price: 0 };
-      return { id: id, name: name + (have ? '  ·  munição +' + ammo : ''), ds: ds, price: price };
+      if (GAME.unlimitedAmmo && have) return { id: id, name: name + '  ·  ∞', ds: 'It never runs dry now.', price: 0, off: true };
+      if (GAME.jumpArsenal && have) return { id: id, name: name + '  ·  ammo +' + ammo, ds: 'On the house — you found every jump in the city.', price: 0 };
+      return { id: id, name: name + (have ? '  ·  ammo +' + ammo : ''), ds: ds, price: price };
     }
     // one hand-to-hand weapon at a time: buying another trades it in
     function blade(id, name, price, ds) {
       var have = P.weapons[id] && P.weapons[id].have;
-      return { id: id, name: name, ds: have ? 'Já está na sua mão.' : ds, price: price, off: !!have };
+      return { id: id, name: name, ds: have ? 'In your hand already.' : ds, price: price, off: !!have };
     }
     return [
-      gun('pistol', 'PISTOLA', 400, 40, 'Confiável. Quarenta cartuchos na caixa.'),
-      gun('smg', 'SMG', 2500, 120, 'Aprovada para tiro de dentro do carro.'),
-      gun('shotgun', 'ESPINGARDA', 1500, 24, 'Encerra conversa de perto.'),
-      gun('rifle', 'RIFLE', 5000, 30, 'Especial do observatório, no balcão.'),
-      gun('sniper', 'RIFLE DE PRECISÃO', 9000, 10, 'Uma mira para ver até o troco do homem.'),
-      gun('rocket', 'LANÇA-FOGUETES', 18000, 4, 'Para o carro que não para.'),
-      gun('grenade', 'GRANADAS', 1200, 5, 'Puxe, conte, jogue. Nessa ordem.'),
-      gun('molotov', 'COQUETEL MOLOTOV', 700, 5, 'Garrafas, trapos e mau humor.'),
-      blade('bat', 'BASTÃO', 150, 'Liga pequena, liga grande.'),
-      blade('knife', 'FACA', 250, 'Silenciosa. De perto.'),
-      blade('katana', 'KATANA', 1800, 'Do avô de alguém. Afiada como no primeiro dia.'),
-      blade('chainsaw', 'MOTOSSERRA', 3000, 'Para o quintal. Na maior parte.'),
-      { id: 'armor', name: 'COLETE', ds: 'Leva os tiros por você.', price: 800, off: P.armor >= 100 },
-      { id: 'medkit', name: 'KIT MÉDICO', ds: 'Deixa você inteiro de novo.', price: 150, off: P.health >= 100 }
+      gun('pistol', 'PISTOL', 400, 40, 'Reliable. Forty rounds in the box.'),
+      gun('smg', 'SMG', 2500, 120, 'Spray-friendly, drive-by approved.'),
+      gun('shotgun', 'SHOTGUN', 1500, 24, 'Ends conversations at close range.'),
+      gun('rifle', 'RIFLE', 5000, 30, 'The observatory special, over the counter.'),
+      gun('sniper', 'SNIPER RIFLE', 9000, 10, 'A scope you can count a man\'s change through.'),
+      gun('rocket', 'ROCKET LAUNCHER', 18000, 4, 'For the car that will not stop.'),
+      gun('grenade', 'GRENADES', 1200, 5, 'Pull, count, throw. In that order.'),
+      gun('molotov', 'MOLOTOVS', 700, 5, 'Bottles, rags, and a bad attitude.'),
+      blade('bat', 'BASEBALL BAT', 150, 'Little league, big league.'),
+      blade('knife', 'KNIFE', 250, 'Quiet. Close.'),
+      blade('katana', 'KATANA', 1800, 'Somebody\'s grandfather\'s. Sharp as the day.'),
+      blade('chainsaw', 'CHAINSAW', 3000, 'For the yard. Mostly.'),
+      { id: 'armor', name: 'BODY ARMOUR', ds: 'Takes the hits so you don’t.', price: 800, off: P.armor >= 100 },
+      { id: 'medkit', name: 'FIRST-AID KIT', ds: 'Patches you back to full.', price: 150, off: P.health >= 100 }
     ];
   }
   // What you own, as opposed to what you have on: two outfits from the
@@ -267,10 +267,10 @@ GAME.shops = (function () {
   function clothesRow(kind, s, o, c, forSale) {
     var shirt = kind === 'shirt', worn = shirt ? o.shirt === s.id : o.pants === s.id;
     var have = (shirt ? c.shirts : c.pants).indexOf(s.id) >= 0;
-    var row = { id: kind + '_' + s.id, name: (shirt ? 'CAMISA · ' : 'CALÇA · ') + s.name, price: forSale && !have ? 150 : 0, sw: s.hex, owned: worn,
-      ds: worn ? 'Vestindo agora.' : have ? 'No seu guarda-roupa — grátis para vestir.' : '' };
-    if (worn) row.ownedLabel = 'VESTINDO';
-    else if (have) { row.noPrice = true; row.chip = 'USAR'; row.idle = forSale ? 'SEU' : ''; }
+    var row = { id: kind + '_' + s.id, name: (shirt ? 'SHIRT · ' : 'PANTS · ') + s.name, price: forSale && !have ? 150 : 0, sw: s.hex, owned: worn,
+      ds: worn ? (shirt ? 'Wearing it now.' : 'Wearing them now.') : have ? 'In your wardrobe — free to put on.' : '' };
+    if (worn) row.ownedLabel = 'WEARING';
+    else if (have) { row.noPrice = true; row.chip = 'WEAR'; row.idle = forSale ? 'OWNED' : ''; }
     return row;
   }
   function dressItems() {
@@ -291,13 +291,13 @@ GAME.shops = (function () {
     // something it isn't
     var o = outfit(), rows = [];
     HAIRSTYLES.forEach(function (s) {
-      rows.push({ id: 'style_' + s.id, name: 'CORTE · ' + s.name, price: 150, owned: o.hairStyle === s.id, ds: o.hairStyle === s.id ? 'Seu corte atual.' : '' });
+      rows.push({ id: 'style_' + s.id, name: 'CUT · ' + s.name, price: 150, owned: o.hairStyle === s.id, ds: o.hairStyle === s.id ? 'Your current cut.' : '' });
     });
     HAIRCOLORS.forEach(function (s) {
-      rows.push({ id: 'color_' + s.id, name: 'COR DO CABELO · ' + s.name, price: 100, sw: s.hex, owned: o.hairColor === s.id, ds: o.hairColor === s.id ? 'Sua cor atual.' : '' });
+      rows.push({ id: 'color_' + s.id, name: 'HAIR COLOUR · ' + s.name, price: 100, sw: s.hex, owned: o.hairColor === s.id, ds: o.hairColor === s.id ? 'Your current colour.' : '' });
     });
     SKINTONES.forEach(function (s) {
-      rows.push({ id: 'skin_' + s.id, name: 'TOM DE PELE · ' + s.name, price: 100, sw: s.hex, owned: o.skin === s.hex, ds: o.skin === s.hex ? 'Seu tom.' : '' });
+      rows.push({ id: 'skin_' + s.id, name: 'SKIN TONE · ' + s.name, price: 100, sw: s.hex, owned: o.skin === s.hex, ds: o.skin === s.hex ? 'Your tone.' : '' });
     });
     return rows;
   }
@@ -306,9 +306,9 @@ GAME.shops = (function () {
     if (owns(s.id)) {
       // your own bed is not merchandise: no price tag, no FREE, no BUY chip —
       // "the condo, FREE" read as a purchase you were about to make
-      return [{ id: 'rest', name: 'DORMIR E RECUPERAR', ds: 'Oito horas passam. Vida cheia, e o procurado baixa — tudo de três estrelas para baixo; caça de quatro ou cinco estrelas só cai duas.', price: 0, noPrice: true, chip: 'DESCANSAR' }];
+      return [{ id: 'rest', name: 'SLEEP IT OFF', ds: 'Eight hours pass. Health back, and the heat cools — all of it from three stars down; a four- or five-star manhunt only drops two.', price: 0, noPrice: true, chip: 'REST' }];
     }
-    return [{ id: 'buy', name: 'COMPRAR ' + s.name, ds: s.tag + '  Você acorda aqui, com tudo.', price: s.price }];
+    return [{ id: 'buy', name: 'BUY ' + s.name, ds: s.tag + '  You’ll wake up here, gear intact.', price: s.price }];
   }
   // Money is the only gate: every machine is on the floor from day one.
   // Progression used to hold back the helicopter (bridges) and the gunship
@@ -317,16 +317,16 @@ GAME.shops = (function () {
     function row(id, name, ds, price) {
       var inGarage = garage().indexOf(id) >= 0;
       return { id: id, name: name, price: price,
-        owned: inGarage, ds: inGarage ? 'Na sua garagem — um espera aqui e em todo lugar que você tem.' : ds };
+        owned: inGarage, ds: inGarage ? 'In your garage — one waits here and at every place you own.' : ds };
     }
     return [
-      row('motorcycle', 'NEON STREAK', 'A moto. Rápida, barulhenta, imprudente.', 4000),
-      row('superbike', 'CORMORÁN GT', 'Exclusivo do showroom. Ninguém mais tem uma dessas.', 20000),
-      row('buggy', 'BUGGY DAS DUNAS', 'Feito para areia e más decisões.', 9000),
-      row('limo', 'LIMOUSINE', 'Chegue como dono da orla.', 18000),
-      row('monster', 'SLEDGEHAMMER', 'O monster truck, sem precisar de saltos.', 35000),
-      row('helicopter', 'PELICANO', 'Seu próprio helicóptero, entregue lá fora.', 60000),
-      row('gunship', 'TALON', 'Excedente do Exército. Armas ativas, foguetes inclusos.', 250000)
+      row('motorcycle', 'NEON STREAK', 'The bike. Fast, loud, unwise.', 4000),
+      row('superbike', 'CORMORÁN GT', 'Showroom exclusive. Nobody else rides one.', 20000),
+      row('buggy', 'DUNE BUGGY', 'Made for sand and bad decisions.', 9000),
+      row('limo', 'STRETCH LIMO', 'Arrive like you own the strip.', 18000),
+      row('monster', 'SLEDGEHAMMER', 'The monster truck, no stunt jumps required.', 35000),
+      row('helicopter', 'PELICANO', 'Your own bird, delivered outside.', 60000),
+      row('gunship', 'TALON', 'Army surplus. Guns live, rockets included.', 250000)
     ];
   }
   function bribeItems() {
@@ -339,16 +339,16 @@ GAME.shops = (function () {
     // selling the identical favor at the identical price read as a bug.
     var ww = Math.max(1, w);
     return [
-      { id: 'star', name: 'PERDER UMA ESTRELA', ds: w > 0 ? 'O sargento olha para o outro lado.' : 'Você já está limpo.', price: 150 * ww, off: w <= 0 },
-      { id: 'slate', name: 'FICHA LIMPA', price: 75 * ww * (ww + 1), off: w <= 1,
-        ds: w > 1 ? 'Todas as ' + w + ' estrelas, esquecidas.' : w === 1 ? 'Uma estrela na ficha — é só perder.' : 'Nada na ficha.' }
+      { id: 'star', name: 'LOSE ONE STAR', ds: w > 0 ? 'The sergeant looks away.' : 'You’re clean already.', price: 150 * ww, off: w <= 0 },
+      { id: 'slate', name: 'CLEAN SLATE', price: 75 * ww * (ww + 1), off: w <= 1,
+        ds: w > 1 ? 'All ' + w + ' stars, forgotten.' : w === 1 ? 'One star on the books — just lose it.' : 'Nothing on the books.' }
     ];
   }
   function casinoItems() {
     return [
-      { id: 'bet100', name: 'GIRAR A RODA · $100', ds: 'Na maior parte, ela come seu dinheiro. Na maior parte.', price: 100, verb: 'GIRAR' },
-      { id: 'bet500', name: 'GIRAR A RODA · $500', ds: 'Agora ficou interessante.', price: 500, verb: 'GIRAR' },
-      { id: 'bet2000', name: 'GIRAR A RODA · $2,000', ds: 'A gaivota sempre ganha. Provavelmente.', price: 2000, verb: 'GIRAR' }
+      { id: 'bet100', name: 'SPIN THE WHEEL · $100', ds: 'Mostly it eats your money. Mostly.', price: 100, verb: 'SPIN' },
+      { id: 'bet500', name: 'SPIN THE WHEEL · $500', ds: 'Now it’s interesting.', price: 500, verb: 'SPIN' },
+      { id: 'bet2000', name: 'SPIN THE WHEEL · $2,000', ds: 'The gull always wins. Probably.', price: 2000, verb: 'SPIN' }
     ];
   }
 
@@ -359,12 +359,12 @@ GAME.shops = (function () {
   function barItems() {
     var P = GAME.player;
     var rows = [
-      { id: 'cuba', name: 'CUBA LIBRE', price: 40, ds: P.health >= 100 ? 'Você está bem — mas é uma bebida gostosa.' : 'Um bom gole: +35 de vida.' },
-      { id: 'punch', name: 'PONCHE NEON', price: 120, ds: 'De pé de novo: vida cheia.' },
-      { id: 'special', name: 'ESPECIAL DA GAIVOTA', price: 400, ds: 'Vida cheia e colete vestido. Não pergunte o que tem dentro.' }
+      { id: 'cuba', name: 'CUBA LIBRE', price: 40, ds: P.health >= 100 ? 'You’re fine — but it’s a nice drink.' : 'A good long swallow: +35 health.' },
+      { id: 'punch', name: 'NEON PUNCH', price: 120, ds: 'Back on your feet: health full.' },
+      { id: 'special', name: 'THE GULL SPECIAL', price: 400, ds: 'Health full and armor strapped on. Don’t ask what’s in it.' }
     ];
     if (GAME.drunk && GAME.drunk.cutOff) {
-      rows.forEach(function (r) { r.off = true; r.ds = 'O barman cortou você. Volte quando enxergar direito.'; });
+      rows.forEach(function (r) { r.off = true; r.ds = 'The bartender has cut you off. Come back when you can see straight.'; });
     }
     return rows;
   }
@@ -374,21 +374,21 @@ GAME.shops = (function () {
     else P.health = 100;
     if (id === 'special') P.armor = 100;
     var d = GAME.drunk ? GAME.drunk.drink(BAR_PROOF[id] || 1) : null;
-    note(!d || d.after === 0 ? (id === 'special' ? 'O barman pisca.' : 'Saúde.')
-      : d.after < 0.5 ? 'Você sentiu essa.' : d.after < 1 ? 'O quarto começou a rodar.'
-        : 'O bar está girando, e tudo é neon.');
+    note(!d || d.after === 0 ? (id === 'special' ? 'The bartender winks.' : 'Cheers.')
+      : d.after < 0.5 ? 'You feel that one.' : d.after < 1 ? 'The room has started to swim.'
+        : 'The bar is spinning, and everything is neon.');
     GAME.track('bar-drink');
   }
 
   // ---------- buying ----------
   function buyHardware(id) {
     var P = GAME.player;
-    if (id === 'armor') { P.armor = 100; note('Vestido.'); }
-    else if (id === 'medkit') { P.health = 100; note('Como novo.'); }
+    if (id === 'armor') { P.armor = 100; note('Strapped in.'); }
+    else if (id === 'medkit') { P.health = 100; note('Good as new.'); }
     else {
       var packs = { pistol: 40, smg: 120, shotgun: 24, rifle: 30, sniper: 10, rocket: 4, grenade: 5, molotov: 5 };
       GAME.combat.giveWeapon(id, packs[id]);
-      note('Embrulhado, sem perguntas.');
+      note('Bagged, no questions asked.');
     }
     GAME.combat.refreshWeaponHud();
   }
@@ -399,7 +399,7 @@ GAME.shops = (function () {
     if (!had) (shirt ? c.shirts : c.pants).push(piece);   // it hangs in your wardrobe from now on
     applyOutfit(); GAME.save();
     if (GAME.lola && GAME.lola.noticed) GAME.lola.noticed(shirt ? 'shirt' : 'pants');
-    note(fromWardrobe || had ? 'Trocado.' : 'Elegante — agora está no seu guarda-roupa.');
+    note(fromWardrobe || had ? 'Changed.' : 'Looking sharp — it\'s in your wardrobe now.');
   }
   function buyBarber(id) {
     var o = outfit();
@@ -408,15 +408,15 @@ GAME.shops = (function () {
     else o.hairColor = id.slice(6);
     applyOutfit(); GAME.save();
     if (id.indexOf('skin_') !== 0 && GAME.lola && GAME.lola.noticed) GAME.lola.noticed('hair');
-    note(id.indexOf('skin_') === 0 ? 'Tom novo, você mesmo.'
-      : o.hairStyle === 'buzz' ? 'Limpo até a pele.' : 'Saindo da cadeira, renovado.');
+    note(id.indexOf('skin_') === 0 ? 'New tone, same you.'
+      : o.hairStyle === 'buzz' ? 'Clean down to the skin.' : 'Fresh off the chair.');
   }
   function buySafehouse(loc, id) {
     var P = GAME.player;
     if (id === 'rest') {
       // no sleeping on the clock: a fare in the back seat or a race half
       // run does not pause for a nap
-      if (GAME.missions && GAME.missions.active) { note('Nada de dormir em serviço.'); return; }
+      if (GAME.missions && GAME.missions.active) { note('No sleeping on the clock.'); return; }
       GAME.prefs.lastHome = loc.sh.id;   // and the next load starts here (startSpawn)
       close();
       GAME.hud.fade(function () {
@@ -444,9 +444,9 @@ GAME.shops = (function () {
           if (p.taken && isFinite(p.respawnT)) p.respawnT -= GAME.DAY_SECONDS / 3;
         });
         GAME.hud.message((still
-          ? 'Oito horas depois. Descansado e como novo — mas não pararam de procurar você.'
-          : 'Oito horas depois. Descansado, esquecido pela lei, como novo.')
-          + (unpinned ? ' O céu voltou ao relógio.' : ''), 5);
+          ? 'Eight hours later. Rested and good as new — but they have not stopped looking for you.'
+          : 'Eight hours later. Rested, forgotten by the law, good as new.')
+          + (unpinned ? ' The sky is back on the clock.' : ''), 5);
         GAME.track('safehouse-rest');
       });
       return;
@@ -457,7 +457,7 @@ GAME.shops = (function () {
     refreshGarageSpots();   // this lot joins the fleet's rounds
     GAME.track('safehouse-bought');
     if (GAME.lola) GAME.lola.first('home');
-    GAME.hud.message(loc.sh.name + ' é seu — você acorda aqui de agora em diante, armas e tudo, com a garagem lá fora.', 5);
+    GAME.hud.message(loc.sh.name + ' is yours — you’ll wake up here from now on, weapons and all, with your garage parked outside.', 5);
     // The keys are yours, so in you go. The menu used to stay up and turn
     // straight into SLEEP IT OFF — the first thing a new owner saw of the
     // place was the offer of a nap on the pavement. The card comes once you
@@ -471,12 +471,12 @@ GAME.shops = (function () {
     GAME.share.show({
       slug: 'safehouse-' + loc.sh.id,
       eyebrow: 'COSTA ROSA · 1986',
-      title: 'LAR DOCE LAR',
-      subtitle: loc.sh.name + ' — comprado com dinheiro quase honesto',
+      title: 'HOME SWEET HOME',
+      subtitle: loc.sh.name + ' — bought with honest-ish money',
       accent: '#8de8b0',
-      stats: [{ label: 'Imóvel', value: loc.sh.name.split(' ')[0] },
-        { label: 'Pago', value: '$' + loc.sh.price.toLocaleString() },
-        { label: 'Bônus', value: 'EQUIPAMENTO FICA' }]
+      stats: [{ label: 'Property', value: loc.sh.name.split(' ')[0] },
+        { label: 'Paid', value: '$' + loc.sh.price.toLocaleString() },
+        { label: 'Perk', value: 'GEAR KEPT' }]
     });
   }
   // ---------- the garage ----------
@@ -581,18 +581,18 @@ GAME.shops = (function () {
     GAME.haptics.win();
     GAME.track('showroom-' + id);
     var spec = GAME.vehicles.TYPES[id];
-    note('Chaves na ignição, logo ali fora.');
-    GAME.hud.message('Entregue no pátio — e registrado na sua garagem: um novo espera aqui' +
-      (ownsAny() ? ' e em todo lugar que você tem' : '') + '.', 5);
+    note('Keys in the ignition, right outside.');
+    GAME.hud.message('Delivered to the forecourt — and registered to your garage: a fresh one waits here' +
+      (ownsAny() ? ' and at every place you own' : '') + '.', 5);
     GAME.share.show({
       slug: 'bought-' + id,
       eyebrow: 'GRAN ROSA MOTORS · 1986',
       title: (spec ? spec.label.toUpperCase() : id.toUpperCase()),
-      subtitle: 'Comprado de vez, registrado na sua garagem',
+      subtitle: 'Bought outright, registered to your garage',
       accent: '#8dffd8',
-      stats: [{ label: 'Pago', value: '$' + (items(loc).filter(function (r) { return r.id === id; })[0] || { price: 0 }).price.toLocaleString() },
-        { label: 'Placa', value: 'ROSA-' + String(garage().length).padStart(2, '0') },
-        { label: 'Fica em', value: ownsAny() ? 'TODOS OS SEUS LOTES' : 'SHOWROOM' }]
+      stats: [{ label: 'Paid', value: '$' + (items(loc).filter(function (r) { return r.id === id; })[0] || { price: 0 }).price.toLocaleString() },
+        { label: 'Plate', value: 'ROSA-' + String(garage().length).padStart(2, '0') },
+        { label: 'Kept at', value: ownsAny() ? 'ALL YOUR LOTS' : 'SHOWROOM' }]
     });
     return car;
   }
@@ -601,7 +601,7 @@ GAME.shops = (function () {
     if (id === 'star') GAME.police.setWanted(Math.max(0, w - 1));
     else GAME.police.clearWanted();
     GAME.track('bribe-paid');
-    note(GAME.police.wanted > 0 ? 'Uma estrela apagada em silêncio.' : 'A ficha está vazia. Que ficha?');
+    note(GAME.police.wanted > 0 ? 'One star quietly shredded.' : 'The file is empty. What file?');
   }
   // The wheel is seen to spin before it pays. The outcome is decided up
   // front, but the counter ticks through the segments — fast, then slowing
@@ -611,19 +611,19 @@ GAME.shops = (function () {
   var spinning = false;
   function spinWheel(bet) {
     var r = Math.random(), mult, label;
-    if (r < 0.60) { mult = 0; label = 'A GAIVOTA LEVOU.'; }
-    else if (r < 0.85) { mult = 1.5; label = 'GANHO PEQUENO!'; }
-    else if (r < 0.95) { mult = 3; label = 'TRIPLO!'; }
+    if (r < 0.60) { mult = 0; label = 'THE GULL EATS IT.'; }
+    else if (r < 0.85) { mult = 1.5; label = 'SMALL WIN!'; }
+    else if (r < 0.95) { mult = 3; label = 'TRIPLE!'; }
     else { mult = 5; label = 'JACKPOT!'; }
     var win = Math.round(bet * mult);
-    var SEGS = ['🐦 GAIVOTA', '× 1.5', '🐦 GAIVOTA', '× 3', '🐦 GAIVOTA', '× 1.5', '★ JACKPOT ★', '🐦 GAIVOTA'];
+    var SEGS = ['🐦 GULL', '× 1.5', '🐦 GULL', '× 3', '🐦 GULL', '× 1.5', '★ JACKPOT ★', '🐦 GULL'];
     spinning = true;
     var step = 0, steps = 14 + Math.floor(Math.random() * 5);
     function tick(delay) {
       setTimeout(function () {
         var inCasino = openShop && openShop.kind === 'casino';
         if (step < steps) {
-          if (inCasino) note('A RODA GIRA…   ▸ ' + SEGS[step % SEGS.length]);
+          if (inCasino) note('THE WHEEL SPINS…   ▸ ' + SEGS[step % SEGS.length]);
           GAME.audio.cashTick();
           step++;
           // each click takes longer than the last — the wheel is running down
@@ -634,7 +634,7 @@ GAME.shops = (function () {
           else { GAME.audio.crash(0.2); GAME.haptics.deny(); }
           GAME.track(win > 0 ? 'casino-win' : 'casino-loss');
           if (inCasino) {
-            note(label + (win > 0 ? '  +$' + win.toLocaleString() : '') + '  (aposta incluída)');
+            note(label + (win > 0 ? '  +$' + win.toLocaleString() : '') + '  (stake included)');
             render();
           }
         }
@@ -651,23 +651,23 @@ GAME.shops = (function () {
       // all of them and the bank and a condo besides, five storefronts down
       // one block of beach and nothing to go anywhere else for. Tools on the
       // harbour road, clothes downtown, a neighbourhood barber up the hill.
-      { id: 'hardware0', kind: 'hardware', name: 'ROSA HARDWARE', tag: 'Ferramentas para problemas barulhentos', at: clearSpot(-263, 220), color: 0xffd24a },
-      { id: 'dress0', kind: 'dress', name: 'THREADS', tag: 'O provador é por ali', at: clearSpot(-80, 37), color: 0xff8fd0 },
-      { id: 'barber0', kind: 'barber', name: 'CORTES CUTS', tag: 'Sem hora marcada', at: clearSpot(80, 163), color: 0x8fd0ff },
+      { id: 'hardware0', kind: 'hardware', name: 'ROSA HARDWARE', tag: 'Tools for loud problems', at: clearSpot(-263, 220), color: 0xffd24a },
+      { id: 'dress0', kind: 'dress', name: 'THREADS', tag: 'The changing room is that way', at: clearSpot(-80, 37), color: 0xff8fd0 },
+      { id: 'barber0', kind: 'barber', name: 'CORTES CUTS', tag: 'Walk-ins welcome', at: clearSpot(80, 163), color: 0x8fd0ff },
       // the bank, between the hardware store and the tailor: where the strip
       // keeps its money (and where Lola would like to: heist.js)
-      { id: 'bank0', kind: 'bank', name: 'SAVINGS & LOAN', tag: 'O dinheiro de Costa Rosa, seguro desde 1952', at: clearSpot(337, 4), color: 0xe8c86a },
+      { id: 'bank0', kind: 'bank', name: 'SAVINGS & LOAN', tag: 'Costa Rosa\'s money, safe since 1952', at: clearSpot(337, 4), color: 0xe8c86a },
       // the dealership sits on the southern arterial with room for a glass
       // hall and a forecourt — it used to squat at the airport's entry gate
-      { id: 'showroom0', kind: 'showroom', name: 'GRAN ROSA MOTORS', tag: 'Encomendas especiais, entregues lá fora', at: clearSpot(90, 378), forecourt: { x: 64, z: 384 }, heading: Math.PI / 2, color: 0x8dffd8 },
+      { id: 'showroom0', kind: 'showroom', name: 'GRAN ROSA MOTORS', tag: 'Special orders, delivered outside', at: clearSpot(90, 378), forecourt: { x: 64, z: 384 }, heading: Math.PI / 2, color: 0x8dffd8 },
       // the casino stands on its own terrace off the pier's south rail —
       // planted mid-deck it was a wall across the way to the ferris wheel
-      { id: 'casino0', kind: 'casino', name: 'THE LUCKY GULL', tag: 'Uma roda, um pássaro, sua carteira', at: { x: 452, z: 255.3 }, face: { x: 0, z: 1 }, color: 0xffe14f }
+      { id: 'casino0', kind: 'casino', name: 'THE LUCKY GULL', tag: 'A wheel, a bird, your wallet', at: { x: 452, z: 255.3 }, face: { x: 0, z: 1 }, color: 0xffe14f }
     ];
     // a bribe desk at every station, both sides of the channel
     stations.forEach(function (st, i) {
       locations.push({
-        id: 'bribe' + i, kind: 'bribe', name: 'SARGENTO DE PLANTÃO', tag: 'Certos papéis podem sumir',
+        id: 'bribe' + i, kind: 'bribe', name: 'DESK SERGEANT', tag: 'Certain paperwork can be lost',
         at: clearSpot(st.spawn.x + 10, st.spawn.z + 6), isla: !!st.isla, color: 0x4da3ff
       });
     });
@@ -687,7 +687,7 @@ GAME.shops = (function () {
         s.at = clearSpot(s.at.x, s.at.z);
       }
       if (s.at) locations.push({
-        id: 'home_' + s.id, kind: 'safehouse', name: s.name, tag: owns(s.id) ? 'Seu' : 'À venda',
+        id: 'home_' + s.id, kind: 'safehouse', name: s.name, tag: owns(s.id) ? 'Yours' : 'For sale',
         at: s.at, sh: s, isla: !!s.isla, color: 0x8de8b0, noFront: !!s.deed
       });
     });
@@ -698,11 +698,11 @@ GAME.shops = (function () {
     // it was only a doormat against somebody else's wall. On the east
     // street there is a lot it fits, store and all.
     if (GAME.isla) {
-      locations.push({ id: 'hardware1', kind: 'hardware', name: 'VERDE HARDWARE', tag: 'Ferramentas para problemas barulhentos', at: clearSpot(990, 70), isla: true, color: 0xffd24a });
+      locations.push({ id: 'hardware1', kind: 'hardware', name: 'VERDE HARDWARE', tag: 'Tools for loud problems', at: clearSpot(990, 70), isla: true, color: 0xffd24a });
       // and the island's cab firm, a block up the Puerto Dorado grid from it,
       // with its cabs in the yard beside the office: for sale, and the more
       // fares you drive while it is yours the more it takes (business.js)
-      locations.push({ id: 'cabs0', kind: 'cabs', name: 'VERDE CABS', tag: 'Dia ou noite, qualquer ilha', at: clearSpot(922, 198), isla: true, color: 0xf0c020 });
+      locations.push({ id: 'cabs0', kind: 'cabs', name: 'VERDE CABS', tag: 'Day or night, either island', at: clearSpot(922, 198), isla: true, color: 0xf0c020 });
     }
   }
 
@@ -1592,7 +1592,7 @@ GAME.shops = (function () {
     var c = {};
     for (var k in it) c[k] = it[k];
     c.price = 0;
-    c.ds = (it.ds ? it.ds + '  ' : '') + 'Por conta da casa — é sua loja.';
+    c.ds = (it.ds ? it.ds + '  ' : '') + 'On the house — it\'s your shop.';
     return c;
   }
   function tradeItems(loc) {
@@ -1607,10 +1607,10 @@ GAME.shops = (function () {
       case 'bar': return barItems();
       case 'wardrobe': return wardrobeItems();
       case 'derby': return GAME.derby.items();
-      case 'cabs': return [{ id: 'cabs_yard', name: 'A GARAGEM', noPrice: true, off: true, chip: ' ',
+      case 'cabs': return [{ id: 'cabs_yard', name: 'THE GARAGE', noPrice: true, off: true, chip: ' ',
         ds: GAME.business && GAME.business.owns('cabs0')
-          ? 'Os táxis nas vagas são seus — e o Tiger Cab na do meio. Cada corrida sua põe mais no placar.'
-          : 'Os táxis das vagas são da empresa; pegue um e comece um turno. Seja dono da empresa e o Tiger Cab fica na vaga do meio, e cada corrida põe mais no placar dele.' }];
+          ? 'The cabs in the bays are yours to take — and the Tiger Cab in the middle one. Every fare you drive puts more on the board.'
+          : 'The cabs in the bays are the firm\'s; take one out and start a shift. Own the firm and the Tiger Cab is in the middle bay, and every fare you drive puts more on its board.' }];
     }
     return [];
   }
@@ -1621,21 +1621,21 @@ GAME.shops = (function () {
     // the boot-time tag goes stale the moment a safehouse changes hands, and
     // the hint with it — buying your condo mid-visit must not leave a footer
     // still promising a BUY that no longer exists. Both live here in render.
-    if (openShop.kind === 'safehouse') openShop.tag = owns(openShop.sh.id) ? 'Seu' : 'À venda';
+    if (openShop.kind === 'safehouse') openShop.tag = owns(openShop.sh.id) ? 'Yours' : 'For sale';
     el.tag.textContent = openShop.tag || '';
     var hint = $('shop-hint');
     if (hint) hint.textContent =
       openShop.kind === 'wardrobe'
-        ? 'Clique ou W/S para ver em você  ·  USAR (ou Enter) veste  ·  Esc sair'
+        ? 'Click or W/S to see it on you  ·  WEAR (or Enter) puts it on  ·  Esc leave'
       : openShop.kind === 'derby'
-        ? GAME.derby.hint() + '  ·  Defina a aposta, escolha um cavalo — APOSTAR pergunta antes de cobrar  ·  Esc sair'
+        ? GAME.derby.hint() + '  ·  Set your stake, pick a horse — BET asks before it takes it  ·  Esc leave'
       : openShop.kind === 'dress' || openShop.kind === 'barber'
-        ? 'Clique ou W/S para experimentar — o espelho é você, de graça  ·  COMPRAR pergunta antes de cobrar  ·  Esc sair'
+        ? 'Click or W/S to try it on — the mirror is you, free of charge  ·  BUY asks before it charges  ·  Esc leave'
         : openShop.kind === 'showroom'
-          ? 'Clique ou W/S para pôr na plataforma  ·  COMPRAR pergunta antes de cobrar  ·  Esc sair'
+          ? 'Click or W/S to put it on the turntable  ·  BUY asks before it charges  ·  Esc leave'
           : openShop.kind === 'safehouse' && owns(openShop.sh.id)
-            ? 'Seu lugar — Enter para dormir, nada para comprar aqui  ·  Esc sair'
-            : 'Clique ou W/S para escolher  ·  COMPRAR (ou Enter) pergunta antes de cobrar  ·  Esc sair';
+            ? 'Your place — Enter to sleep it off, nothing to buy here  ·  Esc leave'
+            : 'Click or W/S to select  ·  BUY (or Enter) asks before it charges  ·  Esc leave';
     el.cash.textContent = '$' + P.cash.toLocaleString();
     el.items.innerHTML = '';
     sel = Math.max(0, Math.min(sel, list.length - 1));
@@ -1652,10 +1652,10 @@ GAME.shops = (function () {
       var armed = i === sel && buyable;
       // noPrice rows are actions, not goods (sleeping in your own bed):
       // never print FREE or a BUY chip on them — that read as a purchase
-      var priceCell = it.owned ? (it.ownedLabel || 'SEU')
-        : it.noPrice ? (armed ? (it.chip || 'IR') : (it.idle || ''))
-          : armed ? (it.verb || 'COMPRAR') + ' · ' + (it.price > 0 ? '$' + it.price.toLocaleString() : 'GRÁTIS')
-            : it.price > 0 ? '$' + it.price.toLocaleString() : 'GRÁTIS';
+      var priceCell = it.owned ? (it.ownedLabel || 'YOURS')
+        : it.noPrice ? (armed ? (it.chip || 'GO') : (it.idle || ''))
+          : armed ? (it.verb || 'BUY') + ' · ' + (it.price > 0 ? '$' + it.price.toLocaleString() : 'FREE')
+            : it.price > 0 ? '$' + it.price.toLocaleString() : 'FREE';
       row.innerHTML = '<div><div class="nm">' + sw + it.name + '</div>' + (it.ds ? '<div class="ds">' + it.ds + '</div>' : '') + '</div>' +
         '<div class="pr' + (armed ? ' buychip' : '') + '">' + priceCell + '</div>';
       // the row only ever selects and previews. Money moves through the BUY
@@ -1853,7 +1853,7 @@ GAME.shops = (function () {
       // hovered row swapped in — this is exactly how you'd walk out
       var o = previewOutfit(it);
       var pkey = 'ped:' + o.shirt + '/' + o.pants + '/' + o.hairStyle + '/' + o.hairColor + '/' + o.skin;
-      if (tag) tag.textContent = 'VOCÊ · vestindo ' + it.name.replace(/^(CAMISA|CALÇA|CORTE|COR DO CABELO|TOM DE PELE) · /, '');
+      if (tag) tag.textContent = 'YOU · wearing ' + it.name.replace(/^(SHIRT|PANTS|CUT|HAIR COLOUR|SKIN TONE) · /, '');
       if (pkey === pv.key) return;
       pv.key = pkey;
       clearPvObj();
@@ -1883,15 +1883,15 @@ GAME.shops = (function () {
   // (or Enter while it's up) actually spends money, in every shop alike.
   function openConfirm(it) {
     if (!openShop || !it || it.owned || it.off) return;
-    if (spinning) { note('A roda ainda está girando…'); return; }
+    if (spinning) { note('The wheel is still spinning…'); return; }
     // no money moves on a noPrice action, so the gate would only ask
     // "buy this? Free" — the exact wording the condo bug shipped. Act directly.
     if (it.noPrice) { buy(it.id); return; }
     var P = GAME.player;
-    if (P.cash < it.price) { note('Faltam $' + (it.price - P.cash).toLocaleString() + '.'); GAME.audio.crash(0.12); GAME.haptics.deny(); return; }
+    if (P.cash < it.price) { note('You’re $' + (it.price - P.cash).toLocaleString() + ' short.'); GAME.audio.crash(0.12); GAME.haptics.deny(); return; }
     pendingBuy = it.id;
     $('shop-confirm-name').textContent = it.name;
-    $('shop-confirm-price').textContent = it.price > 0 ? (it.verb ? 'Aposta: $' : 'Preço: $') + it.price.toLocaleString() : 'Grátis';
+    $('shop-confirm-price').textContent = it.price > 0 ? (it.verb ? 'Stake: $' : 'Price: $') + it.price.toLocaleString() : 'Free';
     $('shop-confirm').style.display = 'flex';
   }
   function cancelConfirm() {
@@ -1907,12 +1907,12 @@ GAME.shops = (function () {
 
   function buy(id) {
     if (!openShop) return false;
-    if (spinning) { note('A roda ainda está girando…'); return false; }
+    if (spinning) { note('The wheel is still spinning…'); return false; }
     var list = items(openShop), it = null;
     for (var i = 0; i < list.length; i++) if (list[i].id === id) { it = list[i]; break; }
     if (!it || it.owned || it.off) { render(); return false; }
     var P = GAME.player;
-    if (P.cash < it.price) { note('Faltam $' + (it.price - P.cash).toLocaleString() + '.'); GAME.audio.crash(0.12); GAME.haptics.deny(); return false; }
+    if (P.cash < it.price) { note('You’re $' + (it.price - P.cash).toLocaleString() + ' short.'); GAME.audio.crash(0.12); GAME.haptics.deny(); return false; }
     GAME.addCash(-it.price);
     // the place itself, or what is in its till (business.js)
     if (id.indexOf('biz_') === 0) {
@@ -1920,7 +1920,7 @@ GAME.shops = (function () {
       // the cab firm's: the Tiger Cab is in its bay as you sign
       if (id === 'biz_buy' && openShop && openShop.kind === 'cabs' && openShop.bays) {
         GAME.vehicles.fillSpot(openShop.bays[1]);
-        GAME.hud.message('E o Tiger Cab na vaga do meio é seu — tire ele daí.', 4);
+        GAME.hud.message('And the Tiger Cab in the middle bay is yours — take it out.', 4);
       }
       if (openShop) render();
       GAME.audio.pickup();
@@ -1938,7 +1938,7 @@ GAME.shops = (function () {
       case 'wardrobe': buyDress(id, true); break;
       case 'derby':
         // a horse: the stake is down, so off you go to watch it run
-        if (GAME.derby.choose(id) === 'bet') { close(); GAME.hud.message('Sua aposta está feita. Olhe as telas!', 3); }
+        if (GAME.derby.choose(id) === 'bet') { close(); GAME.hud.message('Your money\'s down. Watch the screens!', 3); }
         break;
     }
     if (openShop) render();   // a purchase can close the shop (share card) — guard
@@ -2105,7 +2105,7 @@ GAME.shops = (function () {
       GAME.track('showroom-hall');
       if (GAME.time - hallHello > 45) {
         hallHello = GAME.time;
-        GAME.hud.message('GRAN ROSA MOTORS — o balcão de vendas fica nos fundos. As escadas à esquerda sobem ao terraço e aos helicópteros.', 4);
+        GAME.hud.message('GRAN ROSA MOTORS — the sales desk is at the back. The stairs on the left go up to the roof and the helicopters.', 4);
       }
     }
     inHall = inside;
@@ -2130,7 +2130,7 @@ GAME.shops = (function () {
     if (best !== hintLoc || forSale !== hintForSale || inCar !== hintInCar) {
       hintLoc = best; hintForSale = forSale; hintInCar = inCar;
       hintOut.text = best.name + (forSale ? ' · $' + best.sh.price.toLocaleString() : '') +
-        (best.kind === 'showroom' ? ' — entre: a luz está no balcão de vendas' : ' — pise na luz') + (inCar ? ' (a pé)' : '');
+        (best.kind === 'showroom' ? ' — walk in: the light is at the sales desk' : ' — step onto the light') + (inCar ? ' (on foot)' : '');
     }
     hintOut.d = bd;
     return hintOut;

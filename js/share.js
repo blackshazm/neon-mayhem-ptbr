@@ -207,24 +207,24 @@ GAME.share = (function () {
   }
   function save() {
     toBlob(function (b) {
-      if (!b) return note('Não consegui montar a imagem.');
+      if (!b) return note('Could not build the image.');
       var a = document.createElement('a');
       a.href = URL.createObjectURL(b);
       a.download = fileName();
       a.click();
       setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
-      note('Salvo.');
+      note('Saved.');
       GAME.track('result-card-saved');
     });
   }
   function copy() {
     toBlob(function (b) {
-      if (!b) return note('Não consegui montar a imagem.');
+      if (!b) return note('Could not build the image.');
       try {
         navigator.clipboard.write([new window.ClipboardItem({ 'image/png': b })])
-          .then(function () { note('Copiado para a área de transferência.'); GAME.track('result-card-copied'); })
-          .catch(function () { note('Cópia bloqueada — salve a imagem.'); });
-      } catch (e) { note('Cópia bloqueada — salve a imagem.'); }
+          .then(function () { note('Copied to the clipboard.'); GAME.track('result-card-copied'); })
+          .catch(function () { note('Copy was blocked — save it instead.'); });
+      } catch (e) { note('Copy was blocked — save it instead.'); }
     });
   }
   function send() {

@@ -135,11 +135,11 @@ GAME.gangs = (function () {
     var pr = prefs();
     if (hostile() && !pr.warned && GAME.hud.pager) {
       pr.warned = true; GAME.save();
-      GAME.hud.pager('LOLA', 'Rico pôs preço na sua cabeça, e eu preferia que você não cobrasse. A turma dele veste ameixa e preto — nas ruas dele, atiram ao avistar. As pessoas da Señora vestem rosa e está do seu lado.', 9);
+      GAME.hud.pager('LOLA', 'Rico\'s put a price on you, and I\'d rather you didn\'t collect it. His crew wears plum and black — in his streets they\'ll shoot on sight. The Señora\'s people wear pink, and they\'ve got your back.', 9);
     }
     if (beat('hit2') && pr.warned && !pr.ended && GAME.hud.pager) {
       pr.ended = true; GAME.save();
-      GAME.hud.pager('LOLA', 'A turma do Salazar acabou. As pessoas da Señora estão entrando em Puerto Dorado — acene se as vir.', 8);
+      GAME.hud.pager('LOLA', 'Salazar\'s crew is finished. The Señora\'s people are moving into Puerto Dorado — wave if you see them.', 8);
     }
     spawnT -= dt;
     if (here && spawnT <= 0) {

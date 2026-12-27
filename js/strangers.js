@@ -54,7 +54,7 @@ GAME.strangers = (function () {
     return a <= b ? h >= a && h < b : h >= a || h < b;
   }
   function hoursText(d) {
-    var f = function (h) { h = h % 24; return h === 0 ? 'meia-noite' : h === 12 ? 'meio-dia' : h < 12 ? h + 'h' : (h - 12) + 'h'; };
+    var f = function (h) { h = h % 24; return h === 0 ? 'midnight' : h === 12 ? 'noon' : h < 12 ? h + 'am' : (h - 12) + 'pm'; };
     return f(d.hours[0]) + '–' + f(d.hours[1]);
   }
   function onIsla(x, z) { return !!(GAME.isla && GAME.isla.contains(x, z)); }
@@ -148,53 +148,53 @@ GAME.strangers = (function () {
     }
   })();
   var DEFS = [
-    { id: 'ray', hours: [6, 11], who: 'RAY', title: 'CORRIDA AO AEROPORTO', pay: 400, where: [262, -40],
-      ask: 'Meu voo sai em poucos minutos e o táxi não veio. O aeroporto, por favor! Vale a pena.',
+    { id: 'ray', hours: [6, 11], who: 'RAY', title: 'AIRPORT RUSH', pay: 400, where: [262, -40],
+      ask: 'My flight leaves in a couple of minutes and the cab never came. The airport — please! It\'s worth your while.',
       begin: rayBegin, step: rayStep },
-    { id: 'dani', hours: [18, 23], who: 'DANI', title: 'SIGA ESSE CARRO', pay: 350, where: [60, -205],
-      ask: 'Meu marido diz que tá trabalhando até tarde. É o carro dele — o branco. Siga ele, e pelo amor de Deus não deixa ele te ver.',
+    { id: 'dani', hours: [18, 23], who: 'DANI', title: 'FOLLOW THAT CAR', pay: 350, where: [60, -205],
+      ask: 'My husband says he\'s working late. That\'s his car — the white one. Follow him, and for God\'s sake don\'t let him see you.',
       begin: daniBegin, step: daniStep },
-    { id: 'tito', hours: [14, 19], who: 'TITO', title: 'BICICLETA ROUBADA', pay: 300, where: [-250, 150],
-      ask: 'Um cara acabou de levar minha bicicleta — a vermelha! Olha ele ali! Traz de volta pra mim? Por favor?',
+    { id: 'tito', hours: [14, 19], who: 'TITO', title: 'STOLEN BIKE', pay: 300, where: [-250, 150],
+      ask: 'Some creep just took my bike — the red one! There he goes! Get it back for me? Please?',
       begin: titoBegin, step: titoStep },
     { id: 'rosa', hours: [7, 12], who: 'MRS. ALBESCU', title: 'BISCUIT', pay: 200, where: [-150, -300],
-      ask: 'Você viu o Biscuit? Cachorrinho marrom, desse tamanho. Ele escapou da coleira e saiu correndo. Ele vai com qualquer pessoa gentil.',
+      ask: 'Have you seen my Biscuit? Little brown dog, this high. He slipped his lead and ran off. He\'ll come to anybody kind.',
       begin: rosaBegin, step: rosaStep },
-    { id: 'vince', hours: [10, 15], who: 'VINCE', title: 'O MOTORISTA QUE NÃO VEIO', pay: 1200, where: [150, 250],
-      ask: 'Nosso motorista não apareceu, e o serviço tá marcado. O banco é na esquina. Espere do lado de fora com o motor ligado, e depois tira a gente daí.',
+    { id: 'vince', hours: [10, 15], who: 'VINCE', title: 'THE NO-SHOW', pay: 1200, where: [150, 250],
+      ask: 'Our driver never showed, and the job\'s on. The bank\'s round the corner. Wait outside with the engine running, then get us out of there.',
       begin: vinceBegin, step: vinceStep },
-    { id: 'marco', hours: [19, 24], who: 'MARCO', title: 'UM ENCONTRO COM CLASSE', pay: 500, where: [340, 160],
-      ask: 'Tenho um encontro com a garota dos meus sonhos e meu carro tá na oficina. Busca ela num carro de classe — uma limusine, algo rápido — e leva até o cassino. Com cuidado.',
+    { id: 'marco', hours: [19, 24], who: 'MARCO', title: 'A DATE IN STYLE', pay: 500, where: [340, 160],
+      ask: 'I\'ve a date with the girl of my dreams and my car\'s in the shop. Pick her up in something classy — a limo, something fast — and get her to the casino. Gently.',
       begin: marcoBegin, step: marcoStep },
     // Isla Verde, once the bridges are open: placed off its own landmarks
-    { id: 'nina', hours: [16, 20], who: 'NINA', title: 'A FOTO DO FAROL', pay: 450, isla: true, near: function (I) { return [I.lighthouse.x - 70, I.lighthouse.z - 40]; },
-      ask: 'Tô fazendo uma matéria pra uma revista de viagem e minha câmera acabou de morrer. Você tem uma? Me traz o farol — a torre inteira, dentro do enquadramento. Eu compro a foto.',
+    { id: 'nina', hours: [16, 20], who: 'NINA', title: 'THE LIGHTHOUSE SHOT', pay: 450, isla: true, near: function (I) { return [I.lighthouse.x - 70, I.lighthouse.z - 40]; },
+      ask: 'I\'m on assignment for a travel magazine and my camera\'s just died on me. You\'ve got one? Get me the lighthouse — the whole tower, in the frame. I\'ll buy it off you.',
       begin: ninaBegin, step: ninaStep },
-    { id: 'sal', hours: [20, 2], who: 'SAL', title: 'O COMETA', pay: 500, isla: true, near: function (I) { return [I.police.x + 30, I.police.z + 40]; },
-      ask: 'Há quarenta anos espero esse cometa e meu ônibus quebrou. O observatório, lá em cima na colina — ele tá baixo no céu e baixando. Por favor.',
+    { id: 'sal', hours: [20, 2], who: 'SAL', title: 'STARGAZER', pay: 500, isla: true, near: function (I) { return [I.police.x + 30, I.police.z + 40]; },
+      ask: 'Forty years I\'ve waited for this comet and my bus broke down. The observatory, up the hill — it\'s low in the sky and sinking. Please.',
       begin: salBegin, step: salStep },
-    { id: 'cookie', hours: [11, 16], who: 'COOKIE', title: 'DERRETENDO', pay: 400, isla: true, near: function (I) { return [I.factory.x - 40, I.factory.z - 30]; },
-      ask: 'A van do freezer morreu e tem uma praia cheia de crianças esperando esse cooler na enseada. Leva lá antes que vire sopa — e com cuidado, tá embalado em gelo.',
+    { id: 'cookie', hours: [11, 16], who: 'COOKIE', title: 'MELTDOWN', pay: 400, isla: true, near: function (I) { return [I.factory.x - 40, I.factory.z - 30]; },
+      ask: 'The freezer van\'s dead and there\'s a beach full of kids at the cove waiting on this cooler. Get it there before it\'s soup — and gently, it\'s packed in ice.',
       begin: cookieBegin, step: cookieStep },
-    { id: 'gus', hours: [8, 14], who: 'GUS', title: 'HOMEM AO MAR', pay: 550, isla: true, near: function (I) { return [I.marina.x + 10, I.marina.z - 45]; },
-      ask: 'Meu irmão saiu no bote e o motor parou — ele tá à deriva depois da ponta. Pega um barco no cais e traz ele de volta?',
+    { id: 'gus', hours: [8, 14], who: 'GUS', title: 'MAN OVERBOARD', pay: 550, isla: true, near: function (I) { return [I.marina.x + 10, I.marina.z - 45]; },
+      ask: 'My brother took the dinghy out and the engine\'s quit on him — he\'s drifting out past the point. Take a boat off the jetty and bring him in?',
       begin: gusBegin, step: gusStep },
-    { id: 'lupe', hours: [13, 18], who: 'LUPE', title: 'SEM FOTOS', pay: 600, isla: true, near: function (I) { return [I.hospital.x - 40, I.hospital.z + 30]; },
-      ask: 'Não olha — esse cara com a câmera tá me seguindo desde a marina. Eu devia estar num set em Hollywood, não aqui. Me leva pra qualquer lugar e perde ele.',
+    { id: 'lupe', hours: [13, 18], who: 'LUPE', title: 'NO PICTURES', pay: 600, isla: true, near: function (I) { return [I.hospital.x - 40, I.hospital.z + 30]; },
+      ask: 'Don\'t look — that man with the camera has been on me since the marina. I\'m supposed to be on a set in Hollywood, not here. Drive me somewhere and lose him.',
       begin: lupeBegin, step: lupeStep },
-    { id: 'walt', hours: [9, 14], who: 'WALT', title: 'A DÍVIDA DELE', pay: 450, isla: true, near: function (I) { return [I.container.x - 20, I.container.z + 55]; },
-      ask: 'Um cara no pátio de contêineres me deve um motor de barco desde a primavera. Ele vai correr quando te ver chegando. Traz meu dinheiro de volta.',
+    { id: 'walt', hours: [9, 14], who: 'WALT', title: 'WHAT HE OWES', pay: 450, isla: true, near: function (I) { return [I.container.x - 20, I.container.z + 55]; },
+      ask: 'A fella down at the container yard has owed me for a boat engine since spring. He\'ll run when he sees you coming. Bring me back my money.',
       begin: waltBegin, step: waltStep },
     // AFTER HOURS — the last of the story (story.js), not a favour: Lola, off
     // the switchboard, outside her lock-up from one till five; the pin on her
     // map, the lighthouse on the island's south-west point, before the sun
     // goes down; and the sunset, and the credits (credits.js)
-    { id: 'lola', story: 'afterhours', hours: [13, 17], who: 'LOLA', title: 'FORA DO HORÁRIO', pay: 0, spot: lolaSpot,
-      ask: 'O farol na Isla Verde, antes do sol se pôr. Você prometeu.',
-      pitch: function () { return [['lola', 'Você veio.', 'happy'], ['you', 'Você marcou uma às cinco.', 'warm'],
-        ['lola', 'Primeira tarde de folga que eu lembro. Ninguém pode me chamar no pager — eu teria que chamar eu mesma.', 'happy'],
-        ['lola', 'Você me prometeu um farol. O alfinete no meu mapa. Antes do sol se pôr.', 'shy']]; },
-      yes: '✓ ENTRAR', no: '✗ AINDA NÃO',
+    { id: 'lola', story: 'afterhours', hours: [13, 17], who: 'LOLA', title: 'AFTER HOURS', pay: 0, spot: lolaSpot,
+      ask: 'The lighthouse on Isla Verde, before the sun goes down. You promised.',
+      pitch: function () { return [['lola', 'You came.', 'happy'], ['you', 'You said one till five.', 'warm'],
+        ['lola', 'First afternoon off I can remember. Nobody can page me — I\'d have to page myself.', 'happy'],
+        ['lola', 'You promised me a lighthouse. The pin on my map. Before the sun goes down.', 'shy']]; },
+      yes: '✓ GET IN', no: '✗ NOT YET',
       begin: lolaBegin, step: lolaStep, finale: lolaFinale }
   ];
   function def(id) { for (var i = 0; i < DEFS.length; i++) if (DEFS[i].id === id) return DEFS[i]; return null; }
@@ -207,22 +207,22 @@ GAME.strangers = (function () {
   var PHONE = { dani: true, nina: true };
   // what they say when it is done
   var THANKS = {
-    ray: function () { return [['ray', 'O aeroporto — com tempo de sobra! Não acredito.', 'happy'], ['you', 'Vai logo. Corre.', 'happy'], ['ray', 'Pela carona. E pela direção — nunca muda.']]; },
+    ray: function () { return [['ray', 'The airport — with time to spare! I don\'t believe it.', 'happy'], ['you', 'Go on. Run.', 'happy'], ['ray', 'For the ride. And the driving — don\'t ever change.']]; },
     dani: function (j, line) {
       return /motel/i.test(line || '')
-        ? [['dani', 'Então? Pra onde ele foi?'], ['you', 'Um motel. Na avenida.'], ['dani', 'Claro que é um motel. ... Obrigado. Mesmo. Eu te passo o dinheiro.', 'sad']]
-        : [['dani', 'Então? Pra onde ele foi?'], ['you', 'Dando voltas, na maior parte. Lugar nenhum.', 'smug'], ['dani', 'Lugar nenhum. Bom — acho que é um alívio. Eu te passo o dinheiro.', 'warm']];
+        ? [['dani', 'Well? Where did he go?'], ['you', 'A motel. Off the boulevard.'], ['dani', 'Of course it\'s a motel. ... Thank you. Really. I\'ll wire you the money.', 'sad']]
+        : [['dani', 'Well? Where did he go?'], ['you', 'Round in circles, mostly. Nowhere.', 'smug'], ['dani', 'Nowhere. Well — that\'s a relief. I think. I\'ll wire you the money.', 'warm']];
     },
-    tito: function () { return [['tito', 'Minha bicicleta! Nem um arranhão — bem, quase.', 'happy'], ['you', 'Esse cara não vai levar mais nada hoje.', 'smug'], ['tito', 'Você é o melhor, cara. Toma — e vou comprar um cadeado melhor.']]; },
-    rosa: function () { return [['rosa', 'Biscuit! Ah, seu danadinho, seu danadinho.', 'happy'], ['rosa', 'Obrigada, querido. Não, insisto — já estaria meio caminho do porto.', 'warm']]; },
-    vince: function () { return [['vince', 'Limpo, sem deixar rastro. Você dirige como se tivesse nascido atrás do volante.', 'happy'], ['you', 'Só não me chama de novo.', 'stern'], ['vince', 'Sua parte. Ano que vem, mesmo horário?', 'smug']]; },
-    marco: function () { return [['marco', 'Lá está ela. Gina, você tá... uau.', 'surprised'], ['marco', 'E você: sem um arranhão, bem na hora. Te devo uma, amigo.', 'happy']]; },
-    nina: function () { return [['nina', 'Tô olhando agora — a torre inteira, a luz certinha.', 'happy'], ['nina', 'Essa é a capa. O dinheiro é seu. Se algum dia quiser um trabalho, liga pra revista.']]; },
-    sal: function () { return [['sal', 'Olha — ali! Logo acima da serra. Quarenta anos.', 'happy'], ['you', 'Eu vejo.', 'warm'], ['sal', 'Obrigado, meu amigo. Obrigado.', 'warm']]; },
-    cookie: function () { return [['cookie', 'Ainda congelado! Escuta essas crianças — uma praia cheia de felizes.', 'happy'], ['cookie', 'Você é herói pra todos eles. Toma — e um sorvete por minha conta.']]; },
-    gus: function () { return [['gus', 'Você trouxe ele de volta! Encharcado e sorrindo que nem bobo.', 'happy'], ['gus', 'Obrigado. De agora em diante eu fico com as chaves do bote.']]; },
-    lupe: function () { return [['lupe', 'Sumiu. Nem uma foto. Querido, esta ilha não merece você.', 'happy'], ['lupe', 'Algo pelo transtorno. E se alguém perguntar — você nunca me viu.', 'smug']]; },
-    walt: function () { return [['walt', 'Cada centavo? Deixa eu contar. ... Cada centavo.', 'surprised'], ['walt', 'Tava atrás desse cara desde a primavera. Sua parte — e mais um pouco.', 'happy']]; }
+    tito: function () { return [['tito', 'My bike! Not a scratch on her — well, hardly.', 'happy'], ['you', 'That creep won\'t be taking anything else today.', 'smug'], ['tito', 'You\'re the best, man. Here — and I\'m buying a better lock.']]; },
+    rosa: function () { return [['rosa', 'Biscuit! Oh, you naughty, naughty boy.', 'happy'], ['rosa', 'Thank you, dear. No, I insist — he\'d have been halfway to the harbour by now.', 'warm']]; },
+    vince: function () { return [['vince', 'Clean as a whistle. You drive like you were born behind the wheel.', 'happy'], ['you', 'Just don\'t ask me again.', 'stern'], ['vince', 'Your cut. Same time next year?', 'smug']]; },
+    marco: function () { return [['marco', 'There she is. Gina, you look — wow.', 'surprised'], ['marco', 'And you: not a scratch, right on time. I owe you one, friend.', 'happy']]; },
+    nina: function () { return [['nina', 'I\'m looking at it now — the whole tower, the light just right.', 'happy'], ['nina', 'That\'s the cover. The money\'s yours. If you ever want a job, call the magazine.']]; },
+    sal: function () { return [['sal', 'Look — there! Just over the ridge. Forty years.', 'happy'], ['you', 'I see it.', 'warm'], ['sal', 'Thank you, my friend. Thank you.', 'warm']]; },
+    cookie: function () { return [['cookie', 'Still frozen! Listen to them — a beach full of happy kids.', 'happy'], ['cookie', 'You\'re a hero to every one of them. Here — and a cone on me.']]; },
+    gus: function () { return [['gus', 'You brought him back! Soaked through and grinning like an idiot.', 'happy'], ['gus', 'Thank you. I\'m keeping the dinghy keys myself from now on.']]; },
+    lupe: function () { return [['lupe', 'Gone. Not a single picture. Darling, you\'re wasted on this island.', 'happy'], ['lupe', 'Something for your trouble. And if anybody asks — you never saw me.', 'smug']]; },
+    walt: function () { return [['walt', 'Every cent? Let me count it. ... Every cent.', 'surprised'], ['walt', 'Been after that fella since spring. Your share — and then some.', 'happy']]; }
   };
   // and then they go about their business
   var AFTER = {
@@ -390,10 +390,10 @@ GAME.strangers = (function () {
       face: d.id,
       say: d.ask,
       top: true,
-      escSays: d.story ? 'para dizer que ainda não' : 'para seguir em frente',
+      escSays: d.story ? 'for not yet' : 'to walk on',
       list: [
-        { label: d.yes || '✓ EU FAÇO', fn: function () { GAME.lola.close(); begin(q); } },
-        { label: d.no || '✗ AGORA NÃO', fn: function () { GAME.lola.close(); } }
+        { label: d.yes || '✓ I\'LL DO IT', fn: function () { GAME.lola.close(); begin(q); } },
+        { label: d.no || '✗ NOT RIGHT NOW', fn: function () { GAME.lola.close(); } }
       ]
     });
   }
@@ -403,8 +403,8 @@ GAME.strangers = (function () {
   // the story's, along with the rest of the story
   function countFavour(d, what) {
     if (!GAME.track) return;
-    if (d.story) GAME.track('story-' + what + '-' + d.story, 'História ' + what + ': ' + d.title);
-    else GAME.track('stranger-' + what + '-' + d.id, 'Favor ' + what + ': ' + d.who + ', ' + d.title);
+    if (d.story) GAME.track('story-' + what + '-' + d.story, 'Story ' + what + ': ' + d.title);
+    else GAME.track('stranger-' + what + '-' + d.id, 'Favour ' + what + ': ' + d.who + ', ' + d.title);
   }
   function begin(q) {
     var d = q.def;
@@ -444,7 +444,7 @@ GAME.strangers = (function () {
     GAME.hud.missionTimer && GAME.hud.missionTimer(null);
     if (d.finale) { d.finale(j, function () { paid(j, line); }); return; }
     var set = PHONE[d.id] ? null : d.id === 'gus' ? spotSet(j.who.at.x, j.who.at.z) : 'here';
-    var ls = THANKS[d.id] ? THANKS[d.id](j, line) : [[d.id, 'Obrigado.']];
+    var ls = THANKS[d.id] ? THANKS[d.id](j, line) : [[d.id, 'Thank you.']];
     face(d.id, set, ls, function () { paid(j, line); }, PHONE[d.id] ? [] : [j.who.ped, j.who.mark]);
   }
   function paid(j, line) {
@@ -468,7 +468,7 @@ GAME.strangers = (function () {
     GAME.addCash(d.pay);
     GAME.audio.sting('win');
     if (GAME.haptics && GAME.haptics.win) GAME.haptics.win();
-    say('FAVOR CONCLUÍDO — ' + d.title + '  +$' + d.pay + (line ? '  ·  ' + line : '') + '  ·  estranhos ' + doneCount() + ' de ' + reachable(), 5);
+    say('FAVOUR DONE — ' + d.title + '  +$' + d.pay + (line ? '  ·  ' + line : '') + '  ·  strangers ' + doneCount() + ' of ' + reachable(), 5);
     if (GAME.track) GAME.track('stranger-done');
     countFavour(d, 'done');
     GAME.save();
@@ -490,7 +490,7 @@ GAME.strangers = (function () {
     if (j.away) j.who.hold = true;
     countFavour(j.def, 'failed');
     GAME.audio.sting('wasted');
-    say(j.def.story ? j.def.title + ' — ' + reason + '  ·  ela vai estar do lado de fora do depósito de novo, das uma às cinco' : 'FAVOR FALHOU — ' + reason + '  ·  eles podem perguntar de novo', 4);
+    say(j.def.story ? j.def.title + ' — ' + reason + '  ·  she\'ll be outside the lock-up again, one till five' : 'FAVOUR FAILED — ' + reason + '  ·  they may ask again', 4);
     var q = job.who;
     tidy();
     if (q) q.asked = true;   // (not again until you have walked off and come back)
@@ -498,7 +498,7 @@ GAME.strangers = (function () {
   function abandon() {
     if (!job) return false;
     abandonAsk = 0;
-    fail('você foi embora');
+    fail('you walked away from it');
     return true;
   }
 
@@ -529,7 +529,7 @@ GAME.strangers = (function () {
   function ferryBegin(j, o) {
     j.ferry = o;
     j.phase = 'car';
-    objective(inLand() ? o.needCar.replace(/^Pegue um carro — /, '') : o.needCar);
+    objective(inLand() ? o.needCar.replace(/^Get a car — /, '') : o.needCar);
   }
   function ferryAboard(j) {
     var o = j.ferry, to = o.to();
@@ -566,11 +566,11 @@ GAME.strangers = (function () {
   var GATE = { x: -160, z: 396 };
   function rayBegin(j) {
     ferryBegin(j, { to: function () { return GATE; },
-      needCar: 'Pegue um carro — o Ray vai com você.',
-      aboard: 'O Ray entra com sua mala de amostras. "O aeroporto — pisa fundo!"',
-      go: 'Leve o Ray ao portão do aeroporto antes do voo.',
-      left: 'O Ray pegou um táxi.', wreck: 'O Ray não entra em mais um carro acidentado com você.',
-      late: 'Ele perdeu o voo.', there: 'O Ray corre pro portão, mala e tudo.' });
+      needCar: 'Get a car — Ray is coming with you.',
+      aboard: 'Ray piles in with his sample case. "The airport — step on it!"',
+      go: 'Get Ray to the airport gate before his flight goes.',
+      left: 'Ray grabbed a cab.', wreck: 'Ray is not getting in another wreck with you.',
+      late: 'He missed his flight.', there: 'Ray runs for the gate, case and all.' });
   }
   function rayStep(j, dt) { ferryStep(j, dt); }
 
@@ -578,11 +578,11 @@ GAME.strangers = (function () {
   function obsGate() { var O = GAME.city.islaPois.observatory, rp = GAME.city.nearestRoadPoint(O.x, O.z); return { x: rp.x, z: rp.z }; }
   function salBegin(j) {
     ferryBegin(j, { to: obsGate, pace: 11,
-      needCar: 'Pegue um carro — o Sal vai subir a colina com você.',
-      aboard: 'O Sal se dobra pra entrar com o estojo do telescópio. "Pra cima! Pra cima da colina!"',
-      go: 'Leve o Sal ao observatório antes que o cometa se ponha.',
-      left: 'O Sal para um caminhão de fazenda.', wreck: 'O Sal vai a pé. "Quarenta anos. Posso esperar o próximo."',
-      late: 'O cometa se pôs. O Sal diz que tudo bem. Não está.', there: 'O Sal atravessa a porta antes de você parar. "Obrigado, obrigado!"' });
+      needCar: 'Get a car — Sal is coming up the hill with you.',
+      aboard: 'Sal folds himself in with a telescope case. "Up! Up the hill!"',
+      go: 'Get Sal up to the observatory before the comet sets.',
+      left: 'Sal flags down a farm truck.', wreck: 'Sal walks. "Forty years. I can wait for the next one."',
+      late: 'The comet has set. Sal says it\'s fine. It isn\'t.', there: 'Sal is through the door before you stop. "Thank you, thank you!"' });
   }
   function salStep(j, dt) { ferryStep(j, dt); }
 
@@ -590,12 +590,12 @@ GAME.strangers = (function () {
   function coveKiosk() { var V = GAME.city.islaPois.cove, rp = GAME.city.nearestRoadPoint(V.x, V.z); return { x: rp.x, z: rp.z }; }
   function cookieBegin(j) {
     ferryBegin(j, { to: coveKiosk, pace: 12, fragile: 0.2,
-      needCar: 'Pegue um carro — a Cookie vai carregar o cooler.',
-      aboard: 'A Cookie enfia o cooler no carro. "Dirija suave. Tá derretendo agora mesmo."',
-      go: 'Leve o cooler até a enseada antes que derreta — e sem sacudir.',
-      left: 'A Cookie pega um caminhão de frutas.', wreck: 'O cooler virou por todo lado. O sorvete também.',
-      broke: 'Você sacudiu demais. Virou sopa.', late: 'Tarde demais. Virou sopa.',
-      there: 'Uma praia cheia de crianças aplaude o cooler chegando.' });
+      needCar: 'Get a car — Cookie will load the cooler.',
+      aboard: 'Cookie wedges the cooler in. "Smooth driving. It\'s melting as we speak."',
+      go: 'Get the cooler to the cove before it melts — and don\'t knock it about.',
+      left: 'Cookie hails a fruit lorry.', wreck: 'The cooler is everywhere. So is the ice cream.',
+      broke: 'You knocked it about. It\'s soup.', late: 'Too late. It\'s soup.',
+      there: 'A beach full of kids cheers the cooler in.' });
   }
   function cookieStep(j, dt) { ferryStep(j, dt); }
 
@@ -635,11 +635,11 @@ GAME.strangers = (function () {
   function lighthouseRoad() { var L = GAME.city.islaPois.lighthouse, rp = GAME.city.nearestRoadPoint(L.x, L.z); return { x: rp.x, z: rp.z }; }
   function lolaBegin(j) {
     ferryBegin(j, { to: lighthouseRoad, pace: 12, sunset: 19.5,
-      needCar: 'Pegue um carro — a Lola vai com você. Um carro bom.',
-      aboard: 'A Lola entra e tira os sapatos. "O alfinete no meu mapa. Dirija."',
-      go: 'Leve a Lola ao farol da Isla Verde antes do sol se pôr.',
-      left: 'A Lola pega um táxi pra casa. "Então amanhã."', wreck: 'A Lola sai do carro batido. "Amanhã. Um que tenha todas as portas."',
-      late: 'O sol já foi. "Amanhã", ela diz. "No mesmo horário."', there: '' });
+      needCar: 'Get a car — a nice one. Lola is coming with you.',
+      aboard: 'Lola gets in and kicks off her shoes. "The pin on my map. Drive."',
+      go: 'Get Lola to the lighthouse on Isla Verde before the sun goes down.',
+      left: 'Lola takes a cab home. "Tomorrow, then."', wreck: 'Lola climbs out of the wreck. "Tomorrow. Something with all its doors."',
+      late: 'The sun\'s gone. "Tomorrow," she says. "Same time."', there: '' });
   }
   function lolaStep(j, dt) { ferryStep(j, dt); }
   // the sun, low over the water out there: a glow on the horizon and its
@@ -705,18 +705,18 @@ GAME.strangers = (function () {
     var set = function () { return { x: v.x, z: v.z, nx: -v.fx, nz: -v.fz }; };
     var ok = GAME.scenes.play({ id: 'after-hours', shots: [
       { set: set, cast: ['lola', 'you'], delay: 0.8, lines: [
-        ['lola', 'Então é isso que se vê daqui.', 'happy'],
-        ['you', 'Valeu o alfinete?', 'warm'],
-        ['lola', 'Pergunta quando o sol se pôr.', 'smug'],
-        ['lola', 'A Señora te perguntou uma vez do que você tava fugindo. Você nunca contou pra ela.', 'warm'],
-        ['lola', 'Me conta.', 'worried']] },
+        ['lola', 'So this is what it looks like from here.', 'happy'],
+        ['you', 'Worth the pin?', 'warm'],
+        ['lola', 'Ask me when the sun\'s down.', 'smug'],
+        ['lola', 'The Señora asked you once what you were running from. You never told her.', 'warm'],
+        ['lola', 'Tell me.', 'worried']] },
       { set: set, cast: ['lola', 'you'], minT: 6.4, act: confess(), moods: { you: 'sad', lola: 'worried' }, lines: [['you', '…']] },
       { set: set, cast: ['lola', 'you'], fadeOut: 1.1, lines: [
-        ['lola', 'Ah.', 'surprised'],
-        ['lola', '…Essa foi uma surpresa.', 'surprised'],
-        ['lola', 'Mas seja o que for — eu sempre tô com você.', 'warm', { you: 'shy' }]] },
+        ['lola', 'Oh.', 'surprised'],
+        ['lola', '…That was a bit of a surprise.', 'surprised'],
+        ['lola', 'But whatever the case is — I\'m always with you.', 'warm', { you: 'shy' }]] },
       { set: set, cast: ['you', 'lola'], side: { fx: v.fx, fz: v.fz }, hands: true, moods: { you: 'happy' }, props: sunset(v), view: drift(v), delay: 4.5, minT: 8,
-        lines: [['lola', 'Me leva pra casa pelo caminho mais longo.', 'happy']] }
+        lines: [['lola', 'Drive me home the long way.', 'happy']] }
     ] }, function () { then(); });
     if (!ok) then();
   }
@@ -726,66 +726,66 @@ GAME.strangers = (function () {
     var at = j.who.at, rp = roadAway(at, 35, 70);
     // (a junction, not mid-block: making for a node, a driver gets there)
     var far = roadAway(at, 520, 720), to = far ? GAME.city.nearestNode(far.x, far.z) : null;
-    if (!rp || !to) return fail('Ele não aparece em lugar nenhum.');
+    if (!rp || !to) return fail('He is nowhere to be seen.');
     var car = GAME.vehicles.spawnCar('sedan', rp.x, rp.z, roadHeading(rp), { occupied: 'ai', mission: true, color: 0xf0f0f4,
       ai: { mode: 'traffic', desired: 0.01, laneX: 0, laneZ: 0, toward: { x: to.x, z: to.z } } });
-    if (!car) return fail('Ele não aparece em lugar nenhum.');
+    if (!car) return fail('He is nowhere to be seen.');
     j.husband = car; j.dest = to; j.bits.push({ kind: 'car', o: car });
     j.phase = 'car';
-    objective(inLand() ? 'Siga o carro branco — não muito perto.' : 'Pegue um carro — ele tá prestes a sair.');
+    objective(inLand() ? 'Follow the white car — not too close.' : 'Get a car — he is about to pull out.');
   }
   function daniStep(j, dt) {
     var h = j.husband, car = P().inCar ? P().car : null;
-    if (!h || h.gone || h.dead) return fail('Alguma coisa aconteceu com o carro dele. A Dani não paga por isso.');
+    if (!h || h.gone || h.dead) return fail('Something happened to his car. Dani is not paying for that.');
     if (j.phase === 'car') {
       target(h.pos.x, h.pos.z);
-      if (car && !car.dead) { j.phase = 'tail'; h.ai.desired = 11; objective('Siga o carro branco — não muito perto.'); }
+      if (car && !car.dead) { j.phase = 'tail'; h.ai.desired = 11; objective('Follow the white car — not too close.'); }
       return;
     }
     j.t += dt;
     target(null);
-    if (!car || car.dead) { j.outT = (j.outT || 0) + dt; if (j.outT > 8) return fail('Você perdeu ele.'); }
+    if (!car || car.dead) { j.outT = (j.outT || 0) + dt; if (j.outT > 8) return fail('You lost him.'); }
     else j.outT = 0;
     var at = car ? car.pos : P().pos, d = dist(at, h.pos.x, h.pos.z);
-    if (d < 14) { j.closeT = (j.closeT || 0) + dt; if (j.closeT > 3) return fail('Ele te viu. A Dani nunca vai deixar isso passar.'); }
+    if (d < 14) { j.closeT = (j.closeT || 0) + dt; if (j.closeT > 3) return fail('He saw you. Dani will never hear the end of it.'); }
     else j.closeT = Math.max(0, (j.closeT || 0) - dt);
-    if (d > 110) { j.farT = (j.farT || 0) + dt; if (j.farT > 5) return fail('Você perdeu ele.'); }
+    if (d > 110) { j.farT = (j.farT || 0) + dt; if (j.farT > 5) return fail('You lost him.'); }
     else j.farT = 0;
-    if (GAME.frame % 20 === 0) objective(d < 18 ? 'Muito perto — recue!' : d > 80 ? 'Você tá perdendo ele…' : 'Siga o carro branco — não muito perto.');
+    if (GAME.frame % 20 === 0) objective(d < 18 ? 'Too close — drop back!' : d > 80 ? 'You are losing him…' : 'Follow the white car — not too close.');
     // he gets where he is going, or goes nowhere in particular for long enough
     if (dist(h.pos, j.dest.x, j.dest.z) < 25) {
       h.ai.desired = 0.01;
       j.parkedT = (j.parkedT || 0) + dt;
-      if (j.parkedT > 2) win('Um motel. Claro que é um motel.');
-    } else if (j.t > 150) win('Ele só deu voltas. A Dani ficou aliviada — pelo menos ela acha.');
+      if (j.parkedT > 2) win('A motel. Of course it is a motel.');
+    } else if (j.t > 150) win('He only drove round in circles. Dani is relieved — she thinks.');
   }
 
   // ---------- TITO: the stolen bike ----------
   function titoBegin(j) {
     var at = j.who.at, rp = roadAway(at, 45, 80), to = roadAway(at, 500, 700);
-    if (!rp || !to) return fail('O ladrão já sumiu faz tempo.');
+    if (!rp || !to) return fail('The thief is long gone.');
     var bike = GAME.vehicles.spawnCar('motorcycle', rp.x, rp.z, roadHeading(rp), { occupied: 'ai', mission: true, color: 0xe83838,
       ai: { mode: 'traffic', desired: 14, laneX: 0, laneZ: 0, reckless: true, toward: { x: to.x, z: to.z } } });
-    if (!bike) return fail('O ladrão já sumiu faz tempo.');
+    if (!bike) return fail('The thief is long gone.');
     bike.outlaw = true;
     j.bike = bike; j.bits.push({ kind: 'car', o: bike });
     j.phase = 'chase';
-    objective('Tire a bicicleta vermelha do Tito do ladrão.');
+    objective('Get Tito\'s red bike back off the thief.');
   }
   function titoStep(j) {
     var b = j.bike, p = P();
-    if (!b || b.gone) return fail('O ladrão escapou limpo.');
-    if (b.dead) return fail('A bicicleta acabou batida.');
+    if (!b || b.gone) return fail('The thief got clean away.');
+    if (b.dead) return fail('The bike is wrecked.');
     if (j.phase === 'chase') {
       target(b.pos.x, b.pos.z);
-      if (b.occupied !== 'ai') { j.phase = 'back'; objective('Leve a bike de volta pro Tito.'); say('Ele caiu da bike! Agora leva ela de volta pro Tito.', 2.5); }
-      else if (U.dist2(b.pos.x, b.pos.z, GAME.focus().x, GAME.focus().z) > 320 * 320) return fail('O ladrão escapou limpo.');
+      if (b.occupied !== 'ai') { j.phase = 'back'; objective('Ride the bike back to Tito.'); say('He\'s off it! Now get it back to Tito.', 2.5); }
+      else if (U.dist2(b.pos.x, b.pos.z, GAME.focus().x, GAME.focus().z) > 320 * 320) return fail('The thief got clean away.');
       return;
     }
     var at = j.who.at;
     if (p.inCar && p.car === b) {
       target(at.x, at.z);
-      if (dist(b.pos, at.x, at.z) < 9) win('O sorriso do Tito é do tamanho da baía.');
+      if (dist(b.pos, at.x, at.z) < 9) win('Tito\'s grin is the size of the bay.');
     } else target(b.pos.x, b.pos.z);
   }
 
@@ -813,7 +813,7 @@ GAME.strangers = (function () {
   }
   function rosaBegin(j) {
     var at = j.who.at, rp = roadAway(at, 110, 180);
-    if (!rp) return fail('O Biscuit não tá em lugar nenhum.');
+    if (!rp) return fail('Biscuit is nowhere about.');
     var spot = pavement(rp.x, rp.z);
     var dog = dogMesh();
     dog.position.set(spot.x, GAME.city.groundY(spot.x, spot.z), spot.z);
@@ -821,7 +821,7 @@ GAME.strangers = (function () {
     var a = Math.random() * Math.PI * 2, r = U.randRange(Math.random, 8, 26);
     j.area = [spot.x + Math.cos(a) * r, spot.z + Math.sin(a) * r];
     j.phase = 'find'; j.wagT = 0;
-    objective('Ache o Biscuit — perto do ponto marcado. Vá até ele a pé.');
+    objective('Find Biscuit — somewhere round the marked spot. Walk up to him.');
     target(j.area[0], j.area[1]);
   }
   function rosaStep(j, dt) {
@@ -833,13 +833,13 @@ GAME.strangers = (function () {
       if (j.wagT <= 0) { j.wagT = U.randRange(Math.random, 1.5, 3.5); var a = Math.random() * Math.PI * 2; j.sniff = [j.home.x + Math.cos(a) * 4, j.home.z + Math.sin(a) * 4]; }
       if (j.sniff) { tx = j.sniff[0]; tz = j.sniff[1]; run = 1.4; }
       if (!p.inCar && dist(p.pos, dp.x, dp.z) < 5) {
-        j.phase = 'home'; say('O Biscuit abana o rabo inteiro e sai trotando atrás de você.', 3);
-        objective('Leve o Biscuit de volta pra Sra. Albescu.');
+        j.phase = 'home'; say('Biscuit wags his whole back end and trots after you.', 3);
+        objective('Walk Biscuit home to Mrs. Albescu.');
         target(at.x, at.z);
       }
     } else {
       if (p.inCar) {
-        if (!j.toldCar) { j.toldCar = true; say('O Biscuit não entra no carro — leve ele a pé.', 3); }
+        if (!j.toldCar) { j.toldCar = true; say('Biscuit won\'t get in a car — walk him home.', 3); }
       } else {
         // at your heel, a couple of metres back
         var bx = p.pos.x - Math.sin(p.heading) * 1.6, bz = p.pos.z - Math.cos(p.heading) * 1.6;
@@ -858,7 +858,7 @@ GAME.strangers = (function () {
           }
         } else j.stuckT = 0;
       }
-      if (dist(dp, at.x, at.z) < 6) return win('"Biscuit!" Ele lambe o rosto dela inteiro.');
+      if (dist(dp, at.x, at.z) < 6) return win('"Biscuit!" He licks her face all over.');
     }
     var dx = tx - dp.x, dz = tz - dp.z, dd = Math.sqrt(dx * dx + dz * dz);
     var legs = dog.userData.legs;
@@ -878,10 +878,10 @@ GAME.strangers = (function () {
   // ---------- VINCE: the no-show ----------
   function vinceBegin(j) {
     var at = j.who.at, bank = roadAway(at, 150, 240), lock = roadAway(at, 420, 620);
-    if (!bank || !lock) return fail('O serviço foi cancelado.');
+    if (!bank || !lock) return fail('The job is off.');
     j.bank = bank; j.lock = lock;
     j.phase = 'car';
-    objective(vinceCar() ? 'Encoste ao lado do Vince e deixe eles entrarem.' : 'Pegue um carro — quatro portas, nada de duas rodas.');
+    objective(vinceCar() ? 'Pull up by Vince and let them in.' : 'Get a car — four doors, nothing on two wheels.');
   }
   // his two friends were only ever words — "Vince and two friends climb in"
   // — with nobody there: they step out from behind him to get in
@@ -902,50 +902,50 @@ GAME.strangers = (function () {
   function vinceCar() { var c = inLand(); return c && !c.spec.bike ? c : null; }
   function vinceGo(j) {
     takeIn(j.who); j.away = true;
-    say('Eles entram, mala e tudo. "O banco. Devagar e sem alarde."', 3);
+    say('In they get, holdall and all. "The bank. Nice and easy."', 3);
     j.phase = 'bank';
-    objective('Dirija até o banco e pare do lado de fora.');
+    objective('Drive to the bank and stop outside.');
     target(j.bank.x, j.bank.z);
   }
   function vinceStep(j, dt) {
     var car = vinceCar();
     if (j.phase === 'car') {
-      if (boardNear(car, j.who.ped)) boardStart(j, vinceCrew(j), car, 3.4, vinceGo, 'O serviço foi cancelado — alguém caiu.');
+      if (boardNear(car, j.who.ped)) boardStart(j, vinceCrew(j), car, 3.4, vinceGo, 'The job is off — somebody is down.');
       else if (car && !j.who.ped && dist(car.pos, j.who.at.x, j.who.at.z) < 30) vinceGo(j);
       else target(j.who.at.x, j.who.at.z);
       return;
     }
-    if (!car) { j.outT = (j.outT || 0) + dt; if (j.outT > 4) return fail('A turma sai correndo a pé. Sem motorista, sem parte.'); }
+    if (!car) { j.outT = (j.outT || 0) + dt; if (j.outT > 4) return fail('The crew bolts on foot. No driver, no cut.'); }
     else j.outT = 0;
     if (!car) return;
     if (j.phase === 'bank') {
       if (dist(car.pos, j.bank.x, j.bank.z) < 10 && Math.abs(car.speed) < 2) {
         j.phase = 'wait'; j.waitT = 8;
         target(null);
-        objective('Deixe o motor ligado…');
-        say('Eles entraram. Não desliga o motor.', 2.5);
+        objective('Keep the engine running…');
+        say('They\'re in. Keep it running.', 2.5);
       }
       return;
     }
     if (j.phase === 'wait') {
       j.waitT -= dt;
       GAME.hud.missionTimer(j.waitT, false);
-      if (dist(car.pos, j.bank.x, j.bank.z) > 25) return fail('Você deixou eles pra trás. Eles não vão esquecer.');
+      if (dist(car.pos, j.bank.x, j.bank.z) > 25) return fail('You left them behind. They will remember that.');
       if (j.waitT <= 0) {
         j.phase = 'run';
         GAME.police.setWanted(Math.max(GAME.police.wanted, 3));
-        say('"VAI! VAI! VAI!" — o alarme toca na rua inteira.', 3);
-        objective('Despiste a polícia e leve eles ao depósito.');
+        say('"GO! GO! GO!" — the alarm is ringing down the street.', 3);
+        objective('Lose the heat, then get them to the lock-up.');
         target(j.lock.x, j.lock.z);
       }
       return;
     }
     // the getaway
     var hot = GAME.police.wanted > 0;
-    if (GAME.frame % 20 === 0) objective(hot ? 'Despiste a polícia e leve eles ao depósito.' : 'Limpo. Agora o depósito.');
+    if (GAME.frame % 20 === 0) objective(hot ? 'Lose the heat, then get them to the lock-up.' : 'Clean. Now the lock-up.');
     if (dist(car.pos, j.lock.x, j.lock.z) < 12) {
-      if (hot) { if (!j.toldHot) { j.toldHot = true; say('Com a polícia no nosso encalço, não! Despiste eles primeiro.', 2.5); } }
-      else win('O Vince conta sua parte. "Ano que vem, mesmo horário?"');
+      if (hot) { if (!j.toldHot) { j.toldHot = true; say('Not with the cops on us! Lose them first.', 2.5); } }
+      else win('Vince counts out your cut. "Same time next year?"');
     }
   }
 
@@ -958,7 +958,7 @@ GAME.strangers = (function () {
     // Marco — he stands ninety metres from it, and a spot a couple of hundred
     // metres from him could be a minute's walk from the door
     var her = roadAway(CASINO, 520, 700);
-    if (!her) return fail('Ela cancelou.');
+    if (!her) return fail('She cancelled.');
     j.her = pavement(her.x, her.z);
     var gina = GAME.peds.spawnPed(j.her.x, j.her.z, { look: GINA });
     if (gina) { gina.jobPed = true; gina.state = 'wait'; gina.speed = 0; j.gina = gina; j.bits.push({ kind: 'ped', o: gina }); }
@@ -967,35 +967,35 @@ GAME.strangers = (function () {
   }
   function marcoNext(j) {
     if (j.phase === 'car' && marcoCar()) j.phase = 'pick';
-    if (j.phase === 'car') { objective('Ache algo com classe — uma limusine ou um esportivo.'); target(null); }
-    else if (j.phase === 'pick') { objective('Busque a Gina.'); target(j.her.x, j.her.z); }
+    if (j.phase === 'car') { objective('Find something classy — a limo or a sports car.'); target(null); }
+    else if (j.phase === 'pick') { objective('Pick up Gina.'); target(j.her.x, j.her.z); }
   }
   function marcoStep(j, dt) {
     var car = marcoCar();
     if (j.phase === 'car' || j.phase === 'pick') {
       // shot where she waited: there is no date, and no body sliding in
-      if (j.gina && (j.gina.dead || j.gina.gone)) { j.gina = null; return fail('A Gina não vem. Nunca mais.'); }
+      if (j.gina && (j.gina.dead || j.gina.gone)) { j.gina = null; return fail('Gina is not coming. Not ever.'); }
       var was = j.phase;
       j.phase = car ? 'pick' : 'car';
       if (j.phase !== was) marcoNext(j);
       var aboard = function () {
         j.gina = null;
         j.phase = 'drive'; j.hp0 = car.hp; j.car = car; j.heat0 = GAME.police.wanted;
-        say('A Gina entra. "O Marco mandou um carro? Com classe."', 3);
-        objective('Leve a Gina ao cassino — sem solavancos.');
+        say('Gina slides in. "Marco sent a car? Classy."', 3);
+        objective('Get Gina to the casino — smoothly.');
         target(CASINO.x, CASINO.z);
       };
       // she walks over, in those heels, and gets in
       if (j.gina && boardNear(car, j.gina)) {
-        if (j.phase === 'pick') { boardStart(j, [j.gina], car, 2.6, aboard, 'A Gina não vem. Nunca mais.'); objective('A Gina tá vindo.'); }
+        if (j.phase === 'pick') { boardStart(j, [j.gina], car, 2.6, aboard, 'Gina is not coming. Not ever.'); objective('Gina is coming over.'); }
       } else if (!j.gina && car && dist(car.pos, j.her.x, j.her.z) < 9 && Math.abs(car.speed) < 2) aboard();
       return;
     }
     var c = P().inCar ? P().car : null;
-    if (c !== j.car) return fail('A Gina não vai andar nenhum passo com esses saltos.');
-    if (c.dead || c.hp < j.hp0 - c.spec.hp * 0.15) return fail('Ela já aguentou sua direção e desce.');
-    if (GAME.police.wanted > j.heat0) return fail('Polícia? Num primeiro encontro? Ela desce no semáforo.');
-    if (dist(c.pos, CASINO.x, CASINO.z) < 12 && Math.abs(c.speed) < 3) win('Ela tá sorrindo. O Marco te deve uma.');
+    if (c !== j.car) return fail('Gina is not walking anywhere in those heels.');
+    if (c.dead || c.hp < j.hp0 - c.spec.hp * 0.15) return fail('She has had enough of your driving and gets out.');
+    if (GAME.police.wanted > j.heat0) return fail('Cops? On a first date? She gets out at the lights.');
+    if (dist(c.pos, CASINO.x, CASINO.z) < 12 && Math.abs(c.speed) < 3) win('She\'s smiling. Marco owes you.');
   }
 
   // ---------- NINA: the lighthouse, in the frame ----------
@@ -1006,7 +1006,7 @@ GAME.strangers = (function () {
     j.tower = { x: L.x, z: L.z, y: GAME.city.groundY(L.x, L.z) + 8 };
     j.snap0 = GAME.photo ? GAME.photo.lastSnap : 0;
     j.phase = 'shoot';
-    objective('Tire uma foto com o farol na cena (' + (GAME.isTouch ? '📷' : GAME.controls ? GAME.controls.label('KeyC') : 'C') + ') — de perto o suficiente para valer.');
+    objective('Take a photo with the lighthouse in it (' + (GAME.isTouch ? '📷' : GAME.controls ? GAME.controls.label('KeyC') : 'C') + ') — from close enough to count.');
     target(L.x, L.z);
   }
   function ninaStep(j) {
@@ -1014,13 +1014,13 @@ GAME.strangers = (function () {
     if (snap === j.snap0) return;
     j.snap0 = snap;
     var t = j.tower, f = GAME.focus(), d = dist(f, t.x, t.z);
-    if (d > 170) { say('Muito longe — ela quer a torre, não um pontinho.', 2.5); return; }
+    if (d > 170) { say('Too far — she wants the tower, not a speck.', 2.5); return; }
     // (looked at a few metres in front of it: a line to its middle runs
     // into the tower itself, which hides nothing)
     var cam = GAME.cameraObj.position, cd = Math.max(1, dist(cam, t.x, t.z));
     var ax = t.x + (cam.x - t.x) / cd * 7, az = t.z + (cam.z - t.z) / cd * 7;
-    if (!GAME.inPlainView(ax, t.y, az)) { say('Sem farol nessa. Tenta de novo.', 2.5); return; }
-    win('"Essa é a capa", diz a Nina.');
+    if (!GAME.inPlainView(ax, t.y, az)) { say('No lighthouse in that one. Try again.', 2.5); return; }
+    win('"That\'s the cover," says Nina.');
   }
 
   // ---------- GUS: his brother, adrift ----------
@@ -1032,19 +1032,19 @@ GAME.strangers = (function () {
       var x = M.x + Math.cos(a) * r, z = M.z + Math.sin(a) * r;
       if (SL && SL.roomy(x, z, 14)) spot = { x: x, z: z };
     }
-    if (!spot) return fail('A guarda-vidas chegou primeiro.');
+    if (!spot) return fail('The coastguard got to him first.');
     var dinghy = GAME.vehicles.spawnCar('boat', spot.x, spot.z, Math.random() * 6.28, { occupied: 'ai', mission: true, color: 0x2a2e3a, ai: { mode: 'parked' } });
-    if (!dinghy) return fail('A guarda-vidas chegou primeiro.');
+    if (!dinghy) return fail('The coastguard got to him first.');
     dinghy.pos.y = GAME.city.seaY(spot.x, spot.z);
     j.dinghy = dinghy; j.bits.push({ kind: 'car', o: dinghy });
     j.home = { x: M.x, z: M.z };
     j.phase = 'out';
-    objective('Pegue um barco e vá até o bote.');
+    objective('Take a boat and get out to the dinghy.');
     target(spot.x, spot.z);
   }
   function gusStep(j) {
     var p = P(), boat = p.inCar && p.car && p.car.spec.boat ? p.car : null, dg = j.dinghy;
-    if (!dg || dg.gone) return fail('O bote afundou.');
+    if (!dg || dg.gone) return fail('The dinghy has gone under.');
     if (j.phase === 'out') {
       target(dg.pos.x, dg.pos.z);
       if (boat && dist(boat.pos, dg.pos.x, dg.pos.z) < 12) {
@@ -1052,13 +1052,13 @@ GAME.strangers = (function () {
         if (dg.riderMesh) { dg.mesh.remove(dg.riderMesh); disposeTree(dg.riderMesh); dg.riderMesh = null; }
         dg.occupied = null; dg.ai = null;
         j.phase = 'back';
-        say('Ele passa pra dentro, encharcado. "Achei que era fim de linha."', 3);
-        objective('Traga ele de volta pra marina.');
+        say('He scrambles across, soaked. "Thought I was a goner."', 3);
+        objective('Bring him back in to the marina.');
         target(j.home.x, j.home.z);
       }
       return;
     }
-    if (boat && dist(boat.pos, j.home.x, j.home.z) < 45) win('O Gus abraça o irmão e depois dá um tapa na orelha dele.');
+    if (boat && dist(boat.pos, j.home.x, j.home.z) < 45) win('Gus hugs his brother, then cuffs him round the ear.');
   }
 
   // ---------- LUPE: no pictures ----------
@@ -1066,7 +1066,7 @@ GAME.strangers = (function () {
   // enough and he has lost you; let him sit beside you and he has his shot.
   function lupeBegin(j) {
     j.phase = 'car';
-    objective(inLand() ? 'A Lupe vai com você.' : 'Pegue um carro — a Lupe vai com você.');
+    objective(inLand() ? 'Lupe is coming with you.' : 'Get a car — Lupe is coming with you.');
   }
   function lupeGo(j) {
     var car = inLand(), C = GAME.city;
@@ -1075,24 +1075,24 @@ GAME.strangers = (function () {
     var rp = C.nearestRoadPoint(car.pos.x - fx * 45, car.pos.z - fz * 45);
     var pap = GAME.vehicles.spawnCar('motorcycle', rp.x, rp.z, car.heading, { occupied: 'ai', mission: true, color: 0xf0f0f4,
       ai: { mode: 'traffic', desired: 21, laneX: 0, laneZ: 0, reckless: true, follow: car } });
-    if (!pap) return fail('Ele sumiu. A Lupe quase ficou decepcionada.');
+    if (!pap) return fail('He has gone. Lupe is almost disappointed.');
     j.pap = pap; j.bits.push({ kind: 'car', o: pap });
     j.phase = 'lose'; j.timer = 120; j.awayT = 0; j.closeT = 0;
-    say('A Lupe se encolhe atrás dos óculos escuros. "Ele — na motoneta. Perde ele."', 3);
-    objective('Perde o fotógrafo.');
+    say('Lupe ducks in behind her sunglasses. "Him — on the moped. Lose him."', 3);
+    objective('Lose the photographer.');
     target(null);
   }
   function lupeStep(j, dt) {
     var car = inLand();
     if (j.phase === 'car') {
-      if (boardNear(car, j.who.ped)) boardStart(j, [j.who.ped], car, 3.2, lupeGo, 'A Lupe caiu. Essa foto vai sair em todo jornal.');
+      if (boardNear(car, j.who.ped)) boardStart(j, [j.who.ped], car, 3.2, lupeGo, 'Lupe is down. That picture will be in every paper.');
       else if (car && !j.who.ped && dist(car.pos, j.who.at.x, j.who.at.z) < 30) lupeGo(j);
       else target(j.who.at.x, j.who.at.z);
       return;
     }
     var pap = j.pap;
-    if (!pap || pap.gone || pap.dead || pap.occupied !== 'ai') return win('Nem uma foto. A Lupe te manda um beijo.');
-    if (!car) { j.outT = (j.outT || 0) + dt; if (j.outT > 5) return fail('Você deixou ela no carro — ele tirou a foto.'); }
+    if (!pap || pap.gone || pap.dead || pap.occupied !== 'ai') return win('Not a single picture. Lupe blows you a kiss.');
+    if (!car) { j.outT = (j.outT || 0) + dt; if (j.outT > 5) return fail('You left her in the car — he got his picture.'); }
     else j.outT = 0;
     j.timer -= dt;
     GAME.hud.missionTimer(j.timer, true);
@@ -1107,12 +1107,12 @@ GAME.strangers = (function () {
     } else if (pap.ai.mode !== 'traffic') {
       pap.ai = { mode: 'traffic', desired: 21, laneX: 0, laneZ: 0, reckless: true, follow: car };
     } else if (car) pap.ai.follow = car;
-    if (d < 12 && Math.abs((car ? car.speed : 0)) < 6) { j.closeT += dt; if (j.closeT > 4) return fail('Ele tirou a foto.'); }
+    if (d < 12 && Math.abs((car ? car.speed : 0)) < 6) { j.closeT += dt; if (j.closeT > 4) return fail('He got his picture.'); }
     else j.closeT = Math.max(0, j.closeT - dt);
-    if (d > 160) { j.awayT += dt; if (j.awayT > 4 || d > 240) return win('Nem uma foto. A Lupe te manda um beijo.'); }
+    if (d > 160) { j.awayT += dt; if (j.awayT > 4 || d > 240) return win('Not a single picture. Lupe blows you a kiss.'); }
     else j.awayT = 0;
-    if (GAME.frame % 20 === 0) objective(d < 40 ? 'Perde o fotógrafo — ele tá logo atrás!' : 'Perde o fotógrafo — continua…');
-    if (j.timer <= 0) return fail('Ele aguentou até o fim. Amanhã, página três dos jornais.');
+    if (GAME.frame % 20 === 0) objective(d < 40 ? 'Lose the photographer — he\'s right behind you!' : 'Lose the photographer — keep going…');
+    if (j.timer <= 0) return fail('He hung on long enough. Tomorrow\'s papers, page three.');
   }
 
   // ride at somebody's left shoulder: steer for the spot, at their pace
@@ -1133,35 +1133,35 @@ GAME.strangers = (function () {
   function waltBegin(j) {
     var K = GAME.city.islaPois.container, spot = pavement(K.x + 20, K.z - 20);
     var man = GAME.peds.spawnPed(spot.x, spot.z, { look: { shirt: 0x684a3a, pants: 0x2a2a34, skin: 0xc89878, hair: 'mullet', hairCol: 0x5a3c22 } });
-    if (!man) return fail('Ele fugiu da ilha.');
+    if (!man) return fail('He has skipped the island.');
     man.jobPed = true; man.state = 'wait'; man.speed = 0; man.outlaw = true; man.hp0 = man.hp;
     j.man = man; j.bits.push({ kind: 'ped', o: man });
     j.phase = 'find';
-    objective('Ache o cara no pátio de contêineres. Ele vai correr.');
+    objective('Find the man at the container yard. He will run.');
     target(spot.x, spot.z);
   }
   function waltStep(j) {
     var m = j.man, f = GAME.focus();
     if (j.phase === 'find') {
-      if (!m || m.gone) return fail('Ele fugiu da ilha.');
+      if (!m || m.gone) return fail('He has skipped the island.');
       target(m.pos.x, m.pos.z);
       if (dist(m.pos, f.x, f.z) < 25 && m.state === 'wait') {
         m.jobPed = false;
         GAME.peds.startFlee(m, f.x, f.z, 40);
-        say('Ele te vem chegando e sai correndo!', 2);
-        objective('Pegue ele.');
+        say('He sees you coming and bolts!', 2);
+        objective('Catch him.');
       }
       if (m.dead || (m.knockT || 0) > 0 || m.hp < (m.hp0 || 30) * 0.6) {
         j.phase = 'back';
-        say('Ele solta — um rolo de notas, úmido de suor.', 3);
-        objective('Leve o dinheiro de volta pro Walt.');
+        say('He coughs up — a roll of notes, damp with sweat.', 3);
+        objective('Take the money back to Walt.');
         target(j.who.at.x, j.who.at.z);
         return;
       }
-      if (m.state !== 'wait' && dist(m.pos, f.x, f.z) > 150) return fail('Ele escapou pro meio do pátio.');
+      if (m.state !== 'wait' && dist(m.pos, f.x, f.z) > 150) return fail('He got away into the yard.');
       return;
     }
-    if (dist(f, j.who.at.x, j.who.at.z) < 8) win('O Walt conta duas vezes. "Cada centavo."');
+    if (dist(f, j.who.at.x, j.who.at.z) < 8) win('Walt counts it twice. "Every cent."');
   }
 
   // ---------- face to face ----------
@@ -1227,7 +1227,7 @@ GAME.strangers = (function () {
     var on = peds.filter(function (q) { return q && !q.gone && !q.dead; });
     if (!on.length) { then(j); return; }
     on.forEach(function (q) { q.jobPed = true; q.state = 'wait'; q.speed = 0; q.roundT = 0; });
-    j.boarding = { peds: on, car: car, pace: pace || 3.4, then: then, dead: dead || 'Ninguém entra mais agora.', t: 0, back: j.obj };
+    j.boarding = { peds: on, car: car, pace: pace || 3.4, then: then, dead: dead || 'Nobody is getting in now.', t: 0, back: j.obj };
   }
   // one step toward the door, or 70 degrees off it to one side (side 1 or
   // -1), pushed out of anything solid on the way. At the ped loop's own
@@ -1346,12 +1346,12 @@ GAME.strangers = (function () {
     if (job.ending) return;
     var p = P();
     job.t0 = (job.t0 || 0) + dt;
-    if (p.state !== 'alive') return fail(p.state === 'busted' ? 'você foi preso' : 'você caiu');
+    if (p.state !== 'alive') return fail(p.state === 'busted' ? 'you got busted' : 'you went down');
     // X twice walks away from it, as from any job
     if (GAME.keyPressed('KeyX')) {
       if (GAME.time < abandonAsk) { abandon(); return; }
       abandonAsk = GAME.time + 3;
-      say((GAME.controls ? GAME.controls.label('KeyX') : 'X') + ' de novo pra abandonar ' + job.def.title, 3);
+      say((GAME.controls ? GAME.controls.label('KeyX') : 'X') + ' again to walk away from ' + job.def.title, 3);
     }
     // somebody walking over to get in: the favour waits for them
     if (job.boarding) boardStep(job, dt);

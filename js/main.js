@@ -12,14 +12,14 @@
     if (window.console && console.error) console.error(e);
     if (!pe) return;
     pe.classList.remove('loading');
-    pe.textContent = webgl ? 'WEBGL ESTÁ DESLIGADO' : 'COSTA ROSA NÃO CARREGOU';
+    pe.textContent = webgl ? 'WEBGL IS SWITCHED OFF' : 'COSTA ROSA DID NOT LOAD';
     pe.style.animation = 'none'; pe.style.color = '#ff5d7a';
     pe.style.borderColor = 'rgba(255,90,120,.6)'; pe.style.textShadow = '0 0 12px rgba(255,60,100,.8)';
     var d = document.createElement('div');
     d.style.cssText = 'position:relative;z-index:1;margin-top:12px;color:#cfe6ff;font-size:13px;line-height:1.6;max-width:620px;text-align:center;padding:0 18px;';
     d.textContent = webgl
-      ? 'O jogo desenha com WebGL, e este navegador está com ele desligado ou bloqueado. Ligue a aceleração de hardware (gráficos) nas configurações do navegador e recarregue — ou tente outro navegador.'
-      : 'Algo deu errado ao montar a cidade (' + String(e && e.message || e).slice(0, 120) + '). Recarregar geralmente resolve.';
+      ? 'The game draws with WebGL, and this browser has it off or blocked. Turn on hardware (graphics) acceleration in the browser\'s settings and reload — or try another browser.'
+      : 'Something went wrong building the city (' + String(e && e.message || e).slice(0, 120) + '). A reload usually fixes it.';
     pe.parentNode.insertBefore(d, pe.nextSibling);
   }
   function boot() {
@@ -41,8 +41,8 @@
       o.id = 'ctx-lost';
       o.style.cssText = 'position:fixed;inset:0;z-index:300;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(11,7,20,.92);' +
         'color:#e8f6ff;font:600 16px Inter,"Segoe UI",sans-serif;text-align:center;padding:24px;cursor:pointer;';
-      o.innerHTML = '<div style="font-size:22px;font-weight:900;letter-spacing:3px;color:#8dffd8;margin-bottom:10px">A TELA SUMIU</div>' +
-        'O navegador tomou os gráficos de volta (faz isso quando falta memória).<br>' + (GAME.isTouch ? 'Toque' : 'Clique') + ' para recarregar — seu jogo está salvo.';
+      o.innerHTML = '<div style="font-size:22px;font-weight:900;letter-spacing:3px;color:#8dffd8;margin-bottom:10px">THE SCREEN WENT AWAY</div>' +
+        'The browser took the graphics back (it does that when it runs short of memory).<br>' + (GAME.isTouch ? 'Tap' : 'Click') + ' to reload — your game is saved.';
       o.addEventListener('click', function () { try { if (GAME.save) GAME.save(); } catch (e2) { } location.reload(); });
       document.body.appendChild(o);
     }, false);
@@ -86,7 +86,6 @@
     GAME.tapes.init(scene);
     GAME.stunts.load();
     GAME.hud.init();
-    if (GAME.mp) GAME.mp.init();
     GAME.controls.init();
     GAME.photo.init();
     GAME.herald.init();
@@ -164,7 +163,7 @@
       if (code === 'KeyH') GAME.hud.toggleControlsBar();
       if (code === 'KeyM') {
         var m = GAME.hud.toggleMute();
-        GAME.hud.message(m ? 'Mudo' : 'Som ligado', 1.2);
+        GAME.hud.message(m ? 'Muted' : 'Sound on', 1.2);
       }
       if (code === 'KeyT') GAME.hud.toggleCRT();
       if (code === 'KeyN') GAME.setDaytime();
@@ -245,13 +244,13 @@
   // reads as a broken game, when it is the browser saying no.
   GAME.enterFullscreen = function (asked) {
     function refused(why) {
-      if (asked && GAME.hud) GAME.hud.message('O navegador não entrou em tela cheia' + (why ? ' (' + why + ')' : '') +
-        '. Feche esta aba e abra o jogo numa nova — isso resolve.', 7);
+      if (asked && GAME.hud) GAME.hud.message('The browser would not go full screen' + (why ? ' (' + why + ')' : '') +
+        '. Close this tab and open the game in a fresh one — that clears it.', 7);
     }
     try {
       var std = docEl.requestFullscreen, req = std || docEl.webkitRequestFullscreen;
       if (GAME.fullscreenEl() || !req) return;
-      if (document.fullscreenEnabled === false && document.webkitFullscreenEnabled !== true) { refused('não permitido nesta página'); return; }
+      if (document.fullscreenEnabled === false && document.webkitFullscreenEnabled !== true) { refused('not allowed on this page'); return; }
       // navigationUI 'hide' asks Android to fold the system bars away too
       // (the old webkit call takes a flags number, not options)
       var pr = std ? std.call(docEl, { navigationUI: 'hide' }) : req.call(docEl);
@@ -273,7 +272,7 @@
   var fsRestore = false, fsManual = false;
   GAME.toggleFullscreen = function () {
     if (!GAME.canFullscreen) {
-      GAME.hud.message('Este navegador não tem tela cheia para páginas — Compartilhar ▸ Adicionar à Tela Inicial joga em tela cheia.', 6);
+      GAME.hud.message('This browser has no full screen for web pages — Share ▸ Add to Home Screen plays it full screen.', 6);
       return;
     }
     if (GAME.fullscreenEl()) {
@@ -312,11 +311,11 @@
     if (title) title.style.display = 'none';
     var wrap = document.createElement('div');
     wrap.id = 'import-screen';
-    wrap.innerHTML = '<div id="import-card"><div id="import-title">IMPORTAR SAVE</div>' +
-      '<div id="import-body">Escolha o save exportado (neon-mayhem-save.json). Ele substitui o progresso neste aparelho.</div>' +
-      '<button id="import-pick" class="ibtn danger">ESCOLHER SAVE</button>' +
+    wrap.innerHTML = '<div id="import-card"><div id="import-title">IMPORT SAVE</div>' +
+      '<div id="import-body">Pick the save you exported (neon-mayhem-save.json). It replaces the progress on this device.</div>' +
+      '<button id="import-pick" class="ibtn danger">CHOOSE SAVE FILE</button>' +
       '<div id="import-msg"></div>' +
-      '<button id="import-back" class="ibtn">VOLTAR AO JOGO</button></div>';
+      '<button id="import-back" class="ibtn">BACK TO THE GAME</button></div>';
     document.body.appendChild(wrap);
     var input = document.getElementById('save-file'), msg = document.getElementById('import-msg');
     function toGame() { location.replace(location.pathname + location.search); }
@@ -331,10 +330,10 @@
         var r = GAME.importSave(String(rd.result));
         if (!r.ok) { msg.textContent = r.why; msg.className = 'bad'; return; }
         GAME.track('save-imported');
-        msg.textContent = 'Importado. Carregando seu jogo…'; msg.className = 'good';
+        msg.textContent = 'Imported. Loading your game…'; msg.className = 'good';
         setTimeout(toGame, 600);
       };
-      rd.onerror = function () { msg.textContent = 'Não consegui ler esse arquivo.'; msg.className = 'bad'; };
+      rd.onerror = function () { msg.textContent = 'Could not read that file.'; msg.className = 'bad'; };
       rd.readAsText(f);
     });
   }
@@ -448,7 +447,7 @@
   GAME.startGame = function () {
     if (GAME.started) return;
     GAME.started = true;
-    if (GAME.track) GAME.track(GAME.isTouch ? 'started-touch' : 'started-desktop');
+    GAME.track(GAME.isTouch ? 'started-touch' : 'started-desktop');
     GAME.audio.init();
     GAME.audio.resume();   // (made at load, it may be waiting on a press)
     GAME.audio.titleMusic(false);
@@ -484,13 +483,8 @@
     GAME.regainPointer();
     // (a brand new story opens on the plane in, from black, before a frame of
     // the strip is drawn: prologue.js says its own hello)
-    // multiplayer (multiplayer.js): a room starts on the strip with your
-    // friends — the plane-in is single-player's first scene, not the lobby's.
-    // The story itself is untouched: 'arrival' stays pending for a solo run.
-    var mpRoom = !!(GAME.mp && GAME.mp.active);
-    if (!mpRoom && GAME.prologue && GAME.prologue.pending && GAME.prologue.cue) GAME.prologue.cue();
-    if (mpRoom) GAME.hud.message('Na sala — ande ou dirija até o outro jogador.', 4);
-    else if (!(GAME.prologue && GAME.prologue.pending)) GAME.hud.message(home ? 'De volta a ' + home.name + '.' : 'Bem-vindo a Costa Rosa. Roube um carro e explore a cidade.', 4);
+    if (GAME.prologue && GAME.prologue.pending && GAME.prologue.cue) GAME.prologue.cue();
+    if (!(GAME.prologue && GAME.prologue.pending)) GAME.hud.message(home ? 'Back at ' + home.name + '.' : 'Welcome to Costa Rosa. Steal a ride and see the strip.', 4);
   };
 
   // attract mode: the live city plays behind the title with spectator cuts.
@@ -714,9 +708,6 @@
     updateHeadlight();
     GAME.touch.update();
     GAME.hud.update(dt);
-    // multiplayer ghost (multiplayer.js): sends our state at 10 Hz and moves
-    // remote avatars; a no-op in single-player
-    if (GAME.mp) GAME.mp.update(dt);
     // every press since the last tick has now been offered to everyone who
     // wanted it; anything unclaimed was for a mode that is not running and
     // must not survive into one that is

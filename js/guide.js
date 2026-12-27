@@ -5,7 +5,7 @@
 //
 // Shown around, you are walked through one thing of each kind the town is
 // made of: a ride (a bike at the kerb, marked, with the button for whatever
-// you play on), a job (VOLTA DA PRAIA, a few blocks in off the strip from where a
+// you play on), a job (BEACH RUN, a few blocks in off the strip from where a
 // new game starts, so there is a drive to it — three drops instead of four, on a kinder
 // clock, because failing your first job is a bad first five minutes), and
 // what the money is for (CORTES CUTS, a short drive up into Las Colinas: a new look with the
@@ -47,8 +47,8 @@ GAME.guide = (function () {
   function K(code) { return GAME.controls ? GAME.controls.label(code) : code.replace(/^Key/, ''); }
   // the buttons as whatever you are playing on calls them
   function getIn() { return touch() ? 'ENTER' : K('KeyF'); }
-  function mapKey() { return touch() ? 'um toque no radar' : K('KeyP'); }
-  function callMe() { return touch() ? 'PERGUNTAR À LOLA na tela de pausa' : onPad() ? 'START, depois PERGUNTAR À LOLA' : K('KeyL'); }
+  function mapKey() { return touch() ? 'a tap on the radar' : K('KeyP'); }
+  function callMe() { return touch() ? 'ASK LOLA on the pause screen' : onPad() ? 'START, then ASK LOLA' : K('KeyL'); }
   function retryKey() { return touch() ? 'RETRY' : K('KeyY'); }
   function say(text, dur) { if (GAME.hud && GAME.hud.pager) GAME.hud.pager('LOLA', text, dur); }
 
@@ -135,11 +135,11 @@ GAME.guide = (function () {
   // what the arrow is over: Teo's car, a bike, or whatever she found
   function rideText() {
     var c = car;
-    if (c && c === teoCar) return 'Entre no carro do Teo sob a seta — ' + getIn();
-    if (c && !c.spec.bike) return 'Entre no carro sob a seta — ' + getIn();
-    return 'Suba na moto sob a seta — ' + getIn();
+    if (c && c === teoCar) return 'Get in Teo\'s car under the arrow — ' + getIn();
+    if (c && !c.spec.bike) return 'Get in the car under the arrow — ' + getIn();
+    return 'Get on the bike under the arrow — ' + getIn();
   }
-  function title() { return story() ? 'VOLTA DA PRAIA' : 'PRIMEIRO DIA'; }
+  function title() { return story() ? 'BEACH RUN' : 'FIRST DAY'; }
   function toRing() {
     go('ring');
     hideArrow();
@@ -151,11 +151,11 @@ GAME.guide = (function () {
   // Paid: she comes to you and says so, face to face (scenes.js — the
   // pager in the corner undersold your first job), then marks the barber.
   var FIRST_PAY = { id: 'guide-paid', shots: [{ set: 'here', cast: ['lola', 'you'], lines: [
-    ['lola', 'Esse é seu primeiro pagamento, e a Señora soube que você contou até o último dólar. Você se saiu bem. Eu sabia que ia.', 'happy'],
-    ['you', 'O dinheiro mais fácil que já fiz.', 'smug'],
-    ['lola', 'Não se acostume com fácil. E sem ofensa — a Señora diz que você parece ter acabado de descer do avião. Ninguém te leva a sério assim.', 'smug'],
-    ['lola', 'Vá arrumar um visual novo. Do seu jeito, com seu dinheiro. A CORTES CUTS faz um bom corte, em Las Colinas perto do hospital.', 'happy'],
-    ['lola', 'Marquei no seu mapa. Entre pelo tapete na porta.', 'warm']
+    ['lola', 'That\'s your first pay, and the Señora heard you counted it out to the dollar. You did good. I knew you would.', 'happy'],
+    ['you', 'Easiest money I ever made.', 'smug'],
+    ['lola', 'Don\'t get used to easy. And no offence — the Señora says you look like you just got off a plane. Nobody takes you seriously looking like that.', 'smug'],
+    ['lola', 'Go get yourself a new look. Whatever you like, your money. CORTES CUTS does a good cut, up in Las Colinas by the hospital.', 'happy'],
+    ['lola', 'I\'ve marked it on your map. Walk in off the mat at the door.', 'warm']
   ] }] };
   function toBarber() {
     go('barber');
@@ -167,7 +167,7 @@ GAME.guide = (function () {
     // tip would say it again on the way in
     var pr = prefs(); pr.lolaSeen = pr.lolaSeen || {}; pr.lolaSeen.shop = true;
     if (GAME.scenes && GAME.scenes.play(FIRST_PAY)) return;
-    say('Esse é seu primeiro pagamento. Agora — sem ofensa — a Señora diz que você parece ter acabado de descer do avião. Arruma um visual novo: a CORTES CUTS faz um bom corte, em Las Colinas perto do hospital. Marquei no mapa. Entre pelo tapete na porta.', 9);
+    say('That\'s your first pay. Now — no offence — the Señora says you look like you just got off a plane. Get yourself a new look: CORTES CUTS does a good cut, up in Las Colinas by the hospital. I\'ve marked it. Walk in off the mat at the door.', 9);
   }
   function threadsLoc() {
     return GAME.shops ? GAME.shops.locations().filter(function (l) { return l.kind === 'dress'; })[0] : null;
@@ -177,11 +177,11 @@ GAME.guide = (function () {
   function outro(bought) {
     go('outro');
     clearHud();
-    var first = bought === true ? 'Agora você parece da orla.' : bought === false ? 'Seu dinheiro, sua escolha.' : 'Hoje não? Sua escolha.';
+    var first = bought === true ? 'Now you look like you belong on the strip.' : bought === false ? 'Your money, your call.' : 'Not today? Your call.';
     var lines = [
       ['lola', first, 'happy'],
-      ['lola', 'Mesma coisa pra roupa. A THREADS, no Centro Alto, te veste da cabeça aos pés — e o que você comprar fica no seu guarda-roupa em casa.', 'warm'],
-      ['lola', 'Quer que eu marque pra você, ou vai encontrar sozinho daqui?', 'warm']
+      ['lola', 'Same goes for the clothes. THREADS, on Centro Alto, will dress you head to toe — and what you buy hangs in your wardrobe at home.', 'warm'],
+      ['lola', 'Want me to mark it for you, or are you finding your own way from here?', 'warm']
     ];
     var ask = function () { askThreads(); };
     if (GAME.scenes && GAME.scenes.play({ id: 'guide-threads', shots: [{ set: 'here', cast: ['lola', 'you'], lines: lines }] }, ask)) return;
@@ -191,16 +191,16 @@ GAME.guide = (function () {
   function askThreads() {
     var th = threadsLoc();
     var ok = th && GAME.lola && GAME.lola.offer && GAME.lola.offer({
-      say: 'THREADS, para as roupas — marco pra você, ou quer encontrar sozinho daqui?',
+      say: 'THREADS, for the clothes — shall I mark it, or do you want to find your own way from here?',
       top: true,
-      escSays: 'para seguir sozinho',
+      escSays: 'to find your own way',
       list: [
-        { label: '🧭 MARQUE A THREADS PRA MIM', fn: function () {
+        { label: '🧭 MARK THREADS FOR ME', fn: function () {
           GAME.lola.close();
           route(th.at.x, th.at.z);
-          wrap('Marcado. Entre pelo tapete, igual na barbearia.');
+          wrap('Marked. Walk in off the mat, same as the barber\'s.');
         } },
-        { label: '🗺 VOU EXPLORAR SOZINHO', fn: function () { GAME.lola.close(); wrap(null); } }
+        { label: '🗺 I\'LL EXPLORE ON MY OWN', fn: function () { GAME.lola.close(); wrap(null); } }
       ],
       // closing her without an answer is exploring on your own
       onClose: function () { if (step === 'outro') wrap(null); }
@@ -210,24 +210,24 @@ GAME.guide = (function () {
   // the island, while it is still shut: mentioned, and no more than that
   function islandTease(lead) {
     if (GAME.isla && GAME.isla.isOpen()) return '';
-    return lead + 'Isla Verde. As pontes estão fechadas por enquanto — fique com a Señora e isso muda.';
+    return lead + 'Isla Verde. The bridges are shut for now — stick with the Señora and that changes.';
   }
   function islandLine() {
-    if (GAME.isla && GAME.isla.isOpen()) return 'As pontes para Isla Verde abriram — também tem trabalho por lá.';
-    if (story()) return 'As pontes para Isla Verde estão fechadas — obra da prefeitura, e a Señora tá cuidando disso. Siga os anéis dourados e você chega lá.';
-    return 'Vença qualquer quatro deles e as pontes para Isla Verde abrem — ou faça todos os saltos de acrobacia da cidade, e elas abrem assim também.';
+    if (GAME.isla && GAME.isla.isOpen()) return 'The bridges to Isla Verde are open — there\'s work over there too.';
+    if (story()) return 'The bridges to Isla Verde are shut — City Hall\'s doing, and the Señora\'s working on it. Follow the gold rings and you\'ll get there.';
+    return 'Win any four of them and the bridges to Isla Verde open — or clear every stunt jump in town, and they open for that too.';
   }
   // the end of it: the wider picture, and that she is a call away
   function wrap(first) {
     if (first) say(first, 6);
-    say(story() ? 'A partir daqui, a cidade é sua. O anel dourado no seu mapa é o negócio da Señora — o próximo que ela quer. Os outros anéis são trabalhos avulsos, e mais abre conforme você avança. ' + islandLine() + ' Precisa de mim? ' + callMe() + '.'
-      : 'A partir daqui, a cidade é sua. Os outros anéis no meu mapa são corridas, devastações e derrubadas. ' + islandLine() + ' Precisa de mim? ' + callMe() + '.', 10);
+    say(story() ? 'From here, it\'s your town. The gold ring on your map is the Señora\'s business — the next thing she wants. Other rings are side work, and more of it opens as you go. ' + islandLine() + ' Need me? ' + callMe() + '.'
+      : 'From here, it\'s your town. The other rings on my map are races, rampages and takedowns. ' + islandLine() + ' Need me? ' + callMe() + '.', 10);
     finishUp('done');
     if (GAME.track) GAME.track('guide-done');
   }
   // walked off part way: let them go, with the way back
   function leave(line) {
-    say(line + ' Estou em ' + callMe() + ' quando quiser — ME ENSINA O BÁSICO retoma isso.', 8);
+    say(line + ' I\'m on ' + callMe() + ' when you want me — SHOW ME THE ROPES picks this up again.', 8);
     finishUp('left');
     if (GAME.track) GAME.track('guide-left');
   }
@@ -281,7 +281,7 @@ GAME.guide = (function () {
     backT = 1.4; backFaded = false; reachT = -1; reachHeat = false; xAsk = 0;
     GAME.hud.missionTimer(null);
     hideArrow();
-    GAME.hud.message('VOLTA DA PRAIA — ' + why + ' Volte ao Neon Tide.', 3.5);
+    GAME.hud.message('BEACH RUN — ' + why + ' Back to the Neon Tide.', 3.5);
     if (GAME.player.state === 'alive') GAME.audio.sting('wasted');
     if (GAME.track) GAME.track('guide-back');
   }
@@ -319,7 +319,7 @@ GAME.guide = (function () {
     clearHud();
     step = null;
     begin(true);
-    say('De volta à frente do Neon Tide. O carro do Teo tá na calçada — VOLTA DA PRAIA, o anel está no seu mapa. E desta vez não faça ela esperar.', 8);
+    say('Back out front of the Neon Tide. Teo\'s car is at the kerb — BEACH RUN, the ring\'s on your map. And this time don\'t keep her waiting.', 8);
   }
 
   // ---------- her question ----------
@@ -354,9 +354,9 @@ GAME.guide = (function () {
     save();
     if (GAME.track) GAME.track('guide-offered');
     var me = GAME.cast ? GAME.cast.first('you') : 'Danny';
-    say('Oi, ' + me + ' — bem-vindo à família. Sou a Lola. Cuido dos telefones da Señora numa central na estrada do porto: tudo que ela quer de você passa por mim, neste pager.', 9);
-    say('E ela quer você trabalhando hoje. Seis bares na praia precisam de suprimentos antes do almoço — VOLTA DA PRAIA. ' +
-      (usable(teoCar) ? 'Pegue o carro do Teo. ' : '') + 'O anel está no seu mapa. Não faça ela esperar.', 9);
+    say('Hi, ' + me + ' — welcome to the family. I\'m Lola. I run the Señora\'s phones from a switchboard on the harbour road: anything she wants from you comes through me, on this pager.', 9);
+    say('And she wants you working today. Six bars on the beach need their supplies before the lunch crowd — BEACH RUN. ' +
+      (usable(teoCar) ? 'Take Teo\'s car. ' : '') + 'The ring\'s on your map. Don\'t keep her waiting.', 9);
     begin(true);
   }
   // before the first job is passed, in the story, there is no walking off it
@@ -373,14 +373,14 @@ GAME.guide = (function () {
     if (pr.guide || !fresh() || !GAME.lola || !GAME.lola.offer) return false;
     function card(after) {
       return GAME.lola.offer({
-        say: after ? 'Então — posso te mostrar como as coisas funcionam por aqui, ou você se vira sozinho. Sua escolha.'
-          : story() ? 'Lola, no seu pager novo. Cuido dos telefones da Señora. Ela disse que você é novo — posso te mostrar como as coisas funcionam por aqui, ou você se vira sozinho. Sua escolha.'
-            : 'Bem-vindo a Costa Rosa. Sou a Lola — cuido dos telefones da Señora. Você parece novo. Posso te dar trabalho e mostrar como as coisas funcionam por aqui, ou você se vira sozinho. Sua escolha.',
+        say: after ? 'So — I can show you how things go round here, or you can find your own feet. Your call.'
+          : story() ? 'Lola, on your new pager. I run the Señora\'s phones. She says you\'re new — I can show you how things go round here, or you can find your own feet. Your call.'
+            : 'Welcome to Costa Rosa. I\'m Lola — I run the Señora\'s phones. You look new. I can put you to work and show you how things go round here, or you can find your own feet. Your call.',
         top: true,
-        escSays: 'para seguir sozinho',
+        escSays: 'to find your own way',
         list: [
-          { label: '🧭 ME MOSTRE POR AQUI', fn: function () { GAME.lola.close(); begin(); } },
-          { label: '🗺 ACHO MEU CAMINHO SOZINHO', fn: function () { GAME.lola.close(); skip(); } }
+          { label: '🧭 SHOW ME AROUND', fn: function () { GAME.lola.close(); begin(); } },
+          { label: '🗺 I\'LL FIND MY OWN WAY', fn: function () { GAME.lola.close(); skip(); } }
         ],
         // closing her without an answer is finding your own way
         onClose: function () { skip(); }
@@ -398,8 +398,8 @@ GAME.guide = (function () {
     // (and if she was part way through, that is over too)
     if (step) finishUp('skipped');
     else { prefs().guide = 'skipped'; save(); }
-    say('Como quiser. ' + (story() ? 'O anel dourado no seu mapa é o que a Señora quer agora' : 'Os anéis no seu mapa são os trabalhos da Señora') + ' — ' + mapKey() + ' abre. ' +
-      islandTease('Aquela ilha do outro lado da água, aliás? ') + (GAME.isla && GAME.isla.isOpen() ? '' : ' ') + 'Precisa de mim? ' + callMe() + '.', 10);
+    say('Suit yourself. ' + (story() ? 'The gold ring on your map is what the Señora wants next' : 'The rings on your map are the Señora\'s jobs') + ' — ' + mapKey() + ' opens it. ' +
+      islandTease('That island across the water, by the way? ') + (GAME.isla && GAME.isla.isOpen() ? '' : ' ') + 'Need me? ' + callMe() + '.', 10);
     if (GAME.track) GAME.track('guide-skipped');
   }
   function begin(quiet) {
@@ -410,13 +410,13 @@ GAME.guide = (function () {
     var P = GAME.player;
     if (P.inCar && landCar(P.car)) {
       toRing();
-      if (!quiet) say('Bom, você já tem rodas. Tenho uma entrega pra você — o anel está no seu mapa. Siga a linha, pare dentro e encoste.', 7);
+      if (!quiet) say('Good, you\'ve got wheels. I have a delivery for you — the ring\'s on your map. Follow the line, pull in and stop.', 7);
     } else {
       toRide();
       // (Teo's car: her page has said so already)
-      if (!car) say((quiet ? 'Primeiro, rodas. ' : 'Bom. Primeiro, rodas. ') + 'Vê a seta? Essa moto é sua pelo dia — ' + getIn() + ' pra subir.', 7);
+      if (!car) say((quiet ? 'First, wheels. ' : 'Good. First, wheels. ') + 'See the arrow? That bike\'s yours for the day — ' + getIn() + ' to get on.', 7);
     }
-    var tease = !quiet && islandTease('E aquela ilha do outro lado da água? ');
+    var tease = !quiet && islandTease('And that island across the water? ');
     if (tease) say(tease, 7);
     if (GAME.track) GAME.track('guide-begun');
   }
@@ -439,8 +439,8 @@ GAME.guide = (function () {
     if (step !== 'job' || (d.orig || d).id !== COURIER) return;
     if (win) { go('paid'); waitT = 1.5; return; }
     if (quit) {
-      if (held()) { step = 'ring'; back('você foi embora.'); return; }
-      leave('Tudo bem — o anel fica lá quando quiser.');
+      if (held()) { step = 'ring'; back('walked out on.'); return; }
+      leave('Fine — the ring\'s there when you want it.');
       return;
     }
     // a failed first run: go again, no lecture (and in the story, on a
@@ -448,7 +448,7 @@ GAME.guide = (function () {
     toRing();
     reachT = -1;
     if (GAME.player.state !== 'alive') downOnRun = true;
-    say('Acontece com todo mundo. ' + retryKey() + ' recomeça na hora — ou volte dirigindo até o anel.', 7);
+    say('Happens to everybody. ' + retryKey() + ' runs it again right away — or drive back to the ring.', 7);
   }
 
   // ---------- every tick ----------
@@ -471,7 +471,7 @@ GAME.guide = (function () {
     stepT += dt;
     if (P.state !== 'alive') {
       hideArrow();
-      if (reaching() && !a && !downOnRun) back(P.state === 'busted' ? 'preso no caminho.' : 'morto no caminho.');
+      if (reaching() && !a && !downOnRun) back(P.state === 'busted' ? 'busted on the way.' : 'wasted on the way.');
       return;
     }
     downOnRun = false;
@@ -488,29 +488,29 @@ GAME.guide = (function () {
         reachT -= dt;
       }
       GAME.hud.missionTimer(Math.max(0, reachT), true);
-      if (reachT < 15 && !reachWarned) { reachWarned = true; say('O relógio corre. Os bares abrem pro almoço quer você esteja lá ou não.', 5); }
-      if (reachT <= 0) { back('demorou demais pra chegar.'); return; }
+      if (reachT < 15 && !reachWarned) { reachWarned = true; say('Clock\'s running. The bars open for lunch whether you\'re there or not.', 5); }
+      if (reachT <= 0) { back('too slow getting there.'); return; }
       if (GAME.keyPressed('KeyX')) {
-        if (GAME.time < xAsk) { back('começando de novo.'); return; }
+        if (GAME.time < xAsk) { back('starting over.'); return; }
         xAsk = GAME.time + 3;
-        GAME.hud.message(K('KeyX') + ' again to start VOLTA DA PRAIA over from the Neon Tide', 3);
+        GAME.hud.message(K('KeyX') + ' again to start BEACH RUN over from the Neon Tide', 3);
       }
     }
 
     if (step === 'ride') {
       if (P.inCar && landCar(P.car)) {
         toRing();
-        say('Agora estamos andando. Tenho uma entrega pra você — o anel está no seu mapa, alguns quarteirões pra dentro da orla perto do Neon Tide. Siga a linha, pare dentro e encoste.', 7);
+        say('Now we\'re moving. I have a delivery for you — the ring\'s on your map, a few blocks in off the strip by the Neon Tide. Follow the line, pull in and stop.', 7);
         return;
       }
-      if (P.inCar && !saidWrongRide) { saidWrongRide = true; say('Algo com rodas — esse trabalho é na rua.', 5); }
+      if (P.inCar && !saidWrongRide) { saidWrongRide = true; say('Something with wheels — this job\'s on the road.', 5); }
       // (Teo's car while it is there to be had; otherwise a bike)
       if (usable(teoCar) && U.dist2(teoCar.pos.x, teoCar.pos.z, f.x, f.z) < 140 * 140) car = teoCar;
       else if (!car || car === teoCar || car.dead || GAME.world.cars.indexOf(car) < 0 || car.occupied === 'ai' ||
         U.dist2(car.pos.x, car.pos.z, f.x, f.z) > 140 * 140) car = pickCar();
       if (car && !P.interior) showArrow(car); else hideArrow();
       objective(title(), rideText());
-      if (a && !held()) leave('Já está em algo? Ótimo.');
+      if (a && !held()) leave('Already on something? Good.');
       return;
     }
 
@@ -518,7 +518,7 @@ GAME.guide = (function () {
       if (a) {
         // straight back in through a retry: the same gentler run
         if ((a.def.orig || a.def).id === COURIER) { go('job'); reachT = -1; return; }
-        leave('Já achou algo pra fazer? Ótimo.');
+        leave('Already found yourself something? Good.');
         return;
       }
       if (!P.inCar) {
@@ -526,12 +526,12 @@ GAME.guide = (function () {
         if (stepT > 1.5) { toRide(); }
         return;
       }
-      objective(title(), 'Entre no anel de entrega no seu mapa e pare');
-      if (GAME.police.wanted > 0 && !saidHeat) { saidHeat = true; say('Perda as estrelas primeiro — ninguém começa trabalho com a polícia no encalço.', 6); }
+      objective(title(), 'Drive into the delivery ring on your map and stop');
+      if (GAME.police.wanted > 0 && !saidHeat) { saidHeat = true; say('Lose the stars first — nobody starts a job with the heat on you.', 6); }
       if (ringAt && GAME.nav && !GAME.nav.dest && U.dist2(f.x, f.z, ringAt.x, ringAt.z) > 30 * 30) route(ringAt.x, ringAt.z);
       if (walkedOff(ringAt, 550)) {
-        if (held()) { nag('Direção errada, ' + (GAME.cast ? GAME.cast.first('you') : 'Danny') + '. Os bares precisam dos suprimentos — VOLTA DA PRAIA, o anel no seu mapa. A Señora espera essa arrecadação.'); route(ringAt.x, ringAt.z); }
-        else leave('Mudou de ideia? Sem problema — o trabalho fica no seu mapa quando quiser.');
+        if (held()) { nag('Wrong way, ' + (GAME.cast ? GAME.cast.first('you') : 'Danny') + '. The bars need their supplies — BEACH RUN, the ring on your map. The Señora\'s waiting on those takings.'); route(ringAt.x, ringAt.z); }
+        else leave('Changed your mind? No problem — the job\'s on your map whenever you want it.');
       }
       return;
     }
@@ -539,7 +539,7 @@ GAME.guide = (function () {
     if (step === 'job') {
       if (a && a.state === 'run' && !saidGo) {
         saidGo = true;
-        say('Siga a linha no radar até cada entrega e pare dentro do anel. O relógio está lá em cima — você tem tempo.', 7);
+        say('Follow the line on your radar to each drop and stop in the ring. The clock\'s at the top — you\'ve got time.', 7);
       }
       return;
     }
@@ -559,10 +559,10 @@ GAME.guide = (function () {
         // tick with it) holds still while it is open, so nothing here ever
         // saw you sit down: a cut came out as "Not today?"
         shopLook = JSON.stringify(prefs().outfit || {});
-        say('Sente-se. Um corte, uma cor — seu dinheiro, seu visual.', 5);
+        say('Take a seat. A cut, a colour — your money, your look.', 5);
         return;
       }
-      objective('UM VISUAL NOVO', 'Entre na CORTES CUTS — está no seu mapa');
+      objective('A NEW LOOK', 'Walk in at CORTES CUTS — it\'s on your map');
       if (barberAt && GAME.nav && !GAME.nav.dest && U.dist2(f.x, f.z, barberAt.x, barberAt.z) > 30 * 30) route(barberAt.x, barberAt.z);
       if (a || stepT > 300 || walkedOff(barberAt, 700)) wrap(null);
       return;
@@ -572,7 +572,7 @@ GAME.guide = (function () {
       var changed = shopLook !== null && shopLook !== JSON.stringify(prefs().outfit || {});
       // out of the chair: she waits for you on the pavement
       if (P.interior || (GAME.interiors && GAME.interiors.busy)) {
-        if (!changed) objective('UM VISUAL NOVO', 'Vá até o balcão nos fundos');
+        if (!changed) objective('A NEW LOOK', 'Step up to the counter at the back');
         else clearHud();
         return;
       }
@@ -597,19 +597,19 @@ GAME.guide = (function () {
     now: function () {
       return {
         ride: rideText() + '.',
-        ring: 'Entre no anel de entrega no seu mapa e pare dentro dele.',
-        job: 'Faça as entregas — siga a linha no seu radar.',
-        paid: 'Bom trabalho. Espere um segundo.',
-        barber: 'Vá até a CORTES CUTS — está no seu mapa — e entre pelo tapete.',
-        counter: 'Vá até o balcão nos fundos e escolha um visual.',
-        outro: 'A THREADS cuida das roupas — quer que eu marque no seu mapa?'
+        ring: 'Drive into the delivery ring on your map and stop in it.',
+        job: 'Get the deliveries done — follow the line on your radar.',
+        paid: 'Nice work. Hang on a second.',
+        barber: 'Get yourself to CORTES CUTS — it\'s on your map — and walk in off the mat.',
+        counter: 'Step up to the counter at the back and pick a look.',
+        outro: 'THREADS does the clothes — want it marked on your map?'
       }[step] || '';
     },
     get step() { return step; },
     // the way to the first ring, while its clock runs: the pause screen's
     // ABANDON takes you back to the club (hud.js, missions.abandon)
-    get activeJob() { return reaching() && backT < 0 && !(GAME.missions && GAME.missions.active) ? { def: { name: 'VOLTA DA PRAIA' } } : null; },
-    abandon: function () { if (!reaching() || backT >= 0) return false; back('começando de novo.'); return true; },
+    get activeJob() { return reaching() && backT < 0 && !(GAME.missions && GAME.missions.active) ? { def: { name: 'BEACH RUN' } } : null; },
+    abandon: function () { if (!reaching() || backT >= 0) return false; back('starting over.'); return true; },
     // (headless) the clock to the ring, and a restart under way
     get reachTime() { return reachT; },
     get goingBack() { return backT >= 0; },

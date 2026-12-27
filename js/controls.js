@@ -9,12 +9,12 @@
 GAME.controls = (function () {
   // the actions you can rebind, by the key the game asks for, in screen order
   var ACTIONS = [
-    ['KeyW', 'Avançar / acelerar'], ['KeyS', 'Voltar / frear'], ['KeyA', 'Esquerda'], ['KeyD', 'Direita'],
-    ['Space', 'Pular · escalar · freio de mão'], ['ShiftLeft', 'Correr · descer'], ['KeyF', 'Entrar / sair do veículo'],
-    ['KeyQ', 'Alvo à esquerda · atirar do carro à esquerda'], ['KeyE', 'Alvo à direita · atirar do carro à direita'], ['Tab', 'Mirar travando (alternar)'],
-    ['KeyJ', 'Começar trabalho'], ['KeyX', 'Abandonar missão (2x)'], ['KeyZ', 'Roda de armas (segure) · próxima arma (toque)'], ['KeyC', 'Tirar foto'], ['KeyV', 'Ver última foto'], ['KeyL', 'Chamar Lola'], ['Backquote', 'Truques'], ['KeyG', 'Buzina · sirene'], ['Comma', 'Rádio anterior'], ['Period', 'Rádio seguinte'],
-    ['KeyY', 'Tentar de novo'], ['KeyP', 'Mapa'], ['KeyM', 'Mudo'], ['KeyH', 'Ocultar dicas'], ['KeyT', 'Filtro CRT'],
-    ['KeyR', 'Continuar após MORTO / PRESO']
+    ['KeyW', 'Forward / throttle'], ['KeyS', 'Back / brake'], ['KeyA', 'Left'], ['KeyD', 'Right'],
+    ['Space', 'Jump · climb · handbrake'], ['ShiftLeft', 'Sprint · descend'], ['KeyF', 'Enter / exit vehicle'],
+    ['KeyQ', 'Target left · drive-by left'], ['KeyE', 'Target right · drive-by right'], ['Tab', 'Aim lock (toggle)'],
+    ['KeyJ', 'Start a job'], ['KeyX', 'Abandon the mission (twice)'], ['KeyZ', 'Weapon wheel (hold) · next weapon (tap)'], ['KeyC', 'Take a photo'], ['KeyV', 'View your last photo'], ['KeyL', 'Call Lola'], ['Backquote', 'Cheats'], ['KeyG', 'Horn · siren'], ['Comma', 'Radio back'], ['Period', 'Radio next'],
+    ['KeyY', 'Retry a failed run'], ['KeyP', 'Map'], ['KeyM', 'Mute'], ['KeyH', 'Hide the hints'], ['KeyT', 'CRT filter'],
+    ['KeyR', 'Continue after WASTED / BUSTED']
   ];
   var IS_ACTION = {};
   ACTIONS.forEach(function (a) { IS_ACTION[a[0]] = true; });
@@ -172,7 +172,7 @@ GAME.controls = (function () {
     }
     if (!pad.on) {
       pad.on = true;
-      if (!toldPad && GAME.started) { toldPad = true; GAME.hud.message('Controle conectado — analógicos para mover e olhar, RT/LT acelerar e frear (atirar e mirar a pé), A pular, Y veículo, Start pausa.', 6); }
+      if (!toldPad && GAME.started) { toldPad = true; GAME.hud.message('Controller connected — sticks to move and look, RT/LT throttle and brake (fire and aim on foot), A jump, Y vehicle, Start pause.', 6); }
     }
     var ax = g.axes || [], bt = g.buttons || [];
     pad.lx = axis(ax[0] || 0); pad.ly = axis(ax[1] || 0);
@@ -240,22 +240,22 @@ GAME.controls = (function () {
     box.innerHTML = ACTIONS.map(function (a) {
       var w = waiting === a[0];
       return '<div class="crow"><span>' + a[1] + '</span><span class="mbtn ckey' + (w ? ' wait' : '') + '" data-a="' + a[0] + '">' +
-        (w ? 'aperte uma tecla…' : keyLabel(a[0])) + '</span></div>';
+        (w ? 'press a key…' : keyLabel(a[0])) + '</span></div>';
     }).join('');
     Array.prototype.forEach.call(box.querySelectorAll('.ckey'), function (el) {
       el.addEventListener('click', function (e) { e.stopPropagation(); waiting = el.getAttribute('data-a'); render(); });
     });
     $('ctl-sens').textContent = 'MOUSE: ' + sens.toFixed(2) + '×';
-    $('ctl-invert').textContent = 'INVERTER Y: ' + (invertY ? 'LIGADO' : 'DESLIGADO');
-    $('ctl-fov').textContent = 'CAMPO DE VISÃO: ' + fov + '°';
-    $('ctl-pad').textContent = pad.on ? '🎮 Controle conectado — ' + PAD_LAYOUT
-      : '🎮 Conecte um controle e aperte um botão — funciona na hora';
+    $('ctl-invert').textContent = 'INVERT Y: ' + (invertY ? 'ON' : 'OFF');
+    $('ctl-fov').textContent = 'FIELD OF VIEW: ' + fov + '°';
+    $('ctl-pad').textContent = pad.on ? '🎮 Controller connected — ' + PAD_LAYOUT
+      : '🎮 Plug in a controller and press a button — it works straight away';
     paintSel();
   }
   // the whole pad, said once where the keys are listed (it is not rebindable)
-  var PAD_LAYOUT = 'analógico esquerdo mover · analógico direito olhar · RT atirar / acelerar · LT mirar / frear · A pular, freio de mão · ' +
-    'B correr · X trabalho · Y entrar / sair · LB / RB alvo, atirar do carro · L3 foto · R3 buzina · Direcional ↑ tentar de novo, ↓ arma (segure para a roda), ← → rádio · ' +
-    'BACK mapa · START pausa (Lola, abandonar, tela cheia e o resto estão lá).';
+  var PAD_LAYOUT = 'left stick move · right stick look · RT fire / throttle · LT aim / brake · A jump, handbrake · ' +
+    'B sprint · X job · Y get in / out · LB / RB target, drive-by · L3 photo · R3 horn · D-pad ↑ retry, ↓ weapon (hold for the wheel), ← → radio · ' +
+    'BACK map · START pause (Lola, abandon, full screen and the rest are there).';
   // The screen's own buttons, for the arrows and a pad's D-pad: a pad could
   // open this screen and not change a thing on it — invert-Y and the look
   // speed (the right stick turns at it too) were out of reach.

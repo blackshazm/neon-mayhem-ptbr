@@ -164,7 +164,7 @@ GAME.tapes = (function () {
     GAME.audio.pickup();
     GAME.haptics.pickup();
     GAME.fx.spawn(t.x, t.y + 1, t.z, { count: 10, color: 0xff8fc8, spread: 2, vy: 2.5, life: 0.6, grav: -4, keep: true });
-    GAME.hud.message('FITA PERDIDA  ' + n + ' / ' + all + '   ·   +$250', 3.5);
+    GAME.hud.message('LOST TAPE  ' + n + ' / ' + all + '   ·   +$250', 3.5);
     if (GAME.lola) GAME.lola.first('tape');
     GAME.track('tape-found');
     for (var i = 0; i < MILESTONES.length; i++) {
@@ -177,15 +177,15 @@ GAME.tapes = (function () {
         if (n >= all) {
           GAME.prefs = GAME.prefs || {};
           GAME.prefs.tapeDeck = true;
-          GAME.hud.message('TODAS AS ' + all + ' FITAS PERDIDAS!  +$' + m[1].toLocaleString() + '  ·  o DJ voltou ao ar — TAPE DECK FM em todo rádio de carro', 8);
+          GAME.hud.message('ALL ' + all + ' LOST TAPES!  +$' + m[1].toLocaleString() + '  ·  the DJ is back on the air — TAPE DECK FM is on every car radio', 8);
           GAME.track('all-tapes');
           GAME.share.show({
-            slug: 'all-tapes', eyebrow: 'Costa Rosa · 1986', title: 'TODAS AS ' + all + ' FITAS PERDIDAS',
-            subtitle: 'Todas as fitas encontradas — a rádio pirata voltou', accent: '#ff4fa3',
-            stats: [{ label: 'Fitas', value: all + ' / ' + all }, { label: 'Prêmio', value: '$' + m[1].toLocaleString() }, { label: 'Desbloqueado', value: 'TAPE DECK FM' }]
+            slug: 'all-tapes', eyebrow: 'Costa Rosa · 1986', title: 'ALL ' + all + ' LOST TAPES',
+            subtitle: 'Every mixtape found — the pirate station is back', accent: '#ff4fa3',
+            stats: [{ label: 'Tapes', value: all + ' / ' + all }, { label: 'Payout', value: '$' + m[1].toLocaleString() }, { label: 'Unlocked', value: 'TAPE DECK FM' }]
           });
         } else {
-          GAME.hud.message(at + ' FITAS PERDIDAS  ·  +$' + m[1].toLocaleString() + '  ·  faltam ' + (all - n), 5);
+          GAME.hud.message(at + ' LOST TAPES  ·  +$' + m[1].toLocaleString() + '  ·  ' + (all - n) + ' still out there', 5);
         }
       }
     }

@@ -13,7 +13,7 @@
 // some way nobody predicted, one press puts it back.
 GAME.chaos = (function () {
   var KEY = 'nm_chaos';
-  var NAMES = ['DESLIGADO', 'CALMA', 'NORMAL', 'VIVA', 'CAOS'];
+  var NAMES = ['OFF', 'CALM', 'NORMAL', 'LIVELY', 'MAYHEM'];
 
   // One row per level. Rates are per-second-per-candidate unless noted; the
   // chances are rolled once per provocation.
@@ -53,11 +53,11 @@ GAME.chaos = (function () {
   // is a player reporting two fights in a quarter of an hour, and they did.
   var ROWS = [
     // name    react  fight  spark  range  armed  police  maxFights
-    ['DESLIGADO',    0,     0,     0,     0,     0,     false,  0],
-    ['CALMA',   0.55,  0.10,  0.020, 10,    0,     true,   1],
+    ['OFF',    0,     0,     0,     0,     0,     false,  0],
+    ['CALM',   0.55,  0.10,  0.020, 10,    0,     true,   1],
     ['NORMAL', 0.85,  0.28,  0.060, 14,    0.02,  true,   3],
-    ['VIVA', 1,     0.50,  0.110, 28,    0.06,  true,   5],
-    ['CAOS', 1,     0.85,  0.300, 42,    0.18,  true,   8]
+    ['LIVELY', 1,     0.50,  0.110, 28,    0.06,  true,   5],
+    ['MAYHEM', 1,     0.85,  0.300, 42,    0.18,  true,   8]
   ];
 
   // LIVELY. The city being too quiet is the thing being fixed, so the default

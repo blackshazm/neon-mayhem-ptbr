@@ -5,8 +5,8 @@
 // Fill a list and the buyer pays a bonus on top.
 GAME.exporter = (function () {
   var LISTS = [
-    { name: 'LISTA UM', bonus: 4000, cars: ['sedan', 'taxi', 'van', 'sports', 'motorcycle', 'police'] },
-    { name: 'LISTA DOIS', bonus: 8000, cars: ['ambulance', 'pickup', 'limo', 'buggy', 'icecream', 'superbike'] }
+    { name: 'LIST ONE', bonus: 4000, cars: ['sedan', 'taxi', 'van', 'sports', 'motorcycle', 'police'] },
+    { name: 'LIST TWO', bonus: 8000, cars: ['ambulance', 'pickup', 'limo', 'buggy', 'icecream', 'superbike'] }
   ];
   var PAY = { sedan: 600, taxi: 700, van: 800, sports: 1500, motorcycle: 900, police: 1800,
     ambulance: 1400, pickup: 1100, limo: 2200, buggy: 1000, icecream: 1600, superbike: 3000 };
@@ -102,12 +102,12 @@ GAME.exporter = (function () {
     c.fillStyle = '#10141c'; c.fillRect(0, 0, 256, 256);
     c.strokeStyle = '#ffb35a'; c.lineWidth = 4; c.strokeRect(2, 2, 252, 252);
     c.fillStyle = '#ffb35a'; c.font = '900 20px "Segoe UI", Arial, sans-serif'; c.textAlign = 'center';
-    c.fillText('EXPORTAR — PROCURADOS', 128, 26);
+    c.fillText('EXPORT — WANTED', 128, 26);
     c.textAlign = 'left'; c.font = '700 13px "Segoe UI", Arial, sans-serif';
     var y = 48;
     LISTS.forEach(function (L) {
       c.fillStyle = done(L) ? '#7dff6a' : '#9fd8ff';
-      c.fillText(L.name + (done(L) ? ' — PRONTO' : ''), 12, y); y += 16;
+      c.fillText(L.name + (done(L) ? ' — DONE' : ''), 12, y); y += 16;
       L.cars.forEach(function (t) {
         var got = !!prefs()[t];
         c.fillStyle = got ? '#5a6a5a' : '#f4ecff';
@@ -139,10 +139,10 @@ GAME.exporter = (function () {
     ring.visible = d2 < 300 * 300 && !GAME.onJob();
     if (d2 > 40 * 40 || P.state !== 'alive') { hint = ''; return; }
     var car = P.inCar && P.car;
-    if (!car) { hint = 'EXPORTAR — traga um carro do quadro para o anel'; return; }
-    if (!wanted(car.type)) { hint = prefs()[car.type] ? 'EXPORTAR — já enviou um desses' : 'EXPORTAR — ninguém quer um ' + label(car.type); return; }
-    if (car.hp < car.spec.hp * MIN_HP) { hint = 'EXPORTAR — querem inteiro. Conserte antes.'; return; }
-    hint = 'EXPORTAR — ' + label(car.type) + ': entre no anel e pare';
+    if (!car) { hint = 'EXPORT — bring a car off the board into the ring'; return; }
+    if (!wanted(car.type)) { hint = prefs()[car.type] ? 'EXPORT — already shipped one of those' : 'EXPORT — nobody wants a ' + label(car.type); return; }
+    if (car.hp < car.spec.hp * MIN_HP) { hint = 'EXPORT — they want it in one piece. Fix it up first.'; return; }
+    hint = 'EXPORT — ' + label(car.type) + ' wanted: drive into the ring and stop';
     if (d2 < RING_R * RING_R && Math.abs(car.speed) < 1.5 && !(GAME.missions && GAME.missions.active)) ship(car);
   }
   // Shipping a car. It used to be one frame: you were pulled out of the seat,
@@ -271,17 +271,17 @@ GAME.exporter = (function () {
     if (scene && !car.gone) GAME.vehicles.removeCar(car);
     GAME.addCash(S.pay + S.bonus);
     GAME.audio.sting('win');
-    GAME.hud.message('EXPORTADO: ' + label(S.type) + '  +$' + S.pay + (S.bonus ? '  ·  ' + S.list.name + ' COMPLETA  +$' + S.bonus : ''), 4.5);
+    GAME.hud.message('EXPORTED: ' + label(S.type) + '  +$' + S.pay + (S.bonus ? '  ·  ' + S.list.name + ' COMPLETE  +$' + S.bonus : ''), 4.5);
     if (S.bonus && GAME.hud.pager) GAME.hud.pager('LOLA', 'Heard you filled a whole list down at the docks. The buyer wants to know who you are. I said nobody.', 7);
     var n = 0, all = 0;
     LISTS.forEach(function (L) { L.cars.forEach(function (t) { all++; if (prefs()[t]) n++; }); });
-    var stats = [{ label: 'Pago', value: '$' + S.pay.toLocaleString() }, { label: 'Estado', value: Math.round(S.cond * 100) + '%' }];
-    stats.push(S.bonus ? { label: 'Bônus da lista', value: '$' + S.bonus.toLocaleString() } : { label: 'Quadro', value: n + ' / ' + all });
+    var stats = [{ label: 'Paid', value: '$' + S.pay.toLocaleString() }, { label: 'Condition', value: Math.round(S.cond * 100) + '%' }];
+    stats.push(S.bonus ? { label: 'List bonus', value: '$' + S.bonus.toLocaleString() } : { label: 'Board', value: n + ' / ' + all });
     if (GAME.share) GAME.share.show({
       slug: 'export-' + S.type,
-      eyebrow: 'DOCAS DE PUERTO VIEJO · EXPORTAR',
-      title: 'EXPORTADO',
-      subtitle: label(S.type) + ' — no próximo barco',
+      eyebrow: 'PUERTO VIEJO DOCKS · EXPORT',
+      title: 'EXPORTED',
+      subtitle: label(S.type) + ' — on the next boat out',
       accent: '#ffb35a',
       stats: stats
     });

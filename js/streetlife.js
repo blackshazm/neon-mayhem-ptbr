@@ -110,7 +110,7 @@ GAME.streetlife = (function () {
       if (cop && !cop.gone && cop.ai) { cop.ai.follow = null; cop.ai.desired = 0.01; ev.holdT = 8; }   // (0 reads as unset)
       if (mine) {
         GAME.track('street-chase-stopped');
-        pay(250, 'PRISÃO EM FLAGRANTE — a polícia agradece.');
+        pay(250, "CITIZEN'S ARREST — the department thanks you.");
         if (GAME.herald) GAME.herald.front('hero', { what: 'getaway' });
       }
       ev.kind = 'chaseDone';
@@ -167,8 +167,8 @@ GAME.streetlife = (function () {
     GAME.audio.yelp(shop.at.x, shop.at.z);
     var stolen = B && B.owns(shop.id) ? B.robbed(shop.id) : 0;
     say(B && B.owns(shop.id)
-      ? '“PARE, LADRÃO!” — seu lugar, ' + shop.name + ', foi assaltado' + (stolen ? ', e ele levou o caixa — $' + stolen.toLocaleString() + '.' : '.') + ' Ele está fugindo.'
-      : '“PARE, LADRÃO!” — ' + shop.name + ' foi assaltado. O ladrão está fugindo.', 4.5);
+      ? '"STOP, THIEF!" — your place, ' + shop.name + ', has been held up' + (stolen ? ', and he has the till — $' + stolen.toLocaleString() + '.' : '.') + ' He\'s running for it.'
+      : '"STOP, THIEF!" — ' + shop.name + ' has been held up. The thief is running for it.', 4.5);
     ev = { kind: 'robbery', t: 0, thief: thief, shop: shop, near: false, stolen: stolen,
       downX: -inn.z * side, downZ: inn.x * side, turned: false };
     return true;
@@ -191,15 +191,15 @@ GAME.streetlife = (function () {
       // yours, if it was you that put him down (a passing car is not a hero)
       if (th.byPlayer) {
         GAME.track('street-thief-stopped');
-        say('Ladrão no chão — a grana está na calçada.', 3.5);
+        say('Thief down — the takings are on the pavement.', 3.5);
         if (GAME.herald) GAME.herald.front('hero', { what: 'thief', shop: ev.shop.name });
-      } else if (ev.near) say('Alguém parou o ladrão — a sacola está na calçada.', 3);
+      } else if (ev.near) say('Somebody\'s stopped the thief — the bag is on the pavement.', 3);
       end();
       return;
     }
     if (th.gone || d > 150 || ev.t > 55) {
-      if (ev.stolen) say('O ladrão fugiu com sua grana — $' + ev.stolen.toLocaleString() + '.', 3);
-      else if (ev.near) say('O ladrão fugiu com ela.', 2.5);
+      if (ev.stolen) say('The thief got away with your takings — $' + ev.stolen.toLocaleString() + '.', 3);
+      else if (ev.near) say('The thief got away with it.', 2.5);
       end();
     }
   }
@@ -238,14 +238,14 @@ GAME.streetlife = (function () {
     van.armoured = true; van.keep = true;
     GAME.vehicles.armourVan(van);
     ev = { kind: 'van', t: 0, van: van, hp0: van.hp, aimAt: 0, panel: false, said: '', seen: false, hit: false, taken: false };
-    if (GAME.hud.pager) GAME.hud.pager('LOLA', 'Tem uma van de segurança fazendo a ronda perto de você — SEGURANÇA na lateral, luz âmbar no teto. É o ponto circulado no radar, e o $ no mapa. Bata forte o bastante e as portas traseiras cedem. Ou tome a van, despiste a polícia e traga ao meu depósito junto ao porto — meu pessoal abre direito.');
+    if (GAME.hud.pager) GAME.hud.pager('LOLA', 'There\'s a security van doing its rounds near you — SECURITY down the side, amber light on the roof. It\'s the ringed dot on your radar, and the $ on your map. Hit it hard enough and the back doors give. Or take it off them, lose the law, and bring it to my lock-up by the harbour — my people will open it properly.');
     return true;
   }
   // the objective line, while the van is yours to deal with: near it, or in it
   function vanPanel(text) {
     var M = GAME.missions, busy = M && M.active || GAME.heist && GAME.heist.busy || GAME.strangers && GAME.strangers.busy;
     if (text && !busy) {
-      if (!ev.panel) { GAME.hud.missionStart('VAN DE SEGURANÇA', text); ev.panel = true; ev.said = text; }
+      if (!ev.panel) { GAME.hud.missionStart('SECURITY VAN', text); ev.panel = true; ev.said = text; }
       else if (ev.said !== text) { GAME.hud.missionObjective(text); ev.said = text; }
     } else if (ev.panel) {
       if (!busy) GAME.hud.missionEnd();
@@ -266,7 +266,7 @@ GAME.streetlife = (function () {
       }
       GAME.police.setWanted(Math.max(GAME.police.wanted, 3));
       GAME.track('street-van-robbed');
-      say('As portas traseiras cederam — três sacolas na rua. Todo policial da cidade ouviu isso.', 4);
+      say('The back doors give — three bags on the road. Every cop in town heard that.', 4);
       if (GAME.herald) GAME.herald.front('van', {});
       end();
       return;
@@ -276,7 +276,7 @@ GAME.streetlife = (function () {
     if (inIt && !ev.taken) {
       ev.taken = true;
       GAME.police.setWanted(Math.max(GAME.police.wanted, 2));
-      say('O guarda avisou. Leve a van ao depósito da Lola, junto ao porto.', 4);
+      say('The guard\'s called it in. Get the van to Lola\'s lock-up by the harbour.', 4);
     }
     if (ev.taken) {
       var L = lockup();
@@ -294,8 +294,8 @@ GAME.streetlife = (function () {
         GAME.vehicles.removeCar(gone);
         GAME.hud.fadeSet(0);
         GAME.track('street-van-delivered');
-        pay(VAN_PAY, 'O pessoal da Señora põe a van lá dentro e abre.');
-        if (GAME.hud.pager) GAME.hud.pager('LOLA', 'ISSO sim é uma entrega. Não vire hábito onde alguém pode ver.');
+        pay(VAN_PAY, 'The Señora\'s people roll the van inside and open it up.');
+        if (GAME.hud.pager) GAME.hud.pager('LOLA', 'Now THAT is a delivery. Don\'t make a habit of it where anybody can see you.');
         if (GAME.herald) GAME.herald.front('van', {});
         return;
       }
@@ -304,16 +304,16 @@ GAME.streetlife = (function () {
       // ...and not with the law behind you: she will not open the door on
       // a van with cruisers on it. The loot is yours only once you've lost them.
       if (atDoor && hot) {
-        if (ev.t >= (ev.hotT || 0)) { ev.hotT = ev.t + 5; say('Quente demais — a Lola não abre com a polícia atrás de você. Despiste, depois entre.', 4); }
+        if (ev.t >= (ev.hotT || 0)) { ev.hotT = ev.t + 5; say('Too hot — Lola won\'t open up with the law on you. Lose them, then bring it in.', 4); }
       } else if (atDoor && Math.abs(van.speed) < 3) {
         ev.inside = ev.t;
         GAME.hud.fadeSet(1);
         vanPanel(null);
         return;
       }
-      vanPanel(!inIt ? 'Volte para a van — depósito da Lola, junto ao porto.'
-        : hot ? 'Despiste a polícia — a Lola não recebe com calor. Depois, o depósito dela junto ao porto.'
-          : 'Leve ao depósito da Lola, junto ao porto — o $ no mapa.');
+      vanPanel(!inIt ? 'Get back in the van — Lola\'s lock-up by the harbour.'
+        : hot ? 'Lose the law — Lola won\'t take it in hot. Then her lock-up by the harbour.'
+          : 'Get it to Lola\'s lock-up by the harbour — the $ on your map.');
       if (van.gone || p.state !== 'alive' || U.dist2(van.pos.x, van.pos.z, f.x, f.z) > VAN_LOST * VAN_LOST) end();
       return;
     }
@@ -321,9 +321,9 @@ GAME.streetlife = (function () {
     if (van.gone || away2 > VAN_LOST * VAN_LOST || ev.t > VAN_SECS) { end(); return; }
     // close by: what it is, what to do, and how much the doors have left
     if (away2 < VAN_NEAR * VAN_NEAR) {
-      if (!ev.seen) { ev.seen = true; say('A van de segurança. Bata ou atire até as portas traseiras cederem — ou leve ao depósito da Lola.', 5); }
+      if (!ev.seen) { ev.seen = true; say('The security van. Ram it or shoot it till the back doors give — or take it to Lola\'s lock-up.', 5); }
       var left = Math.max(0, Math.round(100 * (van.hp - ev.hp0 * DOORS) / (ev.hp0 * (1 - DOORS))));
-      vanPanel('Bata ou atire — as portas traseiras estão a ' + left + '%. Ou leve ao depósito da Lola.');
+      vanPanel('Ram it or shoot it — the back doors are at ' + left + '%. Or take it to Lola\'s lock-up.');
     } else vanPanel(null);
     // hit, it runs: foot down, and away from you
     if (!ev.hit && van.hp < ev.hp0 * 0.97 && van.byPlayer) { ev.hit = true; ev.aimAt = 0; if (van.ai) van.ai.desired = 16; }
@@ -454,7 +454,7 @@ GAME.streetlife = (function () {
       // crashed out mid-race: the flag is still up, and it is yours to take
       if (racer.state !== 'race') { dropRacer(); return; }
       racer.solo = true;
-      say('Eles bateram — a bandeira é sua, se quiser.', 3);
+      say('They\'ve crashed out — the flag is yours if you want it.', 3);
     }
     if (!p.inCar || !mine || mine.dead || p.state !== 'alive') { dropRacer(); return; }
     var c = r.controls;
@@ -470,7 +470,7 @@ GAME.streetlife = (function () {
       if (d < 2.2 && Math.abs(r.speed) < 1.2) {
         racer.state = 'rev'; racer.t = 0;
         GAME.vehicles.honk(r);
-        say('Alguém emparelha e acelera para você — pé no fundo até a bandeira, ' + Math.round(RACE_LEN / 50) * 50 + ' m adiante. Ou não.', 4.5);
+        say('Somebody pulls up alongside and revs at you — floor it to race to the flag, ' + Math.round(RACE_LEN / 50) * 50 + ' m up the road. Or don\'t.', 4.5);
         racer.marker = finishMarker(racer.fin[0], racer.fin[1]);
       }
       if (racer.t > 14 || Math.abs(mine.speed) > 3) dropRacer();
@@ -481,11 +481,11 @@ GAME.streetlife = (function () {
       if (mine.speed > 3 && mine.controls && mine.controls.throttle > 0.5) {
         racer.state = 'race'; racer.t = 0;
         GAME.track('street-race-started');
-        say('VÁ!', 1.2);
+        say('GO!', 1.2);
         GAME.audio.pickup();
       } else if (racer.t > 6 || Math.abs(mine.speed) > 3) {
         // no takers: off they go
-        say('Não? Como quiser.', 2);
+        say('No? Suit yourself.', 2);
         dropRacer();
       }
       return;
@@ -495,17 +495,17 @@ GAME.streetlife = (function () {
     var f = racer.fin;
     if (U.dist2(mine.pos.x, mine.pos.z, f[0], f[1]) < FINISH_R * FINISH_R) {
       GAME.track('street-race-won');
-      pay(300, racer.solo ? 'Você pega a bandeira — eles nem chegaram.' : 'Você os vence na bandeira.');
+      pay(300, racer.solo ? 'You take the flag — they never made it.' : 'You take them at the flag.');
       dropRacer(true);
       return;
     }
     if (!racer.solo && U.dist2(r.pos.x, r.pos.z, f[0], f[1]) < FINISH_R * FINISH_R) {
       GAME.track('street-race-lost');
-      say('Eles vencem por um comprimento.', 3);
+      say('They take it by a length.', 3);
       dropRacer(true);
       return;
     }
-    if (racer.t > 70) { say('A corrida acaba sem graça.', 2); dropRacer(); }
+    if (racer.t > 70) { say('The race peters out.', 2); dropRacer(); }
   }
 
   // ---------- the running order ----------

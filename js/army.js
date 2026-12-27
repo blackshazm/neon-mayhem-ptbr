@@ -98,7 +98,7 @@ GAME.army = (function () {
         if (!told) {
           told = true;
           var pad = GAME.controls && GAME.controls.usingPad && GAME.controls.usingPad();
-          GAME.hud.message('MASTODON — a torre segue sua mira, ' + (GAME.isTouch ? 'FIRE' : pad ? 'RB' : 'LMB') + ' atira o canhão.', 4);
+          GAME.hud.message('MASTODON — the turret follows your aim, ' + (GAME.isTouch ? 'FIRE' : pad ? 'RB' : 'LMB') + ' fires the cannon.', 4);
         }
         turretTo(car, GAME.cam.yaw, dt);
         var pull = (inp.lmbPressed || inp.lmb || T.fire || T.driveByAuto || GAME.key('KeyQ') || GAME.key('KeyE'));

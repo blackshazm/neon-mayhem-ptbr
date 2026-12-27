@@ -1,0 +1,34 @@
+{
+  "name": "neon-mayhem-ptbr",
+  "version": "1.0.0",
+  "description": "**Costa Rosa, 1986.** A neon open world you play in your browser. Steal a ride, outrun the heat, take a job, buy a condo with the takings. Or just cruise the beachfront at night with the radio on.",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs",
+    "test": "test"
+  },
+  "dependencies": {
+    "playwright": "^1.66.1",
+    "playwright-core": "^1.66.1"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^9.2.1",
+    "@capacitor/cli": "^9.2.1",
+    "@capacitor/core": "^9.2.1"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pranshuparmar/neon-mayhem.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/pranshuparmar/neon-mayhem/issues"
+  },
+  "homepage": "https://github.com/pranshuparmar/neon-mayhem#readme"
+}

@@ -14,3 +14,29 @@ npm-debug.log*
 /dist/
 /screenshots/
 *.local
+
+# Android / Capacitor build outputs
+/android/app/build/
+/android/app/.gradale-cap/
+/android/build/
+
+# APK files
+*.apk
+*.aab
+
+# WWW directory (copied to capacitor, not source)
+/www/
+
+# Environment files (never commit secrets)
+.env
+.env.*
+!.env.example
+
+# Capacitor generated files
+capacitor.config.json
+capacitor.config.json.bak
+
+# Android specific
+local.properties
+gradle.properties
+!**/gradle.properties

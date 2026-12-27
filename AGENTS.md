@@ -33,3 +33,4 @@ Projeto: tradução PT-BR do Neon Mayhem (repo original: pranshuparmar/neon-mayh
 - Só no Marco 6. Pasta web do APK contém apenas `index.html`, `js/` e `media/` (sem `test/`, `docs/`, `.git`, plano ou analytics).
 - appId só muda com decisão do Weslley antes de qualquer publicação.
 - Keystore e senha são só do Weslley, fora do repositório e fora de prompt.
+- **Ambiente já existe neste PC — leia `docs/AMBIENTE-PC.md` antes de alegar falta de JDK/SDK.** JAVA_HOME = `C:\Program Files\Android\Android Studio\jbr`; ANDROID_SDK_ROOT = `C:\Users\Pc\AppData\Local\Android\Sdk`. Não instale JDK nem pause pedindo instalação: configure as variáveis só para a sessão de build, confira `java -version` e rode o `gradlew assembleDebug`.

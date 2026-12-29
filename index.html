@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>NEON MAYHEM — Costa Rosa, 1986 · play free in your browser</title>
-<meta name="description" content="Steal a ride and cruise a neon open world at night — race, deliver, evade the heat, or just drive. A free, fan-made, browser-playable open-world game set in Costa Rosa, 1986.">
+<title>NEON MAYHEM — Costa Rosa, 1986 · jogue grátis no navegador</title>
+<meta name="description" content="Pegue um carro e cruze um mundo aberto neon à noite — corra, entregue, fuja da polícia ou só dirija. Jogo de mundo aberto grátis, feito por fãs, no navegador, em Costa Rosa, 1986.">
 <meta name="theme-color" content="#0b0714">
 <!-- iPhone has no fullscreen for pages: from the home screen it runs as a
      full-screen app instead (main.js toggleFullscreen says so) -->
@@ -16,15 +16,15 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Neon Mayhem">
 <meta property="og:title" content="NEON MAYHEM — Costa Rosa, 1986">
-<meta property="og:description" content="Steal a ride and cruise a neon open world at night — race, deliver, evade the heat, or just drive. Free, in your browser.">
+<meta property="og:description" content="Pegue um carro e cruze um mundo aberto neon à noite — corra, entregue, fuja da polícia ou só dirija. Grátis, no navegador.">
 <meta property="og:url" content="https://pranshuparmar.github.io/neon-mayhem/">
 <meta property="og:image" content="https://pranshuparmar.github.io/neon-mayhem/media/social-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Neon Mayhem — a night drive down a neon-lit boulevard in Costa Rosa, 1986">
+<meta property="og:image:alt" content="Neon Mayhem — um passeio noturno por uma rua iluminada em neon em Costa Rosa, 1986">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="NEON MAYHEM — Costa Rosa, 1986">
-<meta name="twitter:description" content="Steal a ride and cruise a neon open world at night — race, deliver, evade the heat, or just drive. Free, in your browser.">
+<meta name="twitter:description" content="Pegue um carro e cruze um mundo aberto neon à noite — corra, entregue, fuja da polícia ou só dirija. Grátis, no navegador.">
 <meta name="twitter:image" content="https://pranshuparmar.github.io/neon-mayhem/media/social-card.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%231b0b33'/%3E%3Ccircle cx='8' cy='7' r='4' fill='%23ff4fa3'/%3E%3Crect y='11' width='16' height='2' fill='%2338e8ff'/%3E%3C/svg%3E">
 <style>
@@ -287,6 +287,25 @@
   #controls-card b { color:#9df3ff; }
   #title-footer { position:absolute; bottom:10px; width:100%; text-align:center; color:rgba(210,220,255,.55); font-size:11.5px; padding:0 12px; }
   #title-best { margin-top:10px; color:#ffe08a; font-size:14px; text-shadow:0 0 8px rgba(255,190,60,.6); }
+  /* multiplayer lobby (multiplayer.js): inside the title screen, own clicks */
+  #mp-lobby { margin-top:14px; color:#d8ecff; font-size:12.5px; background:rgba(8,4,20,.62);
+    border:1px solid rgba(120,220,255,.4); border-radius:10px; padding:10px 14px; max-width:min(94vw,560px); }
+  #mp-title { color:#9df3ff; font-weight:900; letter-spacing:2px; font-size:13px; margin-bottom:6px; text-shadow:0 0 8px rgba(60,220,255,.7); }
+  #mp-lobby .mrow { display:flex; gap:6px; align-items:center; justify-content:center; flex-wrap:wrap; margin:4px 0; }
+  #mp-lobby input { font:inherit; font-weight:700; color:#ffe8f6; background:rgba(16,6,30,.9);
+    border:1px solid rgba(255,150,210,.55); border-radius:8px; padding:7px 10px; min-width:0; }
+  #mp-name { width:170px; } #mp-code { width:120px; text-transform:uppercase; letter-spacing:2px; text-align:center; }
+  #mp-server { width:300px; max-width:62vw; font-size:11px; }
+  #mp-lobby .mbtn { margin:2px 0; padding:7px 16px; font-size:13px; }
+  #mp-status { color:#9fd8ff; margin-top:6px; line-height:1.45; }
+  #mp-status.bad { color:#ff9a9a; }
+  /* quick-chat bar (multiplayer.js, key Y): phrases on buttons / keys 1-6 */
+  #mp-chat { position:fixed; left:50%; bottom:15%; transform:translateX(-50%); z-index:45;
+    display:none; flex-wrap:wrap; justify-content:center; gap:2px; max-width:94vw;
+    background:rgba(10,4,20,.78); border:1px solid rgba(255,105,180,.6); border-radius:12px; padding:8px 10px; }
+  #mp-chat .mbtn { margin:3px 2px; padding:7px 13px; font-size:13px; }
+  @media (max-height:560px) { #mp-lobby { margin-top:8px; margin-bottom:30px; padding:7px 10px; } #mp-status { font-size:11px; } #title-footer { font-size:9px; bottom:2px; }
+    #title-screen { justify-content:flex-start; overflow-y:auto; padding-top:6px; } }
 
   /* overlay screens center their content, but when a short screen makes it
      overflow, `safe center` + overflow-y lets it scroll instead of clipping
@@ -628,20 +647,20 @@
     <div id="mission-timer"></div>
   </div>
   <div class="panel" id="crosshair"></div>
-  <div class="panel" id="lock-hint">CLICK TO LOOK AROUND</div>
+  <div class="panel" id="lock-hint">CLIQUE PARA OLHAR</div>
   <div class="panel" id="hit-dir"></div>
 </div>
 
-<div id="wasted-screen" class="big-screen"><div class="big-word">WASTED</div><div class="big-rule"></div><div class="big-sub"></div><div class="big-hint">PRESS R TO CONTINUE</div></div>
-<div id="busted-screen" class="big-screen"><div class="big-word">BUSTED</div><div class="big-rule"></div><div class="big-sub"></div><div class="big-hint">PRESS R TO CONTINUE</div></div>
+<div id="wasted-screen" class="big-screen"><div class="big-word">MORTO</div><div class="big-rule"></div><div class="big-sub"></div><div class="big-hint">APERTE R PARA CONTINUAR</div></div>
+<div id="busted-screen" class="big-screen"><div class="big-word">PRESO</div><div class="big-rule"></div><div class="big-sub"></div><div class="big-hint">APERTE R PARA CONTINUAR</div></div>
 
 <div id="share-screen">
   <canvas id="share-canvas" width="1000" height="560"></canvas>
   <div id="share-actions">
-    <span class="mbtn" id="share-send">SHARE</span>
-    <span class="mbtn" id="share-save">SAVE IMAGE</span>
-    <span class="mbtn" id="share-copy">COPY</span>
-    <span class="mbtn" id="share-close">CLOSE</span>
+    <span class="mbtn" id="share-send">COMPARTILHAR</span>
+    <span class="mbtn" id="share-save">SALVAR IMAGEM</span>
+    <span class="mbtn" id="share-copy">COPIAR</span>
+    <span class="mbtn" id="share-close">FECHAR</span>
   </div>
   <div id="share-note"></div>
 </div>
@@ -649,63 +668,63 @@
 <div id="pause-screen">
   <div id="pause-frame">
     <div id="pause-side">
-      <div id="pause-title"><h2>PAUSED</h2><div id="pause-place"></div></div>
+      <div id="pause-title"><h2>PAUSA</h2><div id="pause-place"></div></div>
       <div id="pause-tabs">
-        <span class="mbtn ptab act" id="pause-resume">RESUME</span>
-        <span class="mbtn ptab act" id="pause-abandon" style="display:none">✖ ABANDON MISSION</span>
-        <span class="mbtn ptab act" id="pause-map">MAP</span>
-        <span class="mbtn ptab" id="ptab-stats" data-panel="pp-stats">STATS</span>
-        <span class="mbtn ptab act" id="pause-lola">ASK LOLA</span>
-        <span class="mbtn ptab act" id="pause-photos">PHOTOS</span>
-        <span class="mbtn ptab" id="ptab-settings" data-panel="pp-settings">SETTINGS</span>
-        <span class="mbtn ptab" id="ptab-game" data-panel="pp-game">GAME</span>
+        <span class="mbtn ptab act" id="pause-resume">CONTINUAR</span>
+        <span class="mbtn ptab act" id="pause-abandon" style="display:none">✖ ABANDONAR MISSÃO</span>
+        <span class="mbtn ptab act" id="pause-map">MAPA</span>
+        <span class="mbtn ptab" id="ptab-stats" data-panel="pp-stats">ESTATÍSTICAS</span>
+        <span class="mbtn ptab act" id="pause-lola">PERGUNTAR À LOLA</span>
+        <span class="mbtn ptab act" id="pause-photos">FOTOS</span>
+        <span class="mbtn ptab" id="ptab-settings" data-panel="pp-settings">CONFIGURAÇÕES</span>
+        <span class="mbtn ptab" id="ptab-game" data-panel="pp-game">JOGO</span>
       </div>
     </div>
     <div id="pause-panel">
       <div class="ppanel" id="pp-stats">
-        <h3>STATS</h3>
+        <h3>ESTATÍSTICAS</h3>
         <div id="pause-stats"></div>
         <div id="pause-missions" class="pstat-note"></div>
         <div id="pause-stunts" class="pstat-note"></div>
       </div>
       <div class="ppanel" id="pp-settings">
-        <h3>SETTINGS</h3>
-        <div class="pgroup"><h4>SOUND</h4>
-          <span class="mbtn" id="pause-mute">🔊 SOUND</span>
-          <span class="mbtn" id="pause-music">🎵 MUSIC: ON</span>
-          <span class="mbtn" id="pause-sfx">💥 SFX: ON</span></div>
-        <div class="pgroup"><h4>DISPLAY</h4>
-          <span class="mbtn" id="pause-gfx">🖥 GFX: HIGH</span>
+        <h3>CONFIGURAÇÕES</h3>
+        <div class="pgroup"><h4>SOM</h4>
+          <span class="mbtn" id="pause-mute">🔊 SOM</span>
+          <span class="mbtn" id="pause-music">🎵 MÚSICA: LIGADA</span>
+          <span class="mbtn" id="pause-sfx">💥 EFEITOS: LIGADOS</span></div>
+        <div class="pgroup"><h4>TELA</h4>
+          <span class="mbtn" id="pause-gfx">🖥 GRÁFICOS: ALTO</span>
           <span class="mbtn" id="pause-crt">📺 CRT</span>
-          <span class="mbtn" id="pause-shake">🎥 SHAKE: ON</span>
-          <span class="mbtn" id="pause-hintbar">💡 HINT BAR: ON</span>
-          <span class="mbtn" id="pause-fs">⛶ FULL SCREEN: OFF</span></div>
-        <div class="pgroup"><h4>CONTROLS</h4>
-          <span class="mbtn" id="pause-keys">🎮 CONTROLS</span>
-          <span class="mbtn" id="pause-lefty">🎮 CONTROLS: RIGHT</span>
-          <span class="mbtn" id="pause-haptic">📳 RUMBLE: ON</span>
-          <span class="mbtn" id="pause-tips">💬 LOLA'S TIPS: ON</span>
+          <span class="mbtn" id="pause-shake">🎥 TREMOR DA CÂMERA: LIGADO</span>
+          <span class="mbtn" id="pause-hintbar">💡 BARRA DE DICAS: LIGADA</span>
+          <span class="mbtn" id="pause-fs">⛶ TELA CHEIA: DESLIGADA</span></div>
+        <div class="pgroup"><h4>CONTROLES</h4>
+          <span class="mbtn" id="pause-keys">🎮 CONTROLES</span>
+          <span class="mbtn" id="pause-lefty">🎮 CONTROLES: DIREITA</span>
+          <span class="mbtn" id="pause-haptic">📳 VIBRAÇÃO: LIGADA</span>
+          <span class="mbtn" id="pause-tips">💬 DICAS DA LOLA: LIGADAS</span>
           <div id="pause-controls"></div></div>
-        <div class="pgroup"><h4>WORLD</h4>
-          <span class="mbtn" id="pause-chaos">🌆 CITY: LIVELY</span>
-          <span class="mbtn" id="pause-day">🕓 TIME: AUTO</span>
-          <span class="mbtn" id="pause-weather">🌧 WEATHER: AUTO</span></div>
+        <div class="pgroup"><h4>MUNDO</h4>
+          <span class="mbtn" id="pause-chaos">🌆 CIDADE: VIVA</span>
+          <span class="mbtn" id="pause-day">🕓 HORA: AUTO</span>
+          <span class="mbtn" id="pause-weather">🌧 CLIMA: AUTO</span></div>
       </div>
       <div class="ppanel" id="pp-game">
-        <h3>GAME</h3>
-        <div class="pgroup"><h4>YOUR SAVE</h4>
-          <span class="mbtn" id="pause-export">💾 EXPORT SAVE</span>
-          <span class="mbtn" id="pause-import">📂 IMPORT SAVE</span>
-          <span class="mbtn" id="pause-reset">🗑 RESET PROGRESS</span></div>
+        <h3>JOGO</h3>
+        <div class="pgroup"><h4>SEU SAVE</h4>
+          <span class="mbtn" id="pause-export">💾 EXPORTAR SAVE</span>
+          <span class="mbtn" id="pause-import">📂 IMPORTAR SAVE</span>
+          <span class="mbtn" id="pause-reset">🗑 ZERAR PROGRESSO</span></div>
         <div class="pgroup"><h4>EXTRAS</h4>
-          <span class="mbtn" id="pause-cheats">🕹 CHEATS</span></div>
-        <div class="pgroup"><h4>LEAVE</h4>
-          <span class="mbtn" id="pause-exit">EXIT TO TITLE</span></div>
+          <span class="mbtn" id="pause-cheats">🕹 TRUQUES</span></div>
+        <div class="pgroup"><h4>SAIR</h4>
+          <span class="mbtn" id="pause-exit">VOLTAR À TELA INICIAL</span></div>
       </div>
     </div>
   </div>
   <input type="file" id="save-file" accept=".json,application/json" style="display:none">
-  <div id="pause-hint">ESC, RESUME or a click off the menu to carry on &nbsp;·&nbsp; ↑ ↓ pick · → / Enter open · ← back</div>
+  <div id="pause-hint">ESC, CONTINUAR ou clique fora do menu para voltar &nbsp;·&nbsp; ↑ ↓ escolher · → / Enter abrir · ← voltar</div>
   <!-- always there, whichever card is open -->
   <div id="pause-link"><a href="https://github.com/pranshuparmar/neon-mayhem" target="_blank" rel="noopener"
     onclick="event.stopPropagation()" ontouchend="event.stopPropagation()">github.com/pranshuparmar/neon-mayhem</a></div>
@@ -717,30 +736,30 @@
 <div id="weapon-wheel"><div id="wheel-ring"></div><div id="wheel-name"></div></div>
 <div id="scope"><div class="scope-x"></div><div class="scope-y"></div></div>
 <div id="cheat-box"><div id="cheat-card">
-  <div id="cheat-head"><div id="cheat-title">🕹 CHEATS</div><div id="cheat-sub"></div><div id="cheat-find"></div></div>
+  <div id="cheat-head"><div id="cheat-title">🕹 TRUQUES</div><div id="cheat-sub"></div><div id="cheat-find"></div></div>
   <div id="cheat-list"></div>
-  <div id="cheat-foot"><div id="cheat-keys"></div><span class="mbtn" id="cheat-close">CLOSE</span></div></div></div>
+  <div id="cheat-foot"><div id="cheat-keys"></div><span class="mbtn" id="cheat-close">FECHAR</span></div></div></div>
 <div id="cine"><div class="cine-bar cine-top"></div><div class="cine-bar cine-bot"><span id="cine-photo">📷</span><span id="cine-skip"></span></div><div id="scene-sub"><div id="scene-face"></div><div id="scene-words"><div id="scene-name"></div><div id="scene-text"></div></div></div></div>
 <div id="photo-toast"><img id="photo-toast-img" alt=""><div id="photo-toast-text"></div></div>
 <div id="photo-view">
   <img id="photo-view-img" alt="">
   <div id="photo-view-name"></div>
-  <div id="photo-view-bar"><span class="mbtn" id="photo-view-prev">‹ NEWER</span><span class="mbtn" id="photo-view-save">⤓ DOWNLOAD</span><span class="mbtn" id="photo-view-close">✕ CLOSE</span><span class="mbtn" id="photo-view-next">OLDER ›</span></div>
+  <div id="photo-view-bar"><span class="mbtn" id="photo-view-prev">‹ MAIS NOVA</span><span class="mbtn" id="photo-view-save">⤓ BAIXAR</span><span class="mbtn" id="photo-view-close">✕ FECHAR</span><span class="mbtn" id="photo-view-next">ANTIGA ›</span></div>
 </div>
 <div id="photo-album">
-  <h2>📷 PHOTOS</h2>
-  <div style="font-size:12.5px;color:#9fb0c8;max-width:560px;text-align:center">Every shot you take with the camera. Click or tap one to see it full size. Save the ones you want to keep — they are kept here for you between visits, up to the last thirty-six.</div>
-  <div id="photo-empty"><div class="pe-big">No photos yet</div><div class="pe-sub">Press the camera key (or 📷) while you play.</div></div>
+  <h2>📷 FOTOS</h2>
+  <div style="font-size:12.5px;color:#9fb0c8;max-width:560px;text-align:center">Toda foto que você tirar com a câmera. Toque ou clique em uma para ver em tamanho real. Salve as que quiser guardar — ficam aqui entre visitas, até as últimas trinta e seis.</div>
+  <div id="photo-empty"><div class="pe-big">Nenhuma foto ainda</div><div class="pe-sub">Aperte a tecla da câmera (ou 📷) enquanto joga.</div></div>
   <div id="photo-grid"></div>
-  <div><span class="mbtn" id="photo-auto">AUTO-DOWNLOAD: OFF</span><span class="mbtn" id="photo-all">⤓ SAVE ALL</span><span class="mbtn" id="photo-close">DONE</span></div>
+  <div><span class="mbtn" id="photo-auto">DOWNLOAD AUTOMÁTICO: DESLIGADO</span><span class="mbtn" id="photo-all">⤓ SALVAR TUDO</span><span class="mbtn" id="photo-close">PRONTO</span></div>
 </div>
 <div id="controls-screen">
-  <h2>CONTROLS</h2>
+  <h2>CONTROLES</h2>
   <div id="ctl-pad"></div>
-  <div><span class="mbtn" id="ctl-sens">MOUSE: 1.00×</span><span class="mbtn" id="ctl-invert">INVERT Y: OFF</span><span class="mbtn" id="ctl-fov">FIELD OF VIEW: 62°</span></div>
+  <div><span class="mbtn" id="ctl-sens">MOUSE: 1.00×</span><span class="mbtn" id="ctl-invert">INVERTER Y: DESLIGADO</span><span class="mbtn" id="ctl-fov">CAMPO DE VISÃO: 62°</span></div>
   <div id="controls-list"></div>
-  <div class="ctl-hint">Click a key, then press the one you want. A key that is already in use swaps over.</div>
-  <div><span class="mbtn" id="ctl-reset">RESET ALL</span><span class="mbtn" id="ctl-close">DONE</span></div>
+  <div class="ctl-hint">Clique numa tecla e aperte a que você quer. Tecla já usada troca de lugar.</div>
+  <div><span class="mbtn" id="ctl-reset">ZERAR TUDO</span><span class="mbtn" id="ctl-close">PRONTO</span></div>
 </div>
 
 <div id="game-modal">
@@ -748,27 +767,34 @@
     <div id="game-modal-title"></div>
     <div id="game-modal-body"></div>
     <div>
-      <span class="mbtn" id="game-modal-ok">CONFIRM</span>
-      <span class="mbtn" id="game-modal-cancel">CANCEL</span>
+      <span class="mbtn" id="game-modal-ok">CONFIRMAR</span>
+      <span class="mbtn" id="game-modal-cancel">CANCELAR</span>
     </div>
-    <div id="game-modal-hint">Enter — confirm &nbsp;·&nbsp; Esc — cancel</div>
+    <div id="game-modal-hint">Enter — confirmar &nbsp;·&nbsp; Esc — cancelar</div>
   </div>
 </div>
 
-<div id="fs-btn" title="Fullscreen">⛶</div>
+<div id="fs-btn" title="Tela cheia">⛶</div>
 
 <div id="title-screen">
   <div class="sun"></div>
   <div id="title-logo">NEON&nbsp;MAYHEM</div>
   <div id="title-sub">COSTA ROSA &nbsp;·&nbsp; 1986</div>
-  <div id="press-enter" class="loading">LOADING COSTA ROSA…</div>
+  <div id="press-enter" class="loading">CARREGANDO COSTA ROSA…</div>
   <div id="title-best"></div>
   <div id="controls-card">
-    <b>WASD</b> move / drive &nbsp;·&nbsp; <b>Mouse</b> camera &nbsp;·&nbsp; <b>RMB / Tab</b> aim lock-on &nbsp;·&nbsp; <b>LMB</b> fire<br>
-    <b>Q / E</b> cycle target · drive-by · plane roll &nbsp;·&nbsp; <b>Space</b> jump / handbrake &nbsp;·&nbsp; <b>F</b> enter / exit car &nbsp;·&nbsp; <b>Shift</b> sprint<br>
-    <b>1–9</b> weapons &nbsp;·&nbsp; <b>, / .</b> radio &nbsp;·&nbsp; <b>J</b> taxi / paramedic / ice cream job &nbsp;·&nbsp; <b>P</b> map &nbsp;·&nbsp; <b>M</b> mute &nbsp;·&nbsp; <b>T</b> CRT &nbsp;·&nbsp; <b>H</b> hide help &nbsp;·&nbsp; <b>Esc</b> pause
+    <b>WASD</b> mover / dirigir &nbsp;·&nbsp; <b>Mouse</b> câmera &nbsp;·&nbsp; <b>RMB / Tab</b> mirar travando &nbsp;·&nbsp; <b>LMB</b> atirar<br>
+    <b>Q / E</b> trocar alvo · atirar do carro · rolamento no avião &nbsp;·&nbsp; <b>Space</b> pular / freio de mão &nbsp;·&nbsp; <b>F</b> entrar / sair do carro &nbsp;·&nbsp; <b>Shift</b> correr<br>
+    <b>1–9</b> armas &nbsp;·&nbsp; <b>, / .</b> rádio &nbsp;·&nbsp; <b>J</b> trabalho de táxi / ambulância / sorveteria &nbsp;·&nbsp; <b>P</b> mapa &nbsp;·&nbsp; <b>M</b> mudo &nbsp;·&nbsp; <b>T</b> CRT &nbsp;·&nbsp; <b>H</b> ocultar ajuda &nbsp;·&nbsp; <b>Esc</b> pausa
   </div>
-  <div id="title-footer">Fan-made tribute. Not affiliated with Rockstar Games or Take-Two Interactive. No original game assets used.
+  <div id="mp-lobby">
+    <div id="mp-title">👥 MULTIJOGADOR — SALA DE 2 A 4</div>
+    <div class="mrow"><input id="mp-name" maxlength="20" placeholder="Seu nome" autocomplete="off"><span class="mbtn" id="mp-create">CRIAR SALA</span></div>
+    <div class="mrow"><input id="mp-code" maxlength="8" placeholder="CÓDIGO" autocomplete="off"><span class="mbtn" id="mp-join">ENTRAR</span></div>
+    <div class="mrow"><input id="mp-server" placeholder="Servidor (no APK: ws://IP-do-PC:8787)" autocomplete="off"><span class="mbtn" id="mp-server-save">SALVAR</span></div>
+    <div id="mp-status">Crie uma sala e passe o código, ou entre na de um amigo. O single-player continua offline, do mesmo jeito.</div>
+  </div>
+  <div id="title-footer">Homenagem feita por fãs. Sem afiliação com Rockstar Games ou Take-Two Interactive. Nenhum asset do jogo original usado.
     &nbsp;·&nbsp; <!-- the whole title screen is a start button, so the link must
       stop its events short of it — same pattern as the pause screen's link -->
     <a href="https://github.com/pranshuparmar/neon-mayhem" target="_blank" rel="noopener"
@@ -784,8 +810,8 @@
   <canvas id="bigmap" width="560" height="560"></canvas>
   <div id="map-side">
   <div id="map-legend"></div>
-  <div id="map-hint">Click to set a destination &nbsp;·&nbsp; scroll or + / − to zoom, drag to move &nbsp;·&nbsp; tap a legend entry (or ← →) to show only that family &nbsp;·&nbsp; C clear &nbsp;·&nbsp; P / Esc close</div>
-  <div id="map-btns"><span class="mbtn" id="map-zin">＋</span><span class="mbtn" id="map-zout">−</span><span class="mbtn" id="map-clear">CLEAR ROUTE</span><span class="mbtn" id="map-close">CLOSE</span></div>
+  <div id="map-hint">Clique para marcar um destino &nbsp;·&nbsp; role ou + / − para zoom, arraste para mover &nbsp;·&nbsp; toque numa legenda (ou ← →) para mostrar só aquele tipo &nbsp;·&nbsp; C limpar &nbsp;·&nbsp; P / Esc fechar</div>
+  <div id="map-btns"><span class="mbtn" id="map-zin">＋</span><span class="mbtn" id="map-zout">−</span><span class="mbtn" id="map-clear">LIMPAR ROTA</span><span class="mbtn" id="map-close">FECHAR</span></div>
   </div>
   </div>
 </div>
@@ -802,17 +828,17 @@
     </div>
   </div>
   <div id="shop-note"></div>
-  <div id="shop-hint">W/S select &nbsp;·&nbsp; Enter buy &nbsp;·&nbsp; Esc leave &nbsp;·&nbsp; or click</div>
-  <div><span class="mbtn" id="shop-close">LEAVE</span></div>
+  <div id="shop-hint">W/S escolher &nbsp;·&nbsp; Enter comprar &nbsp;·&nbsp; Esc sair &nbsp;·&nbsp; ou clique</div>
+  <div><span class="mbtn" id="shop-close">SAIR</span></div>
   <div id="shop-confirm">
     <div id="shop-confirm-card">
       <div id="shop-confirm-name"></div>
       <div id="shop-confirm-price"></div>
       <div style="margin-top:6px;">
-        <span class="mbtn" id="shop-confirm-yes">CONFIRM</span>
-        <span class="mbtn" id="shop-confirm-no">CANCEL</span>
+        <span class="mbtn" id="shop-confirm-yes">CONFIRMAR</span>
+        <span class="mbtn" id="shop-confirm-no">CANCELAR</span>
       </div>
-      <div id="shop-confirm-hint">Enter — confirm &nbsp;·&nbsp; Esc — cancel</div>
+      <div id="shop-confirm-hint">Enter — confirmar &nbsp;·&nbsp; Esc — cancelar</div>
     </div>
   </div>
 </div>
@@ -825,7 +851,7 @@
   <div id="tstick-base"></div>
   <div id="tstick-nub"></div>
 </div>
-<div id="rotate-hint">Rotate your device to landscape<br>to play NEON MAYHEM</div>
+<div id="rotate-hint">Vire o aparelho para paisagem<br>para jogar NEON MAYHEM</div>
 
 <script>
 // Inline watchdog: external scripts can fail when the page is opened through a
@@ -836,14 +862,14 @@ window.addEventListener('load', function () {
     if (window.GAME && window.THREE) return;
     var pe = document.getElementById('press-enter');
     if (!pe) return;
-    pe.textContent = 'GAME FILES DID NOT LOAD';
+    pe.textContent = 'ARQUIVOS DO JOGO NÃO CARREGARAM';
     pe.style.animation = 'none';
     pe.style.color = '#ff5d7a';
     pe.style.borderColor = 'rgba(255,90,120,.6)';
     pe.style.textShadow = '0 0 12px rgba(255,60,100,.8)';
     var d = document.createElement('div');
     d.style.cssText = 'position:relative;z-index:1;margin-top:12px;color:#cfe6ff;font-size:13px;line-height:1.6;max-width:620px;text-align:center;padding:0 18px;';
-    d.innerHTML = 'The browser could not load the <b>js/</b> folder. This happens when index.html is opened directly from a file manager or downloads app.<br>Play it over HTTP instead: host the folder (e.g. GitHub Pages) or run a local web-server app and open its URL.';
+    d.innerHTML = 'O navegador não conseguiu carregar a pasta <b>js/</b>. Isso acontece quando index.html é aberto direto de um gerenciador de arquivos ou app de downloads.<br>Jogue via HTTP: hospede a pasta (ex.: GitHub Pages) ou use um app de servidor local e abra a URL.';
     pe.parentNode.insertBefore(d, pe.nextSibling);
   }, 2500);
 });
@@ -896,6 +922,7 @@ window.addEventListener('load', function () {
 <script src="js/credits.js"></script>
 <script src="js/touch.js"></script>
 <script src="js/controls.js"></script>
+<script src="js/multiplayer.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>

@@ -1,8 +1,8 @@
 var WEAPONS = {
-  fist: { name: 'FISTS', slot: 1, damage: 14, range: 2.0, rate: 0.42, auto: false },
-  pistol: { name: 'PISTOL', slot: 2, damage: 26, range: 60, rate: 0.34, auto: false, spread: 0.012 },
+  fist: { name: 'PUNHOS', slot: 1, damage: 14, range: 2.0, rate: 0.42, auto: false },
+  pistol: { name: 'PISTOLA', slot: 2, damage: 26, range: 60, rate: 0.34, auto: false, spread: 0.012 },
   smg: { name: 'SMG', slot: 3, damage: 11, range: 48, rate: 0.085, auto: true, spread: 0.045, driveby: true },
-  shotgun: { name: 'SHOTGUN', slot: 4, damage: 11, range: 24, rate: 0.95, auto: false, spread: 0.085, pellets: 7 },
+  shotgun: { name: 'ESPINGARDA', slot: 4, damage: 11, range: 24, rate: 0.95, auto: false, spread: 0.085, pellets: 7 },
   // The world's only PICKUP for it sits on the observatory terrace on Isla
   // Verde — but the hardware counters sell it over the counter for $5,000
   // (with refills), and the all-25-jumps arsenal includes it. Scarce as a
@@ -10,16 +10,16 @@ var WEAPONS = {
   rifle: { name: 'RIFLE', slot: 5, damage: 68, range: 150, rate: 0.85, auto: false, spread: 0.002 },
   // Hand-to-hand, one at a time (a new one replaces the old): `reach` in
   // metres, and the chainsaw keeps cutting while held.
-  bat: { name: 'BASEBALL BAT', melee: true, damage: 26, reach: 2.2, rate: 0.62, swing: 'bat' },
-  knife: { name: 'KNIFE', melee: true, damage: 34, reach: 1.8, rate: 0.42, swing: 'knife', blood: true },
+  bat: { name: 'BASTÃO', melee: true, damage: 26, reach: 2.2, rate: 0.62, swing: 'bat' },
+  knife: { name: 'FACA', melee: true, damage: 34, reach: 1.8, rate: 0.42, swing: 'knife', blood: true },
   katana: { name: 'KATANA', melee: true, damage: 55, reach: 2.5, rate: 0.58, swing: 'katana', blood: true },
-  chainsaw: { name: 'CHAINSAW', melee: true, damage: 12, reach: 2.1, rate: 0.09, auto: true, swing: 'chainsaw', blood: true },
+  chainsaw: { name: 'MOTOSSERRA', melee: true, damage: 12, reach: 2.1, rate: 0.09, auto: true, swing: 'chainsaw', blood: true },
   // thrown, one kind at a time, by the count (arsenal.js flies them)
-  grenade: { name: 'GRENADES', thrown: 'grenade', rate: 0.9 },
-  molotov: { name: 'MOLOTOVS', thrown: 'molotov', rate: 0.9 },
+  grenade: { name: 'GRANADAS', thrown: 'grenade', rate: 0.9 },
+  molotov: { name: 'COQUETEL MOLOTOV', thrown: 'molotov', rate: 0.9 },
   // the heavy end: a scoped rifle that drops anybody it hits, and a rocket
-  sniper: { name: 'SNIPER RIFLE', damage: 140, range: 280, rate: 1.25, auto: false, spread: 0, scope: true },
-  rocket: { name: 'ROCKET LAUNCHER', heavy: true, range: 200, rate: 1.5 }
+  sniper: { name: 'RIFLE DE PRECISÃO', damage: 140, range: 280, rate: 1.25, auto: false, spread: 0, scope: true },
+  rocket: { name: 'LANÇA-FOGUETES', heavy: true, range: 200, rate: 1.5 }
 };
 var WEAPON_ORDER = ['fist', 'bat', 'knife', 'katana', 'chainsaw', 'pistol', 'smg', 'shotgun', 'rifle', 'sniper', 'rocket', 'grenade', 'molotov'];
 // one of each of these at a time: a new one replaces whatever you had
@@ -272,6 +272,9 @@ GAME.combat = (function () {
       var t = res.t;
       var ey = m.y + (lockTarget && !isDriveBy ? (lockTarget.pos.y + 1.1 - m.y) * Math.min(1, t / Math.max(1, U.dist(m.x, m.z, lockTarget.pos.x, lockTarget.pos.z))) : 0);
       GAME.fx.tracer(m.x, m.y, m.z, m.x + dx * t, ey, m.z + dz * t);
+      // multiplayer (multiplayer.js): the room sees this round the same way —
+      // the receiver tests it against their own body/car and applies damage
+      if (GAME.mp && GAME.mp.shot) GAME.mp.shot(m.x, m.y, m.z, dx, dz, wd.damage, w, wd.range, res.hit ? t : 0);
       if (res.hit) {
         var hx = m.x + dx * t, hz = m.z + dz * t;
         if (res.hit.kind === 'ped') {
@@ -309,7 +312,7 @@ GAME.combat = (function () {
     if (inv.ammo <= 0 && P.currentWeapon === w) {
       var next = fallbackFrom(w);
       P.currentWeapon = next;
-      GAME.hud.message('Out of ammo — ' + (next === 'fist' ? 'fists up.' : WEAPONS[next].name + ' up.'), 2);
+      GAME.hud.message('Sem munição — ' + (next === 'fist' ? 'punhos levantados.' : WEAPONS[next].name + ' na mão.'), 2);
     }
     refreshWeaponHud();
   }
@@ -335,6 +338,7 @@ GAME.combat = (function () {
     if (wd.swing) GAME.audio.swing(wd.swing); else GAME.audio.punch();
     var fx = Math.sin(P.heading), fz = Math.cos(P.heading);
     var px = P.pos.x + fx * (reach - 0.1), pz = P.pos.z + fz * (reach - 0.1);
+    if (GAME.mp && GAME.mp.punch) GAME.mp.punch(px, pz, wd.damage, w || 'fist');
     var hitR2 = 1.7 * (reach / 1.3);
     var peds = GAME.world.peds;
     for (var i = 0; i < peds.length; i++) {
@@ -501,7 +505,7 @@ GAME.combat = (function () {
           var nx = fallbackFrom(w);
           P.currentWeapon = nx;
           if (wd.thrown) inv2.have = false;
-          GAME.hud.message('Out of ' + wd.name.toLowerCase() + ' — ' + WEAPONS[nx].name + ' up.', 2);
+          GAME.hud.message('Sem ' + wd.name.toLowerCase() + ' — ' + WEAPONS[nx].name + ' na mão.', 2);
         }
         refreshWeaponHud();
       } else {
@@ -605,23 +609,23 @@ GAME.combat = (function () {
 
   // ---------- pickups ----------
   var PICKUP_DEFS = {
-    health: { color: 0xff4d6a, label: 'HEALTH' },
-    armor: { color: 0x4a6cff, label: 'ARMOUR' },   // the map's armour blue (hud.js PICKUP_BLIP)
-    pistol: { color: 0xd8d8e8, label: 'PISTOL AMMO' },
-    smg: { color: 0xffe14f, label: 'SMG AMMO' },
-    shotgun: { color: 0xff8a3d, label: 'SHOTGUN AMMO' },
-    rifle: { color: 0x8dffd8, label: 'RIFLE' },
-    cash: { color: 0x8dffd8, label: 'CASH' },
+    health: { color: 0xff4d6a, label: 'VIDA' },
+    armor: { color: 0x4a6cff, label: 'COLETE' },   // the map's armour blue (hud.js PICKUP_BLIP)
+    pistol: { color: 0xd8d8e8, label: 'MUNIÇÃO DE PISTOLA' },
+    smg: { color: 0xffe14f, label: 'MUNIÇÃO SMG' },
+    shotgun: { color: 0xff8a3d, label: 'MUNIÇÃO DE ESPINGARDA' },
+    rifle: { color: 0x8dffd8, label: 'MUNIÇÃO DE RIFLE' },
+    cash: { color: 0x8dffd8, label: 'DINHEIRO' },
     // the rest of the arsenal (arsenal.js), out in the city: on corners,
     // for whoever looks
-    bat: { color: 0xffd24a, label: 'BASEBALL BAT' },
-    knife: { color: 0xffd24a, label: 'KNIFE' },
+    bat: { color: 0xffd24a, label: 'BASTÃO' },
+    knife: { color: 0xffd24a, label: 'FACA' },
     katana: { color: 0xffd24a, label: 'KATANA' },
-    chainsaw: { color: 0xffd24a, label: 'CHAINSAW' },
-    grenade: { color: 0xff8a3d, label: 'GRENADES' },
-    molotov: { color: 0xff8a3d, label: 'MOLOTOVS' },
-    sniper: { color: 0x8dffd8, label: 'SNIPER RIFLE' },
-    rocket: { color: 0xff6fb8, label: 'ROCKET LAUNCHER' }
+    chainsaw: { color: 0xffd24a, label: 'MOTOSSERRA' },
+    grenade: { color: 0xff8a3d, label: 'GRANADAS' },
+    molotov: { color: 0xff8a3d, label: 'COQUETEL MOLOTOV' },
+    sniper: { color: 0x8dffd8, label: 'RIFLE DE PRECISÃO' },
+    rocket: { color: 0xff6fb8, label: 'LANÇA-FOGUETES' }
   };
 
   // A shape, its halo and their materials are fixed by type and colour, so

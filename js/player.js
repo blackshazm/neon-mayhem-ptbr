@@ -141,11 +141,11 @@ GAME.exportSave = function () {
 };
 GAME.importSave = function (text) {
   var o;
-  try { o = JSON.parse(text); } catch (e) { return { ok: false, why: 'That file is not a save.' }; }
+  try { o = JSON.parse(text); } catch (e) { return { ok: false, why: 'Esse arquivo não é um save.' }; }
   try {
     if (o && o.game === 'neon-mayhem' && o.storage && typeof o.storage === 'object') {
       // v2: the full storage dump
-      if (typeof o.storage.neonMayhemSave !== 'string') return { ok: false, why: 'That save file is missing its game data.' };
+      if (typeof o.storage.neonMayhemSave !== 'string') return { ok: false, why: 'Faltam os dados do jogo nesse arquivo de save.' };
       JSON.parse(o.storage.neonMayhemSave);   // must at least be JSON
       for (var k in o.storage) {
         if (GAME.SAVE_KEYS.indexOf(k) >= 0 && typeof o.storage[k] === 'string') localStorage.setItem(k, o.storage[k]);
@@ -155,11 +155,11 @@ GAME.importSave = function (text) {
     // v1 wrapped a single save object; a bare save object is also accepted
     var s = o && o.game === 'neon-mayhem' ? o.save : o;
     if (!s || typeof s !== 'object' || (s.cash === undefined && !s.prefs && !s.bests)) {
-      return { ok: false, why: 'That file is not a Neon Mayhem save.' };
+      return { ok: false, why: 'Esse arquivo não é um save de Neon Mayhem.' };
     }
     localStorage.setItem('neonMayhemSave', JSON.stringify(s));
     return { ok: true };
-  } catch (e) { return { ok: false, why: 'Could not write the save.' }; }
+  } catch (e) { return { ok: false, why: 'Não consegui salvar o jogo.' }; }
 };
 
 // `fromX`/`fromZ`, when the caller knows them, are where it came from: the
@@ -217,10 +217,10 @@ GAME.playerWasted = function (cause) {
   var ownsElsewhere = !home && GAME.shops && GAME.shops.ownsAny();
   var kept = GAME.jumpArsenal || GAME.unlimitedAmmo;   // the arsenal goes where you go
   var body = home
-    ? 'You wake up at the hospital. Your place kept your weapons safe — cash and weapons intact.'
+    ? 'Você acorda no hospital. Seu lugar manteve suas armas seguras — dinheiro e armas intactos.'
     : ownsElsewhere
-      ? 'You wake up at the local hospital — your place is on the other island. ' + (kept ? 'Cash and weapons intact.' : 'Weapons gone, cash intact.')
-      : 'You wake up at the hospital. ' + (kept ? 'Cash and weapons intact.' : 'Weapons gone, cash intact.');
+      ? 'Você acorda no hospital local — seu lugar fica na outra ilha. ' + (kept ? 'Dinheiro e armas intactos.' : 'Armas perdidas, dinheiro intacto.')
+      : 'Você acorda no hospital. ' + (kept ? 'Dinheiro e armas intactos.' : 'Armas perdidas, dinheiro intacto.');
   // An explosion death gets its beat: the banner used to slam on in the very
   // frame the blast spawned, so dying in a burning car read as "I suddenly
   // died" — the fireball was behind the card. Let the slow-mo blast play,
@@ -233,7 +233,7 @@ GAME.playerWasted = function (cause) {
     GAME.hud.showBig('wasted', body);
   };
   if (delay) setTimeout(show, delay); else show();
-  GAME.missions.failActive('You got wasted.');
+  GAME.missions.failActive('Você morreu.');
 };
 
 GAME.playerBusted = function () {
@@ -248,9 +248,9 @@ GAME.playerBusted = function () {
   GAME.haptics.busted();
   var fine = Math.min(P.cash, 200);
   P.pendingFine = fine;
-  GAME.hud.showBig('busted', 'Released with a $' + fine + ' fine. ' +
-    (GAME.jumpArsenal || GAME.unlimitedAmmo ? 'Your guns come back with you.' : 'Weapons confiscated.'));
-  GAME.missions.failActive('You got busted.');
+  GAME.hud.showBig('busted', 'Solto com uma multa de $' + fine + '. ' +
+    (GAME.jumpArsenal || GAME.unlimitedAmmo ? 'Suas armas voltam com você.' : 'Armas confiscadas.'));
+  GAME.missions.failActive('Você foi preso.');
 };
 
 GAME.playerDrown = function () {
@@ -269,7 +269,7 @@ GAME.playerDrown = function () {
     var ic = (isl && isl.centre) || { x: -70, z: 0 };
     P.heading = Math.atan2(ic.x - sh.x, ic.z - sh.z);
     P.drowning = false;
-    GAME.hud.message('You wash up on the beach, soaked.');
+    GAME.hud.message('Você acorda na praia, encharcado.');
   });
 };
 
@@ -458,7 +458,7 @@ function stepEnter(dt) {
 // The pad, for the prompts said on climbing in: they named keys a
 // controller does not have (controls.js says which device is in hand).
 function promptOnPad() { return !!(GAME.controls && GAME.controls.usingPad && GAME.controls.usingPad()); }
-function jobKey() { return promptOnPad() ? 'X' : 'J (or JOB)'; }
+function jobKey() { return promptOnPad() ? 'X' : 'J (ou TRABALHO)'; }
 
 // In the seat: the end of the walk to the door, and all of a mission retry,
 // which hands you the wheel on the start line behind a fade.
@@ -484,18 +484,18 @@ function sitIn(car) {
     car.radioStation = R.index;
   }
   var pad = promptOnPad();
-  if (car.spec.gunship) GAME.hud.message(pad ? 'TALON — RT up · LT down · stick fly · RB chin gun · LB rockets · Y to exit'
-    : 'TALON — Space up · Shift down · WASD fly · LMB/GUN chin gun · RMB/RKT rockets · F to exit', 5);
-  else if (car.spec.plane) GAME.hud.message(pad ? 'Plane — RT throttle up the runway, pull back on the stick to climb once fast · stick turns · Y to bail out'
-    : 'Plane — W throttle up the runway, Space to climb once fast · A/D turn · F to bail out', 4.5);
-  else if (car.spec.heli) GAME.hud.message(pad ? 'Heli — RT up · LT down · stick fly · Y to exit (bail with a chute if high up)'
-    : 'Heli — Space up · Shift down · WASD fly · F to exit (bail with a chute if high up)', 4);
-  else if (car.spec.cab) GAME.hud.message((car.type === 'tiger' ? 'The Tiger Cab' : 'Cab') + ' — press ' + jobKey() + ' to start a fare', 3);
-  else if (car.type === 'ambulance') GAME.hud.message('Ambulance — press ' + jobKey() + ' for a paramedic run', 3);
-  else if (car.type === 'icecream') GAME.hud.message('Ice cream truck — press ' + jobKey() + ' to start a round', 3);
-  else if (car.type === 'police') GAME.hud.message('Cruiser — G for lights and siren, J (or JOB) for vigilante work', 3.5);
-  else if (car.spec.boat) GAME.hud.message(pad ? 'Boat — RT/LT throttle · stick steers · A to slide it round · Y to step off (onto a pier, or over the side)'
-    : 'Boat — W/S throttle · A/D steer · Space to slide it round · F to step off (onto a pier, or over the side)', 4.5);
+  if (car.spec.gunship) GAME.hud.message(pad ? 'TALON — RT sobe · LT desce · analógico voa · RB metralhadora · LB foguetes · Y sai'
+    : 'TALON — Space sobe · Shift desce · WASD voa · LMB/GUN metralhadora · RMB/RKT foguetes · F sai', 5);
+  else if (car.spec.plane) GAME.hud.message(pad ? 'Avião — RT acelera na pista, puxe o analógico para subir rápido · analógico vira · Y salta de paraquedas'
+    : 'Avião — W acelera na pista, Space para subir rápido · A/D vira · F salta de paraquedas', 4.5);
+  else if (car.spec.heli) GAME.hud.message(pad ? 'Helicóptero — RT sobe · LT desce · analógico voa · Y sai (salte de paraquedas se estiver alto)'
+    : 'Helicóptero — Space sobe · Shift desce · WASD voa · F sai (salte de paraquedas se estiver alto)', 4);
+  else if (car.spec.cab) GAME.hud.message((car.type === 'tiger' ? 'Tiger Cab' : 'Táxi') + ' — aperte ' + jobKey() + ' para começar uma corrida', 3);
+  else if (car.type === 'ambulance') GAME.hud.message('Ambulância — aperte ' + jobKey() + ' para uma corrida de socorro', 3);
+  else if (car.type === 'icecream') GAME.hud.message('Caminhão de sorvete — aperte ' + jobKey() + ' para começar uma volta', 3);
+  else if (car.type === 'police') GAME.hud.message('Viatura — G para luzes e sirene, J (ou TRABALHO) para trabalho de vigilante', 3.5);
+  else if (car.spec.boat) GAME.hud.message(pad ? 'Barco — RT/LT acelera · analógico guia · A desliza · Y desce (num píer, ou pela borda)'
+    : 'Barco — W/S acelera · A/D guia · Space desliza · F desce (num píer, ou pela borda)', 4.5);
 }
 
 // a turn of the dial is this car's from now on (sitIn tunes back to it)
@@ -638,7 +638,7 @@ GAME.ejectBike = function (impact) {
   GAME.fx.spawn(P.pos.x, P.pos.y + 0.6, P.pos.z, { count: 6, color: 0xffd890, spread: 3, life: 0.5 });
   GAME.cameraShake = 0.8;
   GAME.playerDamage(Math.min(35, 10 + impact * 1.2), 'crash');
-  GAME.hud.message('Thrown off the bike!', 2);
+  GAME.hud.message('Arremessado da moto!', 2);
 };
 
 // ---------- one too many ----------
@@ -684,8 +684,8 @@ function stepDrunk(dt) {
   var lv = drunkLevel();
   paintDrunk(lv);
   // said once as it takes hold, and once as it lets go
-  if (lv > 0 && !drunkSaid) { drunkSaid = 1; GAME.hud.message('One too many — the night has started to swim.', 3); }
-  else if (lv === 0 && drunkSaid) { drunkSaid = 0; if (GAME.player.state === 'alive') GAME.hud.message('Your head clears.', 2.5); }
+  if (lv > 0 && !drunkSaid) { drunkSaid = 1; GAME.hud.message('Uma a mais — a noite começou a rodar.', 3); }
+  else if (lv === 0 && drunkSaid) { drunkSaid = 0; if (GAME.player.state === 'alive') GAME.hud.message('Sua cabeça clareia.', 2.5); }
 }
 
 GAME.updatePlayer = function (dt) {
@@ -745,7 +745,7 @@ function enterHint(dt) {
   if (car === enterHintCar) return;
   enterHintCar = car;
   GAME.hud.enterHint(car ? (GAME.controls ? GAME.controls.label('KeyF') : 'F') + ' — ' +
-    (car.occupied === 'ai' ? 'take the ' : 'get in the ') + (car.label || car.spec.label) : '');
+    (car.occupied === 'ai' ? 'pegue o ' : 'entre no ') + (car.label || car.spec.label) : '');
 }
 
 // The roof height of a car at a point in its own frame — what your feet
@@ -921,7 +921,7 @@ GAME.startSwim = function () {
   if (!P.swimTold) {
     P.swimTold = true;
     var fast = GAME.isTouch ? 'RUN' : (GAME.controls ? GAME.controls.label('ShiftLeft') : 'Shift');
-    GAME.hud.message('Swimming — ' + fast + ' for a faster stroke. Climb out at a beach, a pier or a low edge.', 4.5);
+    GAME.hud.message('Nadando — ' + fast + ' para braçada mais rápida. Saia numa praia, num píer ou numa borda baixa.', 4.5);
   }
 };
 function stopSwim() {
@@ -942,7 +942,7 @@ GAME.swimOutOf = function (car) {
   if (!P.inCar || P.car !== car) return;
   forceExitCar(true);
   P.airborne = false; P.velY = 0;
-  GAME.hud.message('Out through the window — swim for it!', 2.2);
+  GAME.hud.message('Pela janela afora — nade!', 2.2);
   if (GAME.city.isInWater(P.pos.x, P.pos.z, P.pos.y)) GAME.startSwim();
 };
 
@@ -1319,7 +1319,7 @@ function hornAndSiren(car, dt, T) {
   if (car.isPolice) {
     if (press) {
       car.sirenOn = !car.sirenOn;
-      GAME.hud.message(car.sirenOn ? 'Lights and siren on — traffic will pull over.' : 'Lights and siren off.', 1.8);
+      GAME.hud.message(car.sirenOn ? 'Luzes e sirene ligadas — o trânsito abre caminho.' : 'Luzes e sirene desligadas.', 1.8);
     }
   } else if (car.type === 'icecream') {
     // one jingle at a time: it runs a little over a second

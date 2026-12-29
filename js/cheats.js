@@ -37,7 +37,7 @@ GAME.cheats = (function () {
       GAME.cheatOn.paint = on ? color : null;
       off = !on;
       GAME.vehicles.paintAll(GAME.cheatOn.paint);
-      return on ? said : 'Traffic back in its own colours';
+      return on ? said : 'O trânsito voltou às próprias cores';
     };
   }
   // the whole game faster or slower, or (typed again) back to time
@@ -46,7 +46,7 @@ GAME.cheats = (function () {
       var on = GAME.gameSpeed !== k;
       GAME.gameSpeed = on ? k : 1;
       off = !on;
-      return on ? said : 'Normal speed';
+      return on ? said : 'Velocidade normal';
     };
   }
   // a sky, pinned — or, picked again with that sky already pinned, the
@@ -56,7 +56,7 @@ GAME.cheats = (function () {
       var on = GAME.weather.mode !== mode;
       GAME.weather.setMode(on ? mode : 'auto');
       off = !on;
-      return on ? said : 'The weather comes and goes again';
+      return on ? said : 'O tempo volta a mudar';
     };
   }
   // your build, or (typed again) your own
@@ -65,7 +65,7 @@ GAME.cheats = (function () {
       var on = build !== kind;
       setBuild(on ? kind : null);
       off = !on;
-      return on ? said : 'Back to your old self';
+      return on ? said : 'Você voltou a ser você';
     };
   }
   function arm(list) {
@@ -80,19 +80,19 @@ GAME.cheats = (function () {
     return GAME.vehicles.spawnCar(type, x, z, h, {});
   }
   var CODES = {
-    ASPIRINE: function () { P().health = 100; return 'Health restored'; },
-    PRECIOUSPROTECTION: function () { P().armor = 100; return 'Armour'; },
-    THUGSTOOLS: function () { arm([['bat'], ['molotov', 10], ['pistol', 100], ['shotgun', 50], ['smg', 200], ['rifle', 50]]); return 'Weapons — the thug\'s set'; },
-    PROFESSIONALTOOLS: function () { arm([['knife'], ['grenade', 10], ['pistol', 100], ['shotgun', 50], ['smg', 200], ['rifle', 50], ['sniper', 30]]); return 'Weapons — the professional\'s set'; },
-    NUTTERTOOLS: function () { arm([['chainsaw'], ['grenade', 10], ['pistol', 100], ['shotgun', 50], ['smg', 200], ['sniper', 30], ['rocket', 10]]); return 'Weapons — the nutter\'s set'; },
-    LEAVEMEALONE: function () { GAME.police.clearWanted(); return 'Wanted level cleared'; },
-    YOUWONTTAKEMEALIVE: function () { GAME.police.setWanted(Math.min(GAME.police.MAX_STARS || 6, GAME.police.wanted + 2)); return 'Wanted level up'; },
-    PANZER: function () { return ride('tank') ? 'Tank' : null; },
-    GETTHEREFAST: function () { return ride('sports') ? 'A fast car' : null; },
-    GETTHEREAMAZINGLYFAST: function () { return ride('superbike') ? 'A very fast bike' : null; },
-    ROCKANDROLLCAR: function () { return ride('limo') ? 'Limousine' : null; },
-    RUBBISHCAR: function () { return ride('van') ? 'A van' : null; },
-    BETTERTHANWALKING: function () { return ride('buggy') ? 'A buggy' : null; },
+    ASPIRINE: function () { P().health = 100; return 'Vida restaurada'; },
+    PRECIOUSPROTECTION: function () { P().armor = 100; return 'Armadura'; },
+    THUGSTOOLS: function () { arm([['bat'], ['molotov', 10], ['pistol', 100], ['shotgun', 50], ['smg', 200], ['rifle', 50]]); return 'Armas do criminoso'; },
+    PROFESSIONALTOOLS: function () { arm([['knife'], ['grenade', 10], ['pistol', 100], ['shotgun', 50], ['smg', 200], ['rifle', 50], ['sniper', 30]]); return 'Armas do profissional'; },
+    NUTTERTOOLS: function () { arm([['chainsaw'], ['grenade', 10], ['pistol', 100], ['shotgun', 50], ['smg', 200], ['sniper', 30], ['rocket', 10]]); return 'Armas do louco'; },
+    LEAVEMEALONE: function () { GAME.police.clearWanted(); return 'Nível de procurado zerado'; },
+    YOUWONTTAKEMEALIVE: function () { GAME.police.setWanted(Math.min(GAME.police.MAX_STARS || 6, GAME.police.wanted + 2)); return 'Nível de procurado aumentado'; },
+    PANZER: function () { return ride('tank') ? 'Tanque' : null; },
+    GETTHEREFAST: function () { return ride('sports') ? 'Um carro rápido' : null; },
+    GETTHEREAMAZINGLYFAST: function () { return ride('superbike') ? 'Uma moto muito rápida' : null; },
+    ROCKANDROLLCAR: function () { return ride('limo') ? 'Limusina' : null; },
+    RUBBISHCAR: function () { return ride('van') ? 'Uma furgão' : null; },
+    BETTERTHANWALKING: function () { return ride('buggy') ? 'Um buggy' : null; },
     BIGBANG: function () {
       var f = GAME.focus(), n = 0;
       GAME.world.cars.slice().forEach(function (c) {
@@ -100,36 +100,36 @@ GAME.cheats = (function () {
         if (U.dist2(c.pos.x, c.pos.z, f.x, f.z) > 90 * 90) return;
         GAME.vehicles.explodeCar(c, 'fire', true); n++;
       });
-      return n ? 'Everything nearby goes up' : 'Nothing nearby to go up';
+      return n ? 'Tudo por perto explode' : 'Nada por perto pra explodir';
     },
-    ICANTTAKEITANYMORE: function () { if (GAME.godMode) return null; P().health = 0; GAME.playerWasted('cheat'); return 'Goodbye, cruel world'; },
-    ALOVELYDAY: weather('clear', 'Sunny'),
-    APLEASANTDAY: weather('clear', 'Fine weather'),
-    ABITDRIEG: weather('overcast', 'Overcast'),
-    CATSANDDOGS: weather('rain', 'Rain'),
-    CANTSEEATHING: weather('fog', 'Fog'),
-    LIFEISPASSINGMEBY: function () { GAME.dayPhase = (GAME.dayPhase + 0.25) % 1; return 'Six hours later'; },
+    ICANTTAKEITANYMORE: function () { if (GAME.godMode) return null; P().health = 0; GAME.playerWasted('cheat'); return 'Adeus, mundo cruel'; },
+    ALOVELYDAY: weather('clear', 'Ensolarado'),
+    APLEASANTDAY: weather('clear', 'Tempo agradável'),
+    ABITDRIEG: weather('overcast', 'Nublado'),
+    CATSANDDOGS: weather('rain', 'Chuva'),
+    CANTSEEATHING: weather('fog', 'Nevoeiro'),
+    LIFEISPASSINGMEBY: function () { GAME.dayPhase = (GAME.dayPhase + 0.25) % 1; return 'Seis horas depois'; },
     // ---- switches: typed again, each one is off ----
-    COMEFLYWITHME: toggle('flyCars', 'Cars fly — floor it to take off', 'Cars stay on the ground'),
-    SEAWAYS: toggle('seaWays', 'Cars drive on water', 'The sea is wet again'),
-    AIRSHIP: toggle('flyBoats', 'Boats fly — flat out to take off', 'Boats stay on the water'),
-    WHEELSAREALLINEED: toggle('wheelsOnly', 'Only the wheels show', 'The bodywork is back',
+    COMEFLYWITHME: toggle('flyCars', 'Carros voam — pise fundo pra decolar', 'Carros ficam no chão'),
+    SEAWAYS: toggle('seaWays', 'Carros dirigem na água', 'O mar voltou a molhar'),
+    AIRSHIP: toggle('flyBoats', 'Barcos voadores — vá em frente', 'Barcos de volta à água'),
+    WHEELSAREALLINEED: toggle('wheelsOnly', 'Só os pés aparecem', 'O teto volta',
       function () { GAME.vehicles.dressAll(); }),
-    LOADSOFLITTLETHINGS: toggle('bigWheels', 'Big wheels', 'Wheels back to size',
+    LOADSOFLITTLETHINGS: toggle('bigWheels', 'Pernas grandes', 'Pernas volta ao tamanho',
       function () { GAME.vehicles.dressAll(); }),
-    MIAMITRAFFIC: toggle('madTraffic', 'Aggressive traffic', 'The traffic calms down'),
-    AHAIRDRESSERSCAR: paint(PINK, 'Pink traffic'),
-    IWANTITPAINTEDBLACK: paint(BLACK, 'Black traffic'),
-    NOBODYLIKESME: toggle('hateYou', 'Everybody hates you', 'The town forgives you'),
-    OURGODGIVENRIGHTTOBEARARMS: toggle('armed', 'Everybody is armed', 'Guns away',
+    MIAMITRAFFIC: toggle('madTraffic', 'Trânsito agressivo', 'O trânsito acalma down'),
+    AHAIRDRESSERSCAR: paint(PINK, 'Trânsito rosa'),
+    IWANTITPAINTEDBLACK: paint(BLACK, 'Trânsito preto'),
+    NOBODYLIKESME: toggle('hateYou', 'Todo mundo te odeia', 'A cidade te perdoa'),
+    OURGODGIVENRIGHTTOBEARARMS: toggle('armed', 'Todo mundo armado', 'Armas guardadas',
       function (on) { if (on) scan(); else disarm(); }),
-    FIGHTFIGHTFIGHT: toggle('riot', 'Riot!', 'The riot is over'),
-    HOPINGIRL: toggle('hopIn', 'People hop into your car', 'No more passengers'),
-    STILLLIKEDRESSINGUP: function () { return redress() ? 'A new look' : null; },
-    DEEPFRIEDMARSBARS: shape('fat', 'You put on weight'),
-    PROGRAMMER: shape('thin', 'Skinny'),
-    ONSPEED: speed(1.5, 'Faster gameplay'),
-    BOOOOOORING: speed(0.5, 'Slow motion')
+    FIGHTFIGHTFIGHT: toggle('riot', 'Tumulto!', 'O tumulto acabou'),
+    HOPINGIRL: toggle('hopIn', 'Gente entra no seu carro', 'Fim dos caronas'),
+    STILLLIKEDRESSINGUP: function () { return redress() ? 'Um novo visual' : null; },
+    DEEPFRIEDMARSBARS: shape('fat', 'Você engordou'),
+    PROGRAMMER: shape('thin', 'Magro'),
+    ONSPEED: speed(1.5, 'Jogo mais rápido'),
+    BOOOOOORING: speed(0.5, 'Movimento lento')
   };
   CODES.MAYHEMTRAFFIC = CODES.MIAMITRAFFIC;   // the same, by its other name
   // Enter a code; what it did, or null for nothing
@@ -146,7 +146,7 @@ GAME.cheats = (function () {
     GAME.prefs = GAME.prefs || {};
     GAME.prefs.cheats = (GAME.prefs.cheats || 0) + 1;
     GAME.audio.sting('win');
-    msg((off ? 'CHEAT OFF — ' : 'CHEAT ACTIVATED — ') + said);
+    msg((off ? 'TRUQUE DESLIGADO — ' : 'TRUQUE ATIVADO — ') + said);
     if (GAME.track) GAME.track('cheat-' + code.toLowerCase());
     return said;
   }
@@ -256,8 +256,8 @@ GAME.cheats = (function () {
   // out there. One at a time, never on a job, never on two wheels or the
   // water or in the air.
   var hop = null, hopCd = 0;
-  var HOP_IN = ['"Mind if I ride along?"', '"Wherever you\'re going is fine by me."', '"Step on it, I\'m late."', '"Nice wheels. Let\'s go."'];
-  var HOP_OUT = ['"This\'ll do. Thanks for the lift!"', '"Same time tomorrow?"', '"You drive like my mother."', '"Never again. Thanks, though."'];
+  var HOP_IN = ['"Posso ir junto?"', '"Pra onde você for, serve pra mim."', '"Pise fundo, tô atrasado."', '"Belas rodas. Vamos."'];
+  var HOP_OUT = ['"Chega aqui. Valeu a carona!"', '"Amanhã no mesmo horário?"', '"Você dirige como minha mãe."', '"Nunca mais. Mas valeu."'];
   function seats(car) {
     var s = car.spec;
     return !s.bike && !s.boat && !s.heli && !s.plane && !s.rc && !s.tank && !car.dead;
@@ -338,47 +338,47 @@ GAME.cheats = (function () {
   // no button three times running, each one different from the rest.
   function sw(key) { return function () { return !!GAME.cheatOn[key]; }; }
   function sky(m) { return function () { return GAME.weather.mode === m; }; }
-  var GROUPS = [['you', 'YOU'], ['arms', 'WEAPONS'], ['law', 'THE LAW'], ['ride', 'SOMETHING TO DRIVE'],
-    ['cars', 'CARS AND BOATS'], ['crowd', 'THE CROWD'], ['sky', 'THE SKY AND THE CLOCK']];
+  var GROUPS = [['you', 'VOCÊ'], ['arms', 'ARMAS'], ['law', 'A LEI'], ['ride', 'ALGO PRA DIRIGIR'],
+    ['cars', 'CARROS E BARCOS'], ['crowd', 'A MULTIDÃO'], ['sky', 'O CÉU E O RELÓGIO']];
   var CATALOG = [
-    { code: 'ASPIRINE', g: 'you', icon: '❤️', name: 'Health', what: 'Back to full health.', pad: 'UP LEFT B A A RB UP RIGHT' },
-    { code: 'PRECIOUSPROTECTION', g: 'you', icon: '🛡️', name: 'Armour', what: 'A full vest.', pad: 'LEFT B UP RIGHT LEFT B UP LB' },
-    { code: 'STILLLIKEDRESSINGUP', g: 'you', icon: '👕', name: 'New look', what: 'A random outfit and cut off the racks, kept.', pad: 'UP LEFT RIGHT UP RIGHT B RIGHT B' },
-    { code: 'DEEPFRIEDMARSBARS', g: 'you', icon: '🍔', name: 'Fat', what: 'You put on weight. Again for your old self.', pad: 'A A UP UP RIGHT LB RB LEFT', on: function () { return build === 'fat'; } },
-    { code: 'PROGRAMMER', g: 'you', icon: '💻', name: 'Skinny', what: 'Thin as a rake. Again for your old self.', pad: 'A UP UP RIGHT UP A LEFT RB', on: function () { return build === 'thin'; } },
-    { code: 'ICANTTAKEITANYMORE', g: 'you', icon: '💀', name: 'Wasted', what: 'Ends it, here and now.', pad: 'RIGHT RIGHT LB B UP A RIGHT RB', grim: true },
-    { code: 'THUGSTOOLS', g: 'arms', icon: '🏏', name: 'The thug\'s set', what: 'Bat, Molotovs, pistol, shotgun, SMG and rifle.', pad: 'LEFT B UP A UP B UP B' },
-    { code: 'PROFESSIONALTOOLS', g: 'arms', icon: '🔪', name: 'The professional\'s set', what: 'Knife, grenades, pistol, shotgun, SMG, rifle and sniper.', pad: 'B A LB LB UP B UP LEFT' },
-    { code: 'NUTTERTOOLS', g: 'arms', icon: '🚀', name: 'The nutter\'s set', what: 'Chainsaw, grenades, pistol, shotgun, SMG, sniper and rockets.', pad: 'B RB B UP B RIGHT RIGHT LB' },
-    { code: 'LEAVEMEALONE', g: 'law', icon: '😇', name: 'Lose the stars', what: 'Wanted level cleared.', pad: 'LB A LEFT RIGHT A A LB RB' },
-    { code: 'YOUWONTTAKEMEALIVE', g: 'law', icon: '🚨', name: 'Two more stars', what: 'Wanted level up by two.', pad: 'LB A UP B A B LEFT RB' },
-    { code: 'PANZER', g: 'ride', icon: '💣', name: 'Tank', what: 'A tank beside you.', pad: 'B LEFT B RIGHT RIGHT RB UP UP' },
-    { code: 'GETTHEREFAST', g: 'ride', icon: '🏎️', name: 'Fast car', what: 'A sports car beside you.', pad: 'RIGHT LEFT LB LB RB B LEFT A' },
-    { code: 'GETTHEREAMAZINGLYFAST', g: 'ride', icon: '🏍️', name: 'Very fast bike', what: 'A superbike beside you.', pad: 'LEFT UP RIGHT LEFT UP LB RIGHT RIGHT' },
-    { code: 'ROCKANDROLLCAR', g: 'ride', icon: '🎸', name: 'Limousine', what: 'A limo beside you.', pad: 'LEFT LB B UP UP RIGHT LEFT UP' },
-    { code: 'RUBBISHCAR', g: 'ride', icon: '🚐', name: 'Van', what: 'A van beside you.', pad: 'B UP LB LEFT LEFT UP A RB' },
-    { code: 'BETTERTHANWALKING', g: 'ride', icon: '🏖️', name: 'Buggy', what: 'A dune buggy beside you.', pad: 'LEFT RIGHT RB RB A LEFT RB LB' },
-    { code: 'COMEFLYWITHME', g: 'cars', icon: '🛫', name: 'Flying cars', what: 'Floor it past 70 km/h and take off; pull back to climb, push to dive.', pad: 'RIGHT UP RIGHT B A RB A RB', on: sw('flyCars') },
-    { code: 'SEAWAYS', g: 'cars', icon: '🌊', name: 'Cars on water', what: 'Drive out on the sea instead of sinking.', pad: 'LEFT B RIGHT A LB UP LEFT LB', on: sw('seaWays') },
-    { code: 'AIRSHIP', g: 'cars', icon: '🚤', name: 'Flying boats', what: 'Flat out on the water and a boat takes off.', pad: 'LB LB RB LEFT LB LB RIGHT LEFT', on: sw('flyBoats') },
-    { code: 'WHEELSAREALLINEED', g: 'cars', icon: '⭕', name: 'Wheels only', what: 'Every car down to its wheels.', pad: 'UP B B RIGHT RB RB B A', on: sw('wheelsOnly') },
-    { code: 'LOADSOFLITTLETHINGS', g: 'cars', icon: '🚙', name: 'Big wheels', what: 'Wheels nearly twice the size.', pad: 'LB UP LB LEFT RB B RB RB', on: sw('bigWheels') },
-    { code: 'AHAIRDRESSERSCAR', g: 'cars', icon: '💗', name: 'Pink traffic', what: 'Every car pink.', pad: 'LB A RIGHT LB LB RIGHT A UP', on: function () { return GAME.cheatOn.paint === PINK; } },
-    { code: 'IWANTITPAINTEDBLACK', g: 'cars', icon: '🖤', name: 'Black traffic', what: 'Every car black.', pad: 'LEFT B UP B UP RIGHT RB UP', on: function () { return GAME.cheatOn.paint === BLACK; } },
-    { code: 'MIAMITRAFFIC', also: 'MAYHEMTRAFFIC', g: 'cars', icon: '😤', name: 'Aggressive traffic', what: 'Faster, on the horn, round anything, braking for nobody.', pad: 'B LB RB B RB UP LB LB', on: sw('madTraffic') },
-    { code: 'BIGBANG', g: 'cars', icon: '💥', name: 'Big bang', what: 'Every car nearby goes up.', pad: 'B RIGHT RIGHT A B LB LEFT RIGHT' },
-    { code: 'NOBODYLIKESME', g: 'crowd', icon: '😠', name: 'Everybody hates you', what: 'Everybody near comes for you.', pad: 'A RB RIGHT LB LB LEFT A B', on: sw('hateYou') },
-    { code: 'OURGODGIVENRIGHTTOBEARARMS', g: 'crowd', icon: '🔫', name: 'Everybody armed', what: 'A pistol in every hand.', pad: 'LEFT LB A RIGHT RIGHT LEFT B B', on: sw('armed') },
-    { code: 'FIGHTFIGHTFIGHT', g: 'crowd', icon: '👊', name: 'Riot', what: 'Everybody squares up to whoever is nearest.', pad: 'RIGHT B RB UP LEFT LEFT LB UP', on: sw('riot') },
-    { code: 'HOPINGIRL', g: 'crowd', icon: '🚕', name: 'Hitchhikers', what: 'Stop, and somebody walks over and gets in.', pad: 'A LEFT RIGHT LB LEFT A B UP', on: sw('hopIn') },
-    { code: 'ALOVELYDAY', g: 'sky', icon: '☀️', name: 'Sunny', what: 'Clear sky.', pad: 'RIGHT UP UP A RB RIGHT B RIGHT', on: sky('clear') },
-    { code: 'APLEASANTDAY', g: 'sky', icon: '🌤️', name: 'Fine weather', what: 'Clear sky.', pad: 'RIGHT LEFT RB B UP RB RB UP', on: sky('clear') },
-    { code: 'ABITDRIEG', g: 'sky', icon: '☁️', name: 'Overcast', what: 'A grey lid of cloud, and no rain.', pad: 'UP LB B A A RIGHT LB LB', on: sky('overcast') },
-    { code: 'CATSANDDOGS', g: 'sky', icon: '🌧️', name: 'Rain', what: 'A downpour.', pad: 'A UP LEFT A LEFT A A RB', on: sky('rain') },
-    { code: 'CANTSEEATHING', g: 'sky', icon: '🌫️', name: 'Fog', what: 'A fog bank rolls in off the sea.', pad: 'UP RIGHT UP LB A RB A LB', on: sky('fog') },
-    { code: 'LIFEISPASSINGMEBY', g: 'sky', icon: '🕒', name: 'Six hours on', what: 'The clock jumps a quarter of a day.', pad: 'RIGHT LB RIGHT RB LEFT B A B' },
-    { code: 'ONSPEED', g: 'sky', icon: '⏩', name: 'Fast game', what: 'Everything half as fast again.', pad: 'LEFT RIGHT UP A RB LEFT UP A', on: function () { return GAME.gameSpeed === 1.5; } },
-    { code: 'BOOOOOORING', g: 'sky', icon: '🐢', name: 'Slow motion', what: 'Everything at half speed.', pad: 'RIGHT RB RB LB RIGHT UP LEFT RIGHT', on: function () { return GAME.gameSpeed === 0.5; } }
+    { code: 'ASPIRINE', g: 'you', icon: '❤️', name: 'Vida', what: 'Volta ao máximo.', pad: 'UP LEFT B A A RB UP RIGHT' },
+    { code: 'PRECIOUSPROTECTION', g: 'you', icon: '🛡️', name: 'Colete', what: 'Colete completo.', pad: 'LEFT B UP RIGHT LEFT B UP LB' },
+    { code: 'STILLLIKEDRESSINGUP', g: 'you', icon: '👕', name: 'Visual novo', what: 'Roupa e corte aleatórios, guardados.', pad: 'UP LEFT RIGHT UP RIGHT B RIGHT B' },
+    { code: 'DEEPFRIEDMARSBARS', g: 'you', icon: '🍔', name: 'Gordo', what: 'Você engorda. De volta ao normal com o mesmo truque.', pad: 'A A UP UP RIGHT LB RB LEFT', on: function () { return build === 'fat'; } },
+    { code: 'PROGRAMMER', g: 'you', icon: '💻', name: 'Magro', what: 'Magro como um galho. De volta ao normal com o mesmo truque.', pad: 'A UP UP RIGHT UP A LEFT RB', on: function () { return build === 'thin'; } },
+    { code: 'ICANTTAKEITANYMORE', g: 'you', icon: '💀', name: 'Morto', what: 'Acaba tudo, aqui e agora.', pad: 'RIGHT RIGHT LB B UP A RIGHT RB', grim: true },
+    { code: 'THUGSTOOLS', g: 'arms', icon: '🏏', name: 'Kit do valentão', what: 'Bastão, coquetéis molotov, pistola, espingarda, SMG e rifle.', pad: 'LEFT B UP A UP B UP B' },
+    { code: 'PROFESSIONALTOOLS', g: 'arms', icon: '🔪', name: 'Kit do profissional', what: 'Faca, granadas, pistola, espingarda, SMG, rifle e rifle de precisão.', pad: 'B A LB LB UP B UP LEFT' },
+    { code: 'NUTTERTOOLS', g: 'arms', icon: '🚀', name: 'Kit do maluco', what: 'Motosserra, granadas, pistola, espingarda, SMG, rifle de precisão e lança-foguetes.', pad: 'B RB B UP B RIGHT RIGHT LB' },
+    { code: 'LEAVEMEALONE', g: 'law', icon: '😇', name: 'Perder as estrelas', what: 'Zera o nível de procurado.', pad: 'LB A LEFT RIGHT A A LB RB' },
+    { code: 'YOUWONTTAKEMEALIVE', g: 'law', icon: '🚨', name: 'Mais duas estrelas', what: 'Aumenta o procurado em dois.', pad: 'LB A UP B A B LEFT RB' },
+    { code: 'PANZER', g: 'ride', icon: '💣', name: 'Tanque', what: 'Um tanque ao seu lado.', pad: 'B LEFT B RIGHT RIGHT RB UP UP' },
+    { code: 'GETTHEREFAST', g: 'ride', icon: '🏎️', name: 'Carro rápido', what: 'Um carro esporte ao seu lado.', pad: 'RIGHT LEFT LB LB RB B LEFT A' },
+    { code: 'GETTHEREAMAZINGLYFAST', g: 'ride', icon: '🏍️', name: 'Moto rapidíssima', what: 'Uma superbike ao seu lado.', pad: 'LEFT UP RIGHT LEFT UP LB RIGHT RIGHT' },
+    { code: 'ROCKANDROLLCAR', g: 'ride', icon: '🎸', name: 'Limusine', what: 'Uma limusine ao seu lado.', pad: 'LEFT LB B UP UP RIGHT LEFT UP' },
+    { code: 'RUBBISHCAR', g: 'ride', icon: '🚐', name: 'Van', what: 'Uma van ao seu lado.', pad: 'B UP LB LEFT LEFT UP A RB' },
+    { code: 'BETTERTHANWALKING', g: 'ride', icon: '🏖️', name: 'Buggy', what: 'Um buggy de areia ao seu lado.', pad: 'LEFT RIGHT RB RB A LEFT RB LB' },
+    { code: 'COMEFLYWITHME', g: 'cars', icon: '🛫', name: 'Carros voadores', what: 'Passe de 70 km/h e decole; puxe pra subir, empurre pra mergulhar.', pad: 'RIGHT UP RIGHT B A RB A RB', on: sw('flyCars') },
+    { code: 'SEAWAYS', g: 'cars', icon: '🌊', name: 'Carros na água', what: 'Dirija sobre o mar em vez de afundar.', pad: 'LEFT B RIGHT A LB UP LEFT LB', on: sw('seaWays') },
+    { code: 'AIRSHIP', g: 'cars', icon: '🚤', name: 'Barcos voadores', what: 'A fundo na água e o barco decola.', pad: 'LB LB RB LEFT LB LB RIGHT LEFT', on: sw('flyBoats') },
+    { code: 'WHEELSAREALLINEED', g: 'cars', icon: '⭕', name: 'Só rodas', what: 'Todo carro fica só nas rodas.', pad: 'UP B B RIGHT RB RB B A', on: sw('wheelsOnly') },
+    { code: 'LOADSOFLITTLETHINGS', g: 'cars', icon: '🚙', name: 'Rodas grandes', what: 'Rodas com quase o dobro do tamanho.', pad: 'LB UP LB LEFT RB B RB RB', on: sw('bigWheels') },
+    { code: 'AHAIRDRESSERSCAR', g: 'cars', icon: '💗', name: 'Trânsito rosa', what: 'Todo carro fica rosa.', pad: 'LB A RIGHT LB LB RIGHT A UP', on: function () { return GAME.cheatOn.paint === PINK; } },
+    { code: 'IWANTITPAINTEDBLACK', g: 'cars', icon: '🖤', name: 'Trânsito preto', what: 'Todo carro fica preto.', pad: 'LEFT B UP B UP RIGHT RB UP', on: function () { return GAME.cheatOn.paint === BLACK; } },
+    { code: 'MIAMITRAFFIC', also: 'MAYHEMTRAFFIC', g: 'cars', icon: '😤', name: 'Trânsito agressivo', what: 'Mais rápido, buzinando, desviando de tudo, sem frear pra ninguém.', pad: 'B LB RB B RB UP LB LB', on: sw('madTraffic') },
+    { code: 'BIGBANG', g: 'cars', icon: '💥', name: 'Grande explosão', what: 'Todo carro por perto explode.', pad: 'B RIGHT RIGHT A B LB LEFT RIGHT' },
+    { code: 'NOBODYLIKESME', g: 'crowd', icon: '😠', name: 'Todo mundo te odeia', what: 'Quem está perto parte pra cima de você.', pad: 'A RB RIGHT LB LB LEFT A B', on: sw('hateYou') },
+    { code: 'OURGODGIVENRIGHTTOBEARARMS', g: 'crowd', icon: '🔫', name: 'Todo mundo armado', what: 'Uma pistola em cada mão.', pad: 'LEFT LB A RIGHT RIGHT LEFT B B', on: sw('armed') },
+    { code: 'FIGHTFIGHTFIGHT', g: 'crowd', icon: '👊', name: 'Tumulto', what: 'Todo mundo briga com quem estiver mais perto.', pad: 'RIGHT B RB UP LEFT LEFT LB UP', on: sw('riot') },
+    { code: 'HOPINGIRL', g: 'crowd', icon: '🚕', name: 'Caronas', what: 'Pare e alguém vem e entra no carro.', pad: 'A LEFT RIGHT LB LEFT A B UP', on: sw('hopIn') },
+    { code: 'ALOVELYDAY', g: 'sky', icon: '☀️', name: 'Sol', what: 'Céu limpo.', pad: 'RIGHT UP UP A RB RIGHT B RIGHT', on: sky('clear') },
+    { code: 'APLEASANTDAY', g: 'sky', icon: '🌤️', name: 'Tempo bom', what: 'Céu limpo.', pad: 'RIGHT LEFT RB B UP RB RB UP', on: sky('clear') },
+    { code: 'ABITDRIEG', g: 'sky', icon: '☁️', name: 'Nublado', what: 'Uma tampa cinza de nuvem, sem chuva.', pad: 'UP LB B A A RIGHT LB LB', on: sky('overcast') },
+    { code: 'CATSANDDOGS', g: 'sky', icon: '🌧️', name: 'Chuva', what: 'Um temporal.', pad: 'A UP LEFT A LEFT A A RB', on: sky('rain') },
+    { code: 'CANTSEEATHING', g: 'sky', icon: '🌫️', name: 'Névoa', what: 'Uma neblina vem do mar.', pad: 'UP RIGHT UP LB A RB A LB', on: sky('fog') },
+    { code: 'LIFEISPASSINGMEBY', g: 'sky', icon: '🕒', name: 'Seis horas adiante', what: 'O relógio salta um quarto de dia.', pad: 'RIGHT LB RIGHT RB LEFT B A B' },
+    { code: 'ONSPEED', g: 'sky', icon: '⏩', name: 'Jogo rápido', what: 'Tudo duas vezes mais rápido.', pad: 'LEFT RIGHT UP A RB LEFT UP A', on: function () { return GAME.gameSpeed === 1.5; } },
+    { code: 'BOOOOOORING', g: 'sky', icon: '🐢', name: 'Câmera lenta', what: 'Tudo pela metade da velocidade.', pad: 'RIGHT RB RB LB RIGHT UP LEFT RIGHT', on: function () { return GAME.gameSpeed === 0.5; } }
   ];
   var PAD_GLYPH = { A: 'Ⓐ', B: 'Ⓑ', LB: 'LB', RB: 'RB', UP: '↑', LEFT: '←', RIGHT: '→' };
   function padText(combo) { return combo.split(' ').map(function (t) { return PAD_GLYPH[t]; }).join(' '); }
@@ -421,7 +421,7 @@ GAME.cheats = (function () {
         el.className = 'ccard' + (c.grim ? ' grim' : '');
         el.innerHTML = '<div class="ci">' + c.icon + '</div><div class="cb"><div class="cn">' + c.name + '</div>' +
           '<div class="cw">' + c.what + '</div><div class="cc">' + c.code + (c.also ? ' · ' + c.also : '') + '</div>' +
-          '<div class="cp">🎮 ' + padText(c.pad) + '</div></div><div class="con">ON</div>';
+          '<div class="cp">🎮 ' + padText(c.pad) + '</div></div><div class="con">ATIVO</div>';
         el.addEventListener('click', function (e) { e.stopPropagation(); pick(c.code); });
         grid.appendChild(el);
         cards.push({ c: c, el: el, sec: sec });
@@ -488,8 +488,8 @@ GAME.cheats = (function () {
     box.style.display = 'flex';
     $('cheat-sub').textContent = 'Pick one and it works at once. A switch shows ON: pick it again to turn it off.';
     $('cheat-keys').textContent = GAME.isTouch ? 'Tap one to use it.'
-      : onPad() ? 'D-pad to choose · Ⓐ use it · Ⓑ back. In play, a cheat\'s 🎮 combo works on its own.'
-        : 'Click one, or arrows and Enter · type to search · Esc closes · ' + keyLabel() + ' opens this in play';
+      : onPad() ? 'D-pad escolhe · Ⓐ usa · Ⓑ volta. No jogo, a combinação 🎮 de um truque funciona direto.'
+        : 'Clique, ou setas e Enter · digite para buscar · Esc fecha · ' + keyLabel() + ' abre isto no jogo';
     find = '';
     paintOn();
     refilter();
@@ -510,7 +510,7 @@ GAME.cheats = (function () {
     if (!GAME.cheatOpen) return null;
     var said = enter(code);
     close(true);
-    if (!said) msg('Not right now.');
+    if (!said) msg('Agora não.');
     return said;
   }
   // the keyboard, straight from the keys (utils.js): typed letters narrow

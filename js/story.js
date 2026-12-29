@@ -32,8 +32,8 @@ GAME.story = (function () {
   // place in it as a number, so one from then is read along this one)
   var OLD = ['arrival', 'courier2', 'race0', 'rampage0', 'courier1', 'tide', 'rampage1', 'hit0', 'hit1', 'vega', 'villa',
     'race3', 'courier3', 'rampage3', 'heist', 'rat', 'hit2'];
-  var ACTS = [{ name: 'THE STRIP', from: 'arrival' }, { name: 'THE HARBOUR', from: 'rampage1' }, { name: 'ISLA VERDE', from: 'race3' }];
-  var NAMES = { arrival: 'THE LAST SEAT', heist: 'THE BIG SCORE', call1: 'OFF THE RECORD', call2: 'THE PIN ON THE MAP', call3: 'RINGING OUT', afterhours: 'AFTER HOURS' };
+  var ACTS = [{ name: 'A ORLA', from: 'arrival' }, { name: 'O PORTO', from: 'rampage1' }, { name: 'ISLA VERDE', from: 'race3' }];
+  var NAMES = { arrival: 'A ÚLTIMA CADEIRA', heist: 'O GRANDE GOLPE', call1: 'FORA DO REGISTRO', call2: 'O ALFINETE NO MAPA', call3: 'CHAMANDO ATÉ CAIR', afterhours: 'FORA DO HORÁRIO' };
   // Side work, and the story step that opens each: a job somebody hands you
   // once the town knows your name, not before.
   var SIDE = {
@@ -50,38 +50,38 @@ GAME.story = (function () {
   // what Lola pages when the next of them is ready for you: who wants you,
   // and where (the ring is on the map by then)
   var CALLS = {
-    courier2: 'Lola, at the lock-up. The beach bars need their supplies — the ring\'s on your map. Then the takings come to me.',
-    race0: 'The strip racers meet tonight. Teo put your name down — the ring\'s on the strip. Win it.',
-    rampage0: 'Somebody\'s selling on the Señora\'s strip without asking. Corner\'s on your map. Make a mess they\'ll remember.',
-    courier1: 'Envelopes need moving. The ring\'s on your map. Don\'t open them, don\'t be late.',
-    tide: 'Saturday at the Neon Tide, and the Señora wants you on the door. Teo\'s running late. Ring\'s at the club.',
-    rampage1: 'Rico\'s crews walked into our warehouses on the harbour last night. The Señora wants them back. Ring\'s on your map.',
-    hit0: 'Rico\'s collector is making his rounds on our strip. The Señora wants him out of business — ring\'s on your map.',
-    hit1: 'A Salazar bookkeeper is skipping town with Rico\'s books. The Señora wants that book. Ring\'s on your map.',
-    vega: 'It\'s Friday. Manny pays the councilman at the Lucky Gull tonight. Bring a camera — the ring\'s at the foot of the pier.',
-    villa: 'The Señora says it\'s time. Villa Salazar, up in Las Colinas. Ring\'s on the road below it.',
-    race3: 'You\'re on Isla Verde now. The rich kids race the Alta Verde switchbacks — win it, and the island hears your name.',
-    courier3: 'The ice cream factory in Puerto Dorado moves Rico\'s product. The Señora wants it moving ours. Ring\'s on your map.',
-    rampage3: 'Rico\'s lieutenant holds Puerto Dorado. The Señora wants the town shaken till he falls out of it.',
-    heist: 'The Señora has something bigger than a ring on a map. Call me — THE BIG SCORE.',
-    rat: 'The Señora wants you at the lock-up. Now. It\'s about the bank.',
+    courier2: 'Lola, no depósito. Os bares da praia precisam de suprimentos — o anel está no seu mapa. Depois a arrecadação vem pra mim.',
+    race0: 'Os corredores da orla se encontram hoje à noite. O Teo anotou seu nome — o anel está na orla. Vença.',
+    rampage0: 'Alguém tá vendendo na orla da Señora sem pedir permissão. O ponto está no seu mapa. Faça uma bagunça que eles não esqueçam.',
+    courier1: 'Envelopes pra entregar. O anel está no seu mapa. Não abra e não se atrase.',
+    tide: 'Sábado no Neon Tide, e a Señora quer você na porta. O Teo tá atrasado. O anel está na boate.',
+    rampage1: 'As equipes do Rico entraram nos nossos depósitos no porto ontem à noite. A Señora quer eles de volta. O anel está no seu mapa.',
+    hit0: 'O cobrador do Rico tá fazendo a ronda na nossa orla. A Señora quer ele fora do negócio — o anel está no seu mapa.',
+    hit1: 'Um contador dos Salazar tá fugindo da cidade com os livros do Rico. A Señora quer esse livro. O anel está no seu mapa.',
+    vega: 'É sexta. O Manny paga o vereador no Lucky Gull hoje à noite. Leve uma câmera — o anel está no pé do píer.',
+    villa: 'A Señora diz que é hora. Villa Salazar, lá em Las Colinas. O anel está na estrada logo abaixo.',
+    race3: 'Você tá na Isla Verde agora. Os ricos da ilha correm nas curvas da Alta Verde — vença, e a ilha vai saber seu nome.',
+    courier3: 'A fábrica de sorvete em Puerto Dorado move a mercadoria do Rico. A Señora quer que passe a mover a nossa. O anel está no seu mapa.',
+    rampage3: 'O tenente do Rico domina Puerto Dorado. A Señora quer a cidade sacudida até ele cair fora.',
+    heist: 'A Señora tem algo maior que um anel no mapa. Ligue pra mim — O GRANDE GOLPE.',
+    rat: 'A Señora quer você no depósito. Agora. É sobre o banco.',
     // (the Señora pages nobody — that is what Lola is for — but for this)
-    hit2: ['CELESTE', 'This ends today, kid. Rico runs for the marina at high tide. The ring is on your map.'],
+    hit2: ['CELESTE', 'Isso termina hoje, garoto. O Rico corre para a marina na maré alta. O anel está no seu mapa.'],
     // the night calls: hers to ask for, yours to make (and the last of them
     // the Señora's, because after the docks Lola won't)
-    call1: function () { return 'Call me tonight, once it\'s dark. My own line — not the switchboard. (' + lKey() + ')'; },
-    call2: function () { return 'Before you go over the bridges — call me tonight. Late. My line. (' + lKey() + ')'; },
-    call3: function () { return ['CELESTE', 'Rico sails at six tomorrow, on the tide. Tonight, call Lola. She won\'t call you — not after the docks. (' + lKey() + ')']; },
-    afterhours: 'I\'m off the switchboard tomorrow, one till five. Outside the lock-up. Bring a car — a nice one.'
+    call1: function () { return 'Ligue pra mim hoje à noite, quando escurecer. Na minha linha — não na central. (' + lKey() + ')'; },
+    call2: function () { return 'Antes de atravessar as pontes — ligue pra mim hoje à noite. Tarde. Na minha linha. (' + lKey() + ')'; },
+    call3: function () { return ['CELESTE', 'O Rico zarpa às seis amanhã, com a maré. Hoje à noite, ligue para a Lola. Ela não vai ligar pra você — não depois dos cais. (' + lKey() + ')']; },
+    afterhours: 'Amanhã saio da central das uma às cinco. Do lado de fora do depósito. Traga um carro — um carro bom.'
   };
   // (and the last of it, after the lighthouse and the credits: what is left)
-  var AFTER = 'Thank you for the lighthouse. That was the last of it — the town is yours. One of Rico\'s leftovers is still driving round like he owns the place — there\'s a ring at the lock-up whenever you want him. Any story job you want to play again: call me, REPLAY. And somebody told me about tapes hidden all over town…';
+  var AFTER = 'Obrigado pelo farol. Era a última coisa — a cidade é sua. Um dos capangas que sobraram do Rico ainda anda por aí como se dono fosse — tem um anel no depósito quando quiser ele. Quer repetir alguma missão da história: ligue pra mim, REPETIR. E alguém me contou de fitas escondidas pela cidade…';
   var enabled = true;
   var callT = -1, called = null, backT = -1;
   // how she is reached, said the way this player reaches her
   function lKey() {
-    if (GAME.isTouch) return 'the 📟 button';
-    if (GAME.controls && GAME.controls.usingPad && GAME.controls.usingPad()) return 'ASK LOLA on the pause screen';
+    if (GAME.isTouch) return 'o botão 📟';
+    if (GAME.controls && GAME.controls.usingPad && GAME.controls.usingPad()) return 'PERGUNTAR À LOLA na tela de pausa';
     return GAME.controls ? GAME.controls.label('KeyL') : 'L';
   }
 
@@ -179,9 +179,9 @@ GAME.story = (function () {
   // ...and what is said to anything tried meanwhile: Teo's ride, then
   // nothing in particular until Lola has said hello, then her first job
   function holdText() {
-    if (!passed('arrival')) return 'Not now — Teo\'s waiting on his ride.';
-    if (GAME.lola && GAME.lola.known && !GAME.lola.known()) return 'Not now.';
-    return 'Not yet — BEACH RUN first. The gold ring on your map.';
+    if (!passed('arrival')) return 'Ainda não — o Teo tá esperando o carro dele.';
+    if (GAME.lola && GAME.lola.known && !GAME.lola.known()) return 'Ainda não.';
+    return 'Ainda não — primeiro VOLTA DA PRAIA. O anel dourado no seu mapa.';
   }
   // whether a mission's ring is out: the story's next one, or side work it
   // has opened (and any side job you had already run before the chain came)
@@ -226,44 +226,44 @@ GAME.story = (function () {
   var NIGHT = {
     // after the Neon Tide: the first time anybody called her back
     call1: function () { return [
-      ['lola', 'You called.', 'surprised'],
-      ['you', 'You said to.', 'warm'],
-      ['lola', 'I say a lot of things to a lot of people. Most of them don\'t.', 'warm'],
-      ['lola', 'This isn\'t the switchboard. Nobody logs this line. The Señora has one rule about her phones — nobody gets special treatment.', 'neutral'],
-      ['you', 'Is that what this is?', 'smug'],
-      ['lola', 'This is me not sleeping.', 'shy'],
-      ['lola', 'I was nineteen when I walked into the Tide looking for work. She put me on the phone behind the bar, and I never got off it.', 'sad'],
-      ['lola', 'Every page in this town goes through me. Nobody ever calls back.', 'sad'],
-      ['you', 'Somebody just did.', 'warm'],
-      ['lola', '…Go to sleep, ' + me() + '.', 'shy']]; },
+      ['lola', 'Você ligou.', 'surprised'],
+      ['you', 'Você mandou.', 'warm'],
+      ['lola', 'Eu digo muita coisa pra muita gente. Quase ninguém liga.', 'warm'],
+      ['lola', 'Esta não é a central. Ninguém registra esta linha. A Señora tem uma regra sobre os telefones dela — ninguém tem tratamento especial.', 'neutral'],
+      ['you', 'É disso que se trata?', 'smug'],
+      ['lola', 'É eu não conseguindo dormir.', 'shy'],
+      ['lola', 'Eu tinha dezenove anos quando entrei no Tide procurando trabalho. Ela me colocou no telefone atrás do balcão, e eu nunca mais saí de lá.', 'sad'],
+      ['lola', 'Todo pager desta cidade passa por mim. Ninguém nunca liga de volta.', 'sad'],
+      ['you', 'Alguém acabou de ligar.', 'warm'],
+      ['lola', '…Vai dormir, ' + me() + '.', 'shy']]; },
     // before the bridges: the pin on her map
     call2: function () { return [
-      ['lola', 'You\'re going over tomorrow.', 'worried'],
-      ['you', 'That\'s the job.', 'neutral'],
-      ['lola', 'I\'ve never been. All the people I\'ve sent across that water, and I\'ve never been across it.', 'sad'],
-      ['you', 'Never?', 'surprised'],
-      ['lola', 'I don\'t drive. Don\'t laugh. The girl who sends every car in Costa Rosa somewhere has never driven one.', 'shy'],
-      ['you', 'I\'ll take you. When this is done.', 'warm'],
-      ['lola', 'There\'s a lighthouse on the island\'s south-west point. I\'ve had a pin in it on my map for years. It doesn\'t mean anything. I just like the pin.', 'warm'],
-      ['you', 'Then that\'s where.', 'happy'],
-      ['lola', 'Come back from the island, ' + me() + '. That\'s not a request.', 'worried']]; },
+      ['lola', 'Você vai atravessar amanhã.', 'worried'],
+      ['you', 'É o trabalho.', 'neutral'],
+      ['lola', 'Nunca fui. Mandei tanta gente atravessar essa água, e nunca atravessei.', 'sad'],
+      ['you', 'Nunca?', 'surprised'],
+      ['lola', 'Não dirijo. Não ri. A garota que manda todo carro de Costa Rosa pra algum lugar nunca dirigiu um.', 'shy'],
+      ['you', 'Eu levo você. Quando isso acabar.', 'warm'],
+      ['lola', 'Tem um farol na ponta sudoeste da ilha. Anos que eu tenho um alfinete fincado nele no meu mapa. Não significa nada. Eu só gosto do alfinete.', 'warm'],
+      ['you', 'Então é lá.', 'happy'],
+      ['lola', 'Volte da ilha, ' + me() + '. Isso não é pedido.', 'worried']]; },
     // the night before high tide, after the docks
     call3: function () { return [
-      ['lola', 'I didn\'t pick up. I\'m sorry.', 'sad'],
-      ['you', 'I watched your docks.', 'sad'],
-      ['lola', 'I know. I watched you watch them, from the window. I have never wanted anybody to find nothing so badly.', 'sad'],
-      ['lola', 'Teo taught me to play cards. Did you know that? He let me win for a year before I noticed.', 'warm'],
-      ['you', 'He said something. At the end.', 'sad'],
-      ['lola', 'What?', 'worried'],
-      ['you', 'That you were sweet on me. Since the beach bars.', 'shy'],
-      ['lola', '…He always did talk too much.', 'shy'],
-      ['lola', 'Six o\'clock. Rico\'s boat. Come back from the marina — and then come and find me.', 'warm']]; }
+      ['lola', 'Não atendi. Desculpa.', 'sad'],
+      ['you', 'Eu vigiei os seus cais.', 'sad'],
+      ['lola', 'Sei. Te vi vigiando eles pela janela. Nunca quis tanto que alguém não encontrasse nada.', 'sad'],
+      ['lola', 'O Teo me ensinou a jogar cartas. Sabia? Ele me deixou ganhar um ano antes de eu perceber.', 'warm'],
+      ['you', 'Ele disse uma coisa. No fim.', 'sad'],
+      ['lola', 'O quê?', 'worried'],
+      ['you', 'Que você estava a fim de mim. Desde os bares da praia.', 'shy'],
+      ['lola', '…Ele sempre falou demais mesmo.', 'shy'],
+      ['lola', 'Seis horas. O barco do Rico. Volte da marina — e depois venha me encontrar.', 'warm']]; }
   };
   // with the scenes switched off, the call is her last word, on the pager
   var NIGHT_PAGE = {
-    call1: 'This line isn\'t the switchboard — nobody logs it. Nobody ever calls back, you know. You did. …Go to sleep.',
-    call2: 'I\'ve never been over that water. There\'s a lighthouse on the island I\'ve had a pin in for years. Come back from the island. That\'s not a request.',
-    call3: 'I watched you watch my docks. Come back from the marina tomorrow — and then come and find me.'
+    call1: 'Esta linha não é a central — ninguém registra. Ninguém nunca liga de volta, você sabe. Você ligou. …Vai dormir.',
+    call2: 'Nunca atravessei essa água. Tem um farol na ilha onde eu tenho um alfinete fincado há anos. Volte da ilha. Isso não é pedido.',
+    call3: 'Eu te vi vigiar os meus cais. Volte da marina amanhã — e depois venha me encontrar.'
   };
   // Calling her when a call is what the story is waiting on: true if it was
   // that (the call, or her line ringing out), false for her menu as usual
@@ -272,15 +272,15 @@ GAME.story = (function () {
     if (!id) return false;
     var s = state();
     if (id === 'call3' && !s.back) {
-      if (!s.rang && GAME.track) GAME.track('story-started-call3', 'Story started: ' + NAMES.call3);
+      if (!s.rang && GAME.track) GAME.track('story-started-call3', 'História iniciada: ' + NAMES.call3);
       s.rang = (s.rang || 0) + 1;
       if (GAME.audio && GAME.audio.pagerBeep) GAME.audio.pagerBeep();
-      GAME.hud.message(s.rang > 1 ? 'Still nothing. Her line rings until it stops.' : 'Her line rings and rings. Nobody picks up.', 3.5);
+      GAME.hud.message(s.rang > 1 ? 'Nada ainda. O telefone dela toca até parar.' : 'O telefone dela toca e toca. Ninguém atende.', 3.5);
       if (backT < 0) backT = 25;
       if (GAME.save) GAME.save();
       return true;
     }
-    if (GAME.track && id !== 'call3') GAME.track('story-started-' + id, 'Story started: ' + NAMES[id]);
+    if (GAME.track && id !== 'call3') GAME.track('story-started-' + id, 'História iniciada: ' + NAMES[id]);
     var ok = GAME.scenes && GAME.scenes.play({ id: 'night-' + id, shots: [{ set: null, lines: NIGHT[id]() }] }, function () { advance(id); });
     if (!ok) {
       if (GAME.hud && GAME.hud.pager) GAME.hud.pager('LOLA', NIGHT_PAGE[id], 9);
@@ -293,13 +293,13 @@ GAME.story = (function () {
     var n = next();
     if (!isCall(n)) return '';
     if (dark()) {
-      if (GAME.police && GAME.police.wanted > 0) return 'Lose the law first. Then call me — my own line, not this one.';
-      return 'It\'s dark. Call me — my own line, not this one. (' + lKey() + ', once you\'re done here.)';
+      if (GAME.police && GAME.police.wanted > 0) return 'Despiste a polícia primeiro. Depois ligue pra mim — na minha linha, não nesta.';
+      return 'Já escureceu. Ligue pra mim — na minha linha, não nesta. (' + lKey() + ', quando terminar aqui.)';
     }
     var h = hourNow(), mins = Math.max(1, Math.ceil((19 - h) * (GAME.DAY_SECONDS || 720) / 24 / 60));
-    var when = 'It gets dark about seven — that\'s ' + (mins === 1 ? 'a minute' : 'about ' + mins + ' minutes') + ' from now.';
-    if (n === 'call3') return 'Rico sails on tomorrow\'s tide, at six. Tonight… call, if you want. I don\'t know if I\'ll pick up. ' + when;
-    return 'Tonight, once it\'s dark — call me. My own line, not the switchboard. ' + when + ' Plenty in town to keep you busy till then.';
+    var when = 'Escurece por volta das sete — daqui a ' + (mins === 1 ? 'um minuto' : 'uns ' + mins + ' minutos') + '.';
+    if (n === 'call3') return 'O Rico zarpa na maré de amanhã, às seis. Hoje à noite… ligue, se quiser. Não sei se atendo. ' + when;
+    return 'Hoje à noite, quando escurecer — ligue pra mim. Na minha linha, não na central. ' + when + ' Tem muita coisa na cidade pra te ocupar até lá.';
   }
   // the third call's ring-out: a little later, she pages to say sorry
   function stepCalls(dt) {
@@ -311,7 +311,7 @@ GAME.story = (function () {
     if (backT > 0) return;
     backT = -1;
     s.back = true;
-    if (GAME.hud && GAME.hud.pager) GAME.hud.pager('LOLA', '…Sorry. I saw it was you. Call me back. (' + lKey() + ')', 9);
+    if (GAME.hud && GAME.hud.pager) GAME.hud.pager('LOLA', '…Desculpa. Vi que era você. Ligue de volta. (' + lKey() + ')', 9);
     if (GAME.save) GAME.save();
   }
   // and once it is dark, if the call has not been made: a word to say so
@@ -320,8 +320,8 @@ GAME.story = (function () {
     var n = next(), s = state();
     if (!isCall(n) || s.nudged === n || !dark() || !free() || GAME.lolaOpen || GAME.paused || callT >= 0) return;
     s.nudged = n;
-    if (n === 'call3') GAME.hud.message('It\'s dark. Call Lola — ' + lKey() + '.', 4);
-    else if (GAME.hud && GAME.hud.pager) GAME.hud.pager('LOLA', 'It\'s dark. Call me. (' + lKey() + ')', 7);
+    if (n === 'call3') GAME.hud.message('Já escureceu. Ligue para a Lola — ' + lKey() + '.', 4);
+    else if (GAME.hud && GAME.hud.pager) GAME.hud.pager('LOLA', 'Já escureceu. Ligue pra mim. (' + lKey() + ')', 7);
   }
 
   // A story job done: the chain moves on — past anything an old save had
@@ -331,7 +331,7 @@ GAME.story = (function () {
     var s = state();
     s.step++;
     if (s.legacy) while (s.step < CHAIN.length && didBefore(CHAIN[s.step])) s.step++;
-    if (GAME.track) GAME.track('story-' + id, 'Story passed: ' + GAME.story.name(id));
+    if (GAME.track) GAME.track('story-' + id, 'História concluída: ' + GAME.story.name(id));
     // what the step opened: side work, named once
     var opened = [];
     for (var k in SIDE) if (SIDE[k] === id && bests()[k] === undefined) opened.push(k);
@@ -360,7 +360,7 @@ GAME.story = (function () {
     callT = -1;
     var s = state(), n = next();
     if (s.newSide && s.newSide.length) {
-      GAME.hud.message('New on your map: ' + s.newSide.join(', ') + ' — side work, run it as often as you like.', 5);
+      GAME.hud.message('Novos no seu mapa: ' + s.newSide.join(', ') + ' — trabalhos avulsos, faça quantas vezes quiser.', 5);
       s.newSide = null;
     }
     // (the big score is begun from her menu: once it is, she has called)

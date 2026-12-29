@@ -18,21 +18,21 @@ jobs:
   deploy:
     environment:
       name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     name: Deploy
     steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Prepare static site
+        run: |
+          mkdir -p _site
+          cp index.html LICENSE THREE.LICENSE NOTICE.md _site/
+          cp -r js media _site/
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: '.'
+          path: '_site'
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
-    outputs:
-      page_url: ${{ steps.deployment.outputs.page_url }}
-  verify-pages:
-    needs: deploy
-    runs-on: ubuntu-latest
-    steps:
-      - name: Verify
-        run: echo "GitHub Pages deployment initiated"
